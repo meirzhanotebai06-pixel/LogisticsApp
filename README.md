@@ -35,10 +35,7 @@ LogisticsApp — учебное iOS-приложение для оформлен
 
 ## Рабочее пространство
 
-После публикации репозитория сюда нужно добавить две живые ссылки:
-
-- **GitHub-репозиторий:** `<добавить URL>`
-- **GitHub Projects:** `<добавить URL>`
+- **GitHub-репозиторий:** https://github.com/meirzhanotebai06-pixel/LogisticsApp
+- **GitHub Projects:** https://github.com/users/meirzhanotebai06-pixel/projects/1
 
 Подробные параметры доски и порядок ее заполнения приведены в [инструкции](docs/PROJECT-BOARD-SETUP.md).
-

@@ -1,0 +1,23 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Firebase configuration is supplied locally and is not committed
+GoogleService-Info.plist
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+

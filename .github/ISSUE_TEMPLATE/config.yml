@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Проектная документация
+    url: https://github.com/OWNER/REPOSITORY/tree/main/docs
+    about: Перед созданием задачи проверьте документацию и журнал решений.
+

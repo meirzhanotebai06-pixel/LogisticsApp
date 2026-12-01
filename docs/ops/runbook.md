@@ -1,15 +1,15 @@
 # RB-01: Supabase негізгі API / дерекқор қосылымдары жауап бермейді (HTTP 500/502/504)
 
-Қайнар көз: [ЗС 11, 4-бөлім](../practical-works/lab-11-testing-uat-postmortem-runbook.docx). Триггерлер: Uptime Kuma 'Endpoint DOWN', 'connection limit exceeded' қателері, HTTP 504 өсуі.
+Қайнар көз: [ЗС 11, 4-бөлім](../practical-works/lab-11-testing-uat-postmortem-runbook.docx). Триггерлер: GitHub Actions «Staging health check» қызыл ([мониторинг](monitoring.md)), 'connection limit exceeded' қателері, HTTP 504 өсуі.
 
-Айнымалылар: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_DB_URL` (Dashboard → Project Settings → Database → Connection string). Мәндерді репозиторийге жазбаңыз.
+Айнымалылар: `SUPABASE_URL` (негізгі URL, `/rest/v1/` жоқ; staging үшін GitHub Secrets-тегі `STAGING_SUPABASE_URL`), `SUPABASE_ANON_KEY`, `SUPABASE_DB_URL` (Dashboard → Project Settings → Database → Connection string). Мәндерді репозиторийге жазбаңыз.
 
 ## Қадамдар
 
 ### 1. Диагностика - Supabase жобасы мен API күйін тексеру
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}" "$SUPABASE_URL/rest/v1/" -H "apikey: $SUPABASE_ANON_KEY"
+curl -sS --max-time 10 -o /dev/null -w "%{http_code}" "$SUPABASE_URL/rest/v1/" -H "apikey: $SUPABASE_ANON_KEY"
 ```
 
 Күтілетін нәтиже: HTTP 200; status.supabase.com-да жоба аймағында ақау жоқ
@@ -45,7 +45,7 @@ Supabase Dashboard → Project Settings → Database (пул баптаулар�
 ### 6. Верификация - Healthcheck тексеру
 
 ```bash
-curl -f -s -o /dev/null -w "%{http_code}" "$SUPABASE_URL/rest/v1/" -H "apikey: $SUPABASE_ANON_KEY"
+curl -fsS --max-time 10 -o /dev/null -w "%{http_code}" "$SUPABASE_URL/rest/v1/" -H "apikey: $SUPABASE_ANON_KEY"
 ```
 
 Күтілетін нәтиже: HTTP 200; қолданбада рейстер тізімі ашылады

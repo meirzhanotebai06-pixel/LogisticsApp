@@ -135,10 +135,10 @@ def plans():
     deps = pmlib.load("docs/dependency-map/dependencies.json")
     md("docs/plan/dependencies.md", ["# Карта зависимостей (ЛЗ 5)", "", "Даты подтверждения — плановые (допущение).", "",
         "```mermaid", "graph LR", "  D2[D-02 Supabase] --> T1[Схема БД] --> T3[RPC и RLS] --> T4[Проверка машины] --> T5[Рейс]",
-        "  T5 --> T8[Тесты и CI] --> T10[UAT] --> T11[Миграция prod] --> T12[TestFlight]", "  D1[D-01 2GIS] --> T5",
+        "  T5 --> T8[Тесты и CI] --> T10[UAT] --> T11[Миграция prod] --> T12[TestFlight]", "  D1[D-01 2GIS] --> T6[Клиент RPC] & T7[Кабинеты UI]",
         "  D4[D-04 Согласование ИБ] --> T11", "  D3[D-03 Apple Developer] --> T12", "  D5[D-05 Журнал заявок] --> P[Пилотный замер]", "```", ""]
         + table(["ID", "Что", "От кого / владелец", "Подтвердить до", "Статус", "Блокирует", "План при срыве"],
-                [[d["id"], d["name"], d["owner"], d["confirm_by"], d["status"], d["needed_by"], d["mitigation"]] for d in deps]))
+                [[d["id"], d["name"], d["owner"], d["confirm_by"] + (f" ({d['confirm_by_note']})" if d.get("confirm_by_note") else ""), d["status"], d["needed_by"], d["mitigation"]] for d in deps]))
 
     raid, k = pmlib.load("docs/security/raid.json"), R["risks"]
     lines = ["# RAID-лог (ЛЗ 7)", "", "Формируется из [raid.json](raid.json).", "",

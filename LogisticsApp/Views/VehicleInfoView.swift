@@ -20,6 +20,10 @@ struct VehicleInfoView: View {
                 if let vehicle = vehicleInfo {
                     ScrollView {
                         VStack(spacing: 20) {
+                            if let driverID = authService.currentUser?.id {
+                                ApprovedTruckCard(driverID: driverID)
+                                MeasurementSection(carrier: driverID, plate: vehicle.plateNumber, admin: false)
+                            }
                             VehicleBasicInfoSection(
                                 vehicle: vehicle,
                                 onEdit: {
@@ -183,8 +187,7 @@ struct VehicleBasicInfoSection: View {
                     VehicleInfoRow(label: "Көлік атауы", value: vehicle.model)
                     Divider()
                     VehicleInfoRow(label: "Нөмір", value: vehicle.plateNumber)
-                    Divider()
-                    VehicleInfoRow(label: "Сыйымдылық", value: vehicle.capacity)
+
                 }
                 .padding()
                 .background(Color(.tertiarySystemGroupedBackground))
@@ -205,7 +208,7 @@ struct VehicleInfoRow: View {
 
     var body: some View {
         HStack {
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
             Spacer()
@@ -235,7 +238,7 @@ struct DocumentSectionCard: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.headline)
                     .foregroundColor(.primary)
 
@@ -287,12 +290,12 @@ struct DocumentSectionCard: View {
     }
 
     private var statusText: String {
-        guard let doc = document else { return "Жоқ" }
-        if doc.isExpired { return "Мерзімі өтті" }
-        if doc.verificationStatus == "rejected" { return "Қабылданбаған" }
-        if !doc.isVerified { return "Тексеруді күтуде" }
+        guard let doc = document else { return InterfaceText.value("Жоқ") }
+        if doc.isExpired { return InterfaceText.value("Мерзімі өтті") }
+        if doc.verificationStatus == "rejected" { return InterfaceText.value("Қабылданбаған") }
+        if !doc.isVerified { return InterfaceText.value("Тексеруді күтуде") }
         if let days = doc.daysUntilExpiry, days <= 30 { return "\(days) күн қалды" }
-        return "Бекітілген"
+        return InterfaceText.value("Бекітілген")
     }
 }
 
@@ -367,12 +370,7 @@ struct AddVehicleBasicInfoView: View {
                             .textInputAutocapitalization(.characters)
                     }
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Сыйымдылық")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                        TextField("Мысалы: 1500 кг", text: $capacity)
-                    }
+
                 }
 
                 Section {
@@ -396,7 +394,6 @@ struct AddVehicleBasicInfoView: View {
 
     private var isDisabled: Bool {
         model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
-        plateNumber.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
-        capacity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        plateNumber.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }

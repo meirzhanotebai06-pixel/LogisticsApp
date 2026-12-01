@@ -1,26 +1,26 @@
 import Foundation
 
 enum Formatters {
-    static let shortDateTime: DateFormatter = {
+    static var shortDateTime: DateFormatter {
         let formatter = DateFormatter()
         formatter.dateFormat = "d MMM, HH:mm"
-        formatter.locale = Locale(identifier: "kk_KZ")
+        formatter.locale = InterfaceText.locale
         return formatter
-    }()
+    }
 
-    static let fullDateTime: DateFormatter = {
+    static var fullDateTime: DateFormatter {
         let formatter = DateFormatter()
         formatter.dateFormat = "d MMM yyyy, HH:mm"
-        formatter.locale = Locale(identifier: "kk_KZ")
+        formatter.locale = InterfaceText.locale
         return formatter
-    }()
+    }
 
-    static let shortDayMonth: DateFormatter = {
+    static var shortDayMonth: DateFormatter {
         let formatter = DateFormatter()
         formatter.dateFormat = "d MMM"
-        formatter.locale = Locale(identifier: "kk_KZ")
+        formatter.locale = InterfaceText.locale
         return formatter
-    }()
+    }
 
     static let dateOnly: DateFormatter = {
         let formatter = DateFormatter()

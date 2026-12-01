@@ -20,21 +20,27 @@ class StorageService: ObservableObject {
         let options = FileOptions(
             cacheControl: "3600",
             contentType: getContentType(for: fileName),
-            upsert: true
+            upsert: false
         )
 
         _ = try await client.storage
             .from(bucket)
             .upload(path, data: fileData, options: options)
 
-        let publicURL = try client.storage
-            .from(bucket)
-            .getPublicURL(path: path)
-
-        return publicURL.absoluteString
+        return path
     }
 
     // MARK: - Delete Document File
+
+    func signedDocumentURL(_ stored: String) async throws -> URL {
+        var path = stored
+        if let url = URL(string: stored), url.scheme != nil {
+            guard url.host == SupabaseConfig.url.host,
+                  let range = url.path.range(of: "/driver-documents/") else { throw FreightFailure.invalidFile }
+            path = String(url.path[range.upperBound...])
+        }
+        return try await client.storage.from(bucket).createSignedURL(path: path, expiresIn: 300)
+    }
 
     func deleteDocumentFile(path: String) async throws {
         _ = try await client.storage

@@ -49,3 +49,8 @@ __pycache__/
 # Secrets
 LogisticsApp/Secrets.plist
 Secrets.plist
+
+# Local verification artifacts
+Tests/Database/node_modules/
+Tests/Database/*-test.log
+build-freight.log

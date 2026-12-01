@@ -13,11 +13,11 @@ enum OrderStatus: String, Codable, CaseIterable {
 
     var title: String {
         switch self {
-        case .accepted: return "Қабылданды"
-        case .inTransit: return "Жеткізілуде"
-        case .atCustoms: return "Кеденде"
-        case .delivered: return "Жеткізілді"
-        case .cancelled: return "Болдырылмады"
+        case .accepted: return InterfaceText.value("Қабылданды")
+        case .inTransit: return InterfaceText.value("Жеткізілуде")
+        case .atCustoms: return InterfaceText.value("Кеденде")
+        case .delivered: return InterfaceText.value("Жеткізілді")
+        case .cancelled: return InterfaceText.value("Болдырылмады")
         }
     }
 

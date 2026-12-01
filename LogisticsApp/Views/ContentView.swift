@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject var authService: AuthService
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         Group {
@@ -16,14 +17,20 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color(.systemGroupedBackground))
             } else if authService.isAuthenticated, let user = authService.currentUser {
-                switch user.userType {
-                case .client:
-                    ClientMainView()
-                case .driver:
-                    DriverView()
-                case .admin:
-                    AdminDashboardView()
+                Group {
+                    switch user.userType {
+                    case .client:
+                        ClientMainView()
+                            .tint(LogisticsTint.control(in: colorScheme))
+                    case .admin:
+                        AdminDashboardView()
+                            .tint(LogisticsTint.control(in: colorScheme))
+                    case .driver:
+                        FreightWorkspaceView()
+                            .tint(LogisticsTint.control(in: colorScheme))
+                    }
                 }
+                .id(user.id + user.userType.rawValue)
             } else {
                 LoginView()
             }

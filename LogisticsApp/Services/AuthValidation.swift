@@ -4,69 +4,69 @@ import Foundation
 enum AuthValidation {
     static func validateEmailDetailed(_ email: String) -> String? {
         if email.isEmpty {
-            return "Email енгізіңіз"
+            return InterfaceText.value("Email енгізіңіз")
         }
 
         if email.count > 100 {
-            return "Email тым ұзын"
+            return InterfaceText.value("Email тым ұзын")
         }
 
         if let firstChar = email.first, firstChar == "." || firstChar == "-" || firstChar == "_" {
-            return "Email нүкте, дефис немесе астынғы сызықпен басталмауы керек"
+            return InterfaceText.value("Email нүкте, дефис немесе астынғы сызықпен басталмауы керек")
         }
 
         guard let atIndex = email.firstIndex(of: "@") else {
-            return "Email @ белгісін қамтуы керек"
+            return InterfaceText.value("Email @ белгісін қамтуы керек")
         }
 
         let localPart = String(email[..<atIndex])
         let domainPart = String(email[atIndex...])
 
         if localPart.isEmpty {
-            return "Email @ белгісінен бұрын бөлігі болуы керек"
+            return InterfaceText.value("Email @ белгісінен бұрын бөлігі болуы керек")
         }
 
         if let lastLocalChar = localPart.last, lastLocalChar == "." || lastLocalChar == "-" || lastLocalChar == "_" {
-            return "Email @ белгісінен бұрын нүкте, дефис немесе астынғы сызықпен аяқталмауы керек"
+            return InterfaceText.value("Email @ белгісінен бұрын нүкте, дефис немесе астынғы сызықпен аяқталмауы керек")
         }
 
         let dashCount = localPart.filter { $0 == "-" }.count
         if dashCount > 2 {
-            return "Email 2 дефисден көп болмауы керек"
+            return InterfaceText.value("Email 2 дефисден көп болмауы керек")
         }
 
         if localPart.contains("--") || localPart.contains("__") || localPart.contains("..") {
-            return "Email бірінен соң бір дефис, астынғы сызық немесе нүкте болмауы керек"
+            return InterfaceText.value("Email бірінен соң бір дефис, астынғы сызық немесе нүкте болмауы керек")
         }
 
         if localPart.contains(".-") || localPart.contains("-.") ||
            localPart.contains("._") || localPart.contains("_.") ||
            localPart.contains("-_") || localPart.contains("_-") {
-            return "Email дефис, астынғы сызық және нүкте бір-бірінің жанында болмауы керек"
+            return InterfaceText.value("Email дефис, астынғы сызық және нүкте бір-бірінің жанында болмауы керек")
         }
 
         let domainWithoutAt = String(domainPart.dropFirst())
         if domainWithoutAt.isEmpty {
-            return "Email домен бөлігі болуы керек"
+            return InterfaceText.value("Email домен бөлігі болуы керек")
         }
 
         if let firstDomainChar = domainWithoutAt.first, firstDomainChar == "." || firstDomainChar == "-" || firstDomainChar == "_" {
-            return "Домен нүкте, дефис немесе астынғы сызықпен басталмауы керек"
+            return InterfaceText.value("Домен нүкте, дефис немесе астынғы сызықпен басталмауы керек")
         }
 
         if let lastDomainChar = domainWithoutAt.last, lastDomainChar == "." || lastDomainChar == "-" || lastDomainChar == "_" {
-            return "Домен нүкте, дефис немесе астынғы сызықпен аяқталмауы керек"
+            return InterfaceText.value("Домен нүкте, дефис немесе астынғы сызықпен аяқталмауы керек")
         }
 
         if !domainWithoutAt.contains(".") {
-            return "Доменде нүкте болуы керек"
+            return InterfaceText.value("Доменде нүкте болуы керек")
         }
         if domainWithoutAt.contains("..") {
-            return "Email дұрыс форматта емес"
+            return InterfaceText.value("Email дұрыс форматта емес")
         }
 
         if domainPart.hasPrefix("@-") || domainPart.hasPrefix("@_") || domainPart.hasPrefix("@.") {
-            return "Домен @ белгісінен кейін дефис, астынғы сызық немесе нүктемен басталмауы керек"
+            return InterfaceText.value("Домен @ белгісінен кейін дефис, астынғы сызық немесе нүктемен басталмауы керек")
         }
 
         let domainParts = domainWithoutAt.split(separator: ".")
@@ -74,15 +74,15 @@ enum AuthValidation {
             let domainSegment = String(part)
 
             if let firstChar = domainSegment.first, firstChar == "-" || firstChar == "_" {
-                return "Домен бөліктері дефис немесе астынғы сызықпен басталмауы керек"
+                return InterfaceText.value("Домен бөліктері дефис немесе астынғы сызықпен басталмауы керек")
             }
 
             if let lastChar = domainSegment.last, lastChar == "-" || lastChar == "_" {
-                return "Домен бөліктері дефис немесе астынғы сызықпен аяқталмауы керек"
+                return InterfaceText.value("Домен бөліктері дефис немесе астынғы сызықпен аяқталмауы керек")
             }
 
             if domainSegment.contains("--") || domainSegment.contains("__") {
-                return "Доменде бірінен соң бір дефис немесе астынғы сызық болмауы керек"
+                return InterfaceText.value("Доменде бірінен соң бір дефис немесе астынғы сызық болмауы керек")
             }
         }
 
@@ -90,7 +90,7 @@ enum AuthValidation {
         let emailPredicate = NSPredicate(format: "SELF MATCHES %@", emailRegex)
 
         if !emailPredicate.evaluate(with: email) {
-            return "Email дұрыс форматта емес"
+            return InterfaceText.value("Email дұрыс форматта емес")
         }
 
         return nil

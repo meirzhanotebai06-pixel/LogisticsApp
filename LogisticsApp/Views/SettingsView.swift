@@ -3,7 +3,6 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var authService: AuthService
-    @AppStorage("appTheme") private var appThemeRaw = AppTheme.system.rawValue
     @State private var showLogoutAlert = false
 
     private var appVersion: String {
@@ -15,13 +14,9 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                InterfaceLanguagePicker()
                 Section("Сыртқы түрі") {
-                    Picker("Тақырып", selection: $appThemeRaw) {
-                        ForEach(AppTheme.allCases) { theme in
-                            Text(theme.title).tag(theme.rawValue)
-                        }
-                    }
-                    .pickerStyle(.segmented)
+                    AppearancePicker()
                 }
 
                 Section("Қолдау қызметі") {

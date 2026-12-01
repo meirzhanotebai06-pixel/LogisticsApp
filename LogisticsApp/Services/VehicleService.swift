@@ -68,6 +68,16 @@ class VehicleService: ObservableObject {
         )
     }
 
+    func approvedExpiry(userID: String, type: DocumentType) async throws -> Date? {
+        struct Credential: Decodable { let expiry_date: Date? }
+        let rows: [Credential] = try await client.from("current_driver_credentials").select("expiry_date")
+            .eq("driver_id", value: userID).eq("document_type", value: type.rawValue).limit(1).execute().value
+        guard let date = rows.first?.expiry_date else { return nil }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Almaty")!
+        return calendar.startOfDay(for: date) >= calendar.startOfDay(for: Date()) ? date : nil
+    }
+
     // MARK: - Check Document Expiry
 
     func checkExpiringDocuments(userId: String) async throws -> [String] {

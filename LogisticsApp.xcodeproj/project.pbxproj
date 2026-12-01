@@ -92,9 +92,11 @@
 				};
 			};
 			buildConfigurationList = 2B5D4DBF2E9A366300047710 /* Build configuration list for PBXProject "LogisticsApp" */;
-			developmentRegion = en;
+			developmentRegion = kk;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				kk,
+				ru,
 				en,
 				Base,
 			);

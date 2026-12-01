@@ -29,6 +29,21 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-spm-supabase-
 
+      - name: Check freight domain boundaries
+        run: |
+          swiftc LogisticsApp/Models/FreightCore.swift Tests/FreightCore/main.swift -o /tmp/LogisticsAppFreightCoreTests
+          /tmp/LogisticsAppFreightCoreTests
+
+      - name: Set up Node for PostgreSQL replay
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check freight RPC and RLS
+        run: |
+          npm ci --prefix Tests/Database
+          node Tests/Database/freight.test.mjs
+
       - name: Build for iOS Simulator
         run: |
           xcodebuild \

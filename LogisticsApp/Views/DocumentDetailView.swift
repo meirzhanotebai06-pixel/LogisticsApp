@@ -35,6 +35,7 @@ struct DocumentDetailView: View {
     @State private var selectedImageData: Data?
     @State private var existingFileURL: String?
 
+    @State private var approvedUntil: Date?
     @State private var isLoading = false
     @State private var errorMessage: String?
     @State private var showSuccess = false
@@ -69,6 +70,10 @@ struct DocumentDetailView: View {
 
     var body: some View {
         Form {
+            InterfaceLanguagePicker()
+            if let approvedUntil, document?.isVerified != true {
+                LabeledContent("Действующий документ до", value: approvedUntil.formattedDateOnly())
+            }
             if let status = document?.verificationStatus {
                 Section {
                     HStack(spacing: 12) {
@@ -125,26 +130,8 @@ struct DocumentDetailView: View {
                         .scaledToFit()
                         .frame(maxHeight: 200)
                         .cornerRadius(8)
-                } else if let urlString = existingFileURL, let url = URL(string: urlString) {
-                    AsyncImage(url: url) { phase in
-                        switch phase {
-                        case .empty:
-                            ProgressView()
-                                .frame(height: 120)
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .scaledToFit()
-                                .frame(maxHeight: 200)
-                                .cornerRadius(8)
-                        case .failure:
-                            Label("Файл жүктелді, алдын ала көру мүмкін емес", systemImage: "doc.fill")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                        @unknown default:
-                            EmptyView()
-                        }
-                    }
+                } else if let path = existingFileURL {
+                    PrivateDocumentPreview(path: path)
                 }
             }
 
@@ -174,6 +161,10 @@ struct DocumentDetailView: View {
                 }
                 .disabled(!canSave || isLoading)
             }
+        }
+        .task(id: existingFileURL) {
+            guard let id = authService.currentUser?.id else { return }
+            approvedUntil = try? await VehicleService().approvedExpiry(userID: id, type: documentType)
         }
         .navigationTitle(documentType.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -291,25 +282,26 @@ struct DocumentDetailView: View {
     // MARK: - Validation
 
     private var validationError: String? {
+        if selectedImageData == nil && existingFileURL == nil { return InterfaceText.value("Прикрепите фото документа.") }
         if documentNumber.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Құжат нөмірін енгізіңіз"
+            return InterfaceText.value("Құжат нөмірін енгізіңіз")
         }
 
         if documentType.requiresExpiryDate && expiryDate <= issueDate {
-            return "Жарамдылық мерзімі берілген күннен кейін болуы керек"
+            return InterfaceText.value("Жарамдылық мерзімі берілген күннен кейін болуы керек")
         }
 
         switch documentType {
         case .driverLicense:
             if !iin.isEmpty && !AuthValidation.isValidIIN(iin) {
-                return "ЖСН 12 цифрдан тұруы керек"
+                return InterfaceText.value("ЖСН 12 цифрдан тұруы керек")
             }
         case .vehicleRegistration:
             if !vin.isEmpty && !AuthValidation.isValidVIN(vin) {
-                return "VIN-код 17 латын әрпі мен цифрдан тұруы керек (I, O, Q қолданылмайды)"
+                return InterfaceText.value("VIN-код 17 латын әрпі мен цифрдан тұруы керек (I, O, Q қолданылмайды)")
             }
             if !vehicleYear.isEmpty && !AuthValidation.isValidVehicleYear(vehicleYear) {
-                return "Шыққан жылын дұрыс енгізіңіз"
+                return InterfaceText.value("Шыққан жылын дұрыс енгізіңіз")
             }
         case .insurance, .technicalInspection:
             break
@@ -345,7 +337,7 @@ struct DocumentDetailView: View {
         case "pending": return "Тексеруді күтуде"
         case "approved": return "Бекітілген"
         case "rejected": return "Қабылданбаған"
-        default: return "Тексеруді күтуде"
+        default: return InterfaceText.value("Тексеруді күтуде")
         }
     }
 
@@ -354,7 +346,7 @@ struct DocumentDetailView: View {
         case "pending": return "Құжат администратор тарапынан тексерілуде"
         case "approved": return "Құжат бекітілді және қолдануға дайын"
         case "rejected": return "Құжат қабылданбады, деректерді түзетіп қайта жіберіңіз"
-        default: return "Тексеруді күтуде"
+        default: return InterfaceText.value("Тексеруді күтуде")
         }
     }
 

@@ -4,12 +4,14 @@ import MapKit
 struct DriverView: View {
     @EnvironmentObject var authService: AuthService
     @StateObject private var vehicleService = VehicleService()
+    @StateObject private var freightService = FreightService()
     @StateObject private var orderService = OrderService()
     @StateObject private var locationManager = LocationManager()
 
     @State private var selectedTab = 0
     @State private var selectedOrder: Order?
     @State private var isOnDuty = false
+    @State private var verifiedTruck: FreightVehicle?
     @State private var showLogoutAlert = false
     @State private var showVehicleInfo = false
     @State private var showProfileSheet = false
@@ -21,7 +23,7 @@ struct DriverView: View {
     @State private var onlyUrgent = false
 
     private var areDocumentsValid: Bool {
-        vehicleService.areAllDocumentsValid(vehicleInfo: authService.currentUser?.vehicleInfo)
+        vehicleService.areAllDocumentsValid(vehicleInfo: authService.currentUser?.vehicleInfo) && verifiedTruck?.verified == true
     }
 
     private var filteredAvailableOrders: [Order] {
@@ -212,6 +214,9 @@ struct DriverView: View {
                 }
                 if let driverId = authService.currentUser?.id {
                     orderService.listenToDriverWorkspace(driverId: driverId)
+                    Task {
+                        verifiedTruck = try? await freightService.vehicle(driverId)
+                    }
                 }
             }
             .onDisappear {

@@ -45,6 +45,7 @@ struct CitiesDatabase {
         City(nameKZ: "Қостанай", nameRU: "Костанай", nameEN: "Kostanay", coordinate: CLLocationCoordinate2D(latitude: 53.2144, longitude: 63.6246), country: "Қазақстан"),
         City(nameKZ: "Қызылорда", nameRU: "Кызылорда", nameEN: "Kyzylorda", coordinate: CLLocationCoordinate2D(latitude: 44.8479, longitude: 65.4822), country: "Қазақстан"),
         City(nameKZ: "Петропавл", nameRU: "Петропавловск", nameEN: "Petropavl", coordinate: CLLocationCoordinate2D(latitude: 54.8667, longitude: 69.1500), country: "Қазақстан"),
+        City(nameKZ: "Көкшетау", nameRU: "Кокшетау", nameEN: "Kokshetau", coordinate: CLLocationCoordinate2D(latitude: 53.2833, longitude: 69.3833), country: "Қазақстан"),
         City(nameKZ: "Талдықорған", nameRU: "Талдыкорган", nameEN: "Taldykorgan", coordinate: CLLocationCoordinate2D(latitude: 45.0167, longitude: 78.3833), country: "Қазақстан"),
         City(nameKZ: "Түркістан", nameRU: "Туркестан", nameEN: "Turkistan", coordinate: CLLocationCoordinate2D(latitude: 43.3000, longitude: 68.2500), country: "Қазақстан"),
         

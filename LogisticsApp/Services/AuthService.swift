@@ -289,16 +289,16 @@ class AuthService: ObservableObject {
     private func localizeSupabaseError(_ error: Error) -> String {
         let lower = error.localizedDescription.lowercased()
         if lower.contains("already registered") || lower.contains("already exists") {
-            return "Бұл email-мен пайдаланушы тіркелген"
+            return InterfaceText.value("Бұл email-мен пайдаланушы тіркелген")
         }
         if lower.contains("invalid login credentials") {
-            return "Email немесе құпия сөз қате"
+            return InterfaceText.value("Email немесе құпия сөз қате")
         }
         if lower.contains("email not confirmed") {
-            return "Email расталмаған. Поштаңызды тексеріңіз"
+            return InterfaceText.value("Email расталмаған. Поштаңызды тексеріңіз")
         }
         if lower.contains("network") || lower.contains("offline") {
-            return "Желі қатесі. Интернет байланысын тексеріңіз"
+            return InterfaceText.value("Желі қатесі. Интернет байланысын тексеріңіз")
         }
         return "Қате орын алды: \(error.localizedDescription)"
     }

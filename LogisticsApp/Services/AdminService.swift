@@ -11,7 +11,10 @@ enum DocumentVerificationStatus: String {
 @MainActor
 final class AdminService: ObservableObject {
     @Published var drivers: [AppUser] = []
+    @Published var allFreightRequests: [FreightRequest] = []
     @Published var allOrders: [Order] = []
+    @Published var profileNamesByID: [String: String] = [:]
+    @Published var freightVehiclesByDriver: [String: FreightVehicle] = [:]
     @Published var isLoading = false
     @Published var errorMessage: String?
     @Published var updatingDocumentKey: String?
@@ -31,13 +34,21 @@ final class AdminService: ObservableObject {
         }
 
         let channel = client.channel("admin-\(UUID().uuidString)")
+        let freightChanges = channel.postgresChange(AnyAction.self, schema: "public", table: "freight_requests")
         let orderChanges = channel.postgresChange(AnyAction.self, schema: "public", table: "orders")
         let docChanges = channel.postgresChange(AnyAction.self, schema: "public", table: "driver_documents")
+        let truckChanges = channel.postgresChange(AnyAction.self, schema: "public", table: "freight_vehicles")
         self.realtimeChannel = channel
 
         realtimeTask = Task { [weak self] in
             await channel.subscribe()
             await withTaskGroup(of: Void.self) { group in
+                group.addTask { [weak self] in
+                    for await _ in freightChanges {
+                        if Task.isCancelled { return }
+                        await self?.reloadOrders()
+                    }
+                }
                 group.addTask { [weak self] in
                     for await _ in orderChanges {
                         if Task.isCancelled { return }
@@ -46,6 +57,12 @@ final class AdminService: ObservableObject {
                 }
                 group.addTask { [weak self] in
                     for await _ in docChanges {
+                        if Task.isCancelled { return }
+                        await self?.reloadDrivers()
+                    }
+                }
+                group.addTask { [weak self] in
+                    for await _ in truckChanges {
                         if Task.isCancelled { return }
                         await self?.reloadDrivers()
                     }
@@ -65,20 +82,25 @@ final class AdminService: ObservableObject {
         }
     }
 
-    private func reloadAll() async {
+    func reloadAll() async {
         await reloadDrivers()
         await reloadOrders()
     }
 
-    private func reloadDrivers() async {
+    func reloadDrivers() async {
         do {
             let profiles: [ProfileRow] = try await client
                 .from("profiles")
                 .select()
-                .eq("user_type", value: UserType.driver.rawValue)
                 .order("name", ascending: true)
                 .execute()
                 .value
+
+            self.profileNamesByID = Dictionary(
+                uniqueKeysWithValues: profiles.map { ($0.id.lowercased(), $0.name) }
+            )
+
+            let driverProfiles = profiles.filter { $0.userType == UserType.driver.rawValue }
 
             let vehicles: [VehicleRow] = try await client
                 .from("vehicles")
@@ -92,13 +114,24 @@ final class AdminService: ObservableObject {
                 .execute()
                 .value
 
-            let vehicleByDriver = Dictionary(uniqueKeysWithValues: vehicles.map { ($0.driverId, $0) })
-            let docsByDriver = Dictionary(grouping: docRows, by: \.driverId)
+            if let freightTrucks: [FreightVehicle] = try? await client
+                .from("freight_vehicles")
+                .select()
+                .execute()
+                .value {
+                self.freightVehiclesByDriver = Dictionary(
+                    uniqueKeysWithValues: freightTrucks.map { ($0.carrier_id.lowercased(), $0) }
+                )
+            }
 
-            self.drivers = profiles.compactMap { profile in
-                let docs = VehicleDocuments.from(rows: docsByDriver[profile.id] ?? [])
+            let vehicleByDriver = Dictionary(uniqueKeysWithValues: vehicles.map { ($0.driverId.lowercased(), $0) })
+            let docsByDriver = Dictionary(grouping: docRows) { $0.driverId.lowercased() }
+
+            self.drivers = driverProfiles.compactMap { profile in
+                let key = profile.id.lowercased()
+                let docs = VehicleDocuments.from(rows: docsByDriver[key] ?? [])
                 let vehicleInfo: VehicleInfo?
-                if let vehicle = vehicleByDriver[profile.id] {
+                if let vehicle = vehicleByDriver[key] {
                     vehicleInfo = VehicleInfo(
                         model: vehicle.model,
                         plateNumber: vehicle.plateNumber,
@@ -115,7 +148,30 @@ final class AdminService: ObservableObject {
         }
     }
 
-    private func reloadOrders() async {
+    func reloadOrders() async {
+        // 1. Load all freight_requests created for all time by all clients
+        do {
+            var collected: [FreightRequest] = []
+            let batchSize = 500
+            var offset = 0
+            while true {
+                let batch: [FreightRequest] = try await client
+                    .from("freight_requests")
+                    .select()
+                    .order("created_at", ascending: false)
+                    .range(from: offset, to: offset + batchSize - 1)
+                    .execute()
+                    .value
+                collected.append(contentsOf: batch)
+                if batch.count < batchSize { break }
+                offset += batchSize
+            }
+            self.allFreightRequests = collected
+        } catch {
+            // Keep working if freight table is not migrated yet
+        }
+
+        // 2. Load historical parcel orders as well
         do {
             let orderRows: [OrderRow] = try await client
                 .from("orders")
@@ -148,6 +204,7 @@ final class AdminService: ObservableObject {
     func reviewDocument(
         driverId: String,
         documentType: DocumentType,
+        revision: UUID?,
         status: DocumentVerificationStatus,
         rejectionReason: String? = nil
     ) async {
@@ -155,36 +212,19 @@ final class AdminService: ObservableObject {
         updatingDocumentKey = key
         defer { updatingDocumentKey = nil }
 
-        struct ReviewUpdatePayload: Encodable {
-            let isVerified: Bool
-            let verificationStatus: String
-            let rejectionReason: String?
-            let verifiedAt: Date
-
-            enum CodingKeys: String, CodingKey {
-                case isVerified = "is_verified"
-                case verificationStatus = "verification_status"
-                case rejectionReason = "rejection_reason"
-                case verifiedAt = "verified_at"
-            }
+        guard let revision else {
+            errorMessage = "Документ изменился. Обновите данные."
+            return
         }
-
-        let cleanReason = (status == .rejected && !(rejectionReason ?? "").isEmpty) ? rejectionReason : nil
-        let payload = ReviewUpdatePayload(
-            isVerified: status == .approved,
-            verificationStatus: status.rawValue,
-            rejectionReason: cleanReason,
-            verifiedAt: Date()
-        )
-
         do {
-            try await client
-                .from("driver_documents")
-                .update(payload)
-                .eq("driver_id", value: driverId)
-                .eq("document_type", value: documentType.fieldName)
-                .execute()
-
+            let params = [
+                "p_driver": driverId,
+                "p_type": documentType.rawValue,
+                "p_revision": revision.uuidString,
+                "p_status": status.rawValue,
+                "p_reason": rejectionReason ?? ""
+            ]
+            try await client.rpc("review_driver_document", params: params).execute()
             await reloadDrivers()
         } catch {
             errorMessage = "Құжат статусын өзгерту сәтсіз: \(error.localizedDescription)"

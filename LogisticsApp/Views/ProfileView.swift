@@ -15,7 +15,12 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
+                InterfaceLanguagePicker()
                 if let user = authService.currentUser {
+                    if user.userType == .driver {
+                        ApprovedTruckCard(driverID: user.id)
+                        NavigationLink("Мой транспорт") { VehicleInfoView() }
+                    }
                     Section("Аккаунт") {
                         HStack {
                             Text("Рөл")

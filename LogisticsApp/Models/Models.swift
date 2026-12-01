@@ -38,19 +38,19 @@ enum DocumentType: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .insurance: return "Сақтандыру"
-        case .driverLicense: return "Жүргізуші куәлігі"
-        case .vehicleRegistration: return "Техпаспорт"
-        case .technicalInspection: return "Техосмотр"
+        case .insurance: return InterfaceText.value("Сақтандыру")
+        case .driverLicense: return InterfaceText.value("Жүргізуші куәлігі")
+        case .vehicleRegistration: return InterfaceText.value("Техпаспорт")
+        case .technicalInspection: return InterfaceText.value("Техосмотр")
         }
     }
 
     var description: String {
         switch self {
-        case .insurance: return "Көлік сақтандыру полисі"
-        case .driverLicense: return "Жүргізуші куәлігі"
-        case .vehicleRegistration: return "Көлік техникалық паспорты"
-        case .technicalInspection: return "Техникалық тексеру куәлігі"
+        case .insurance: return InterfaceText.value("Көлік сақтандыру полисі")
+        case .driverLicense: return InterfaceText.value("Жүргізуші куәлігі")
+        case .vehicleRegistration: return InterfaceText.value("Көлік техникалық паспорты")
+        case .technicalInspection: return InterfaceText.value("Техникалық тексеру куәлігі")
         }
     }
 
@@ -64,6 +64,7 @@ enum DocumentType: String, CaseIterable, Identifiable {
 }
 
 struct DocumentInfo: Codable {
+    var revision: UUID? = nil
     let number: String
     let expiryDate: Date?
     let isVerified: Bool
@@ -92,7 +93,9 @@ struct DocumentInfo: Codable {
 
     var isExpired: Bool {
         guard let expiryDate else { return false }
-        return expiryDate < Date()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Almaty")!
+        return calendar.startOfDay(for: expiryDate) < calendar.startOfDay(for: Date())
     }
 
     var daysUntilExpiry: Int? {
@@ -108,9 +111,9 @@ enum UserType: String, Codable {
 
     var displayTitle: String {
         switch self {
-        case .client: return "Клиент"
-        case .driver: return "Жүргізуші"
-        case .admin: return "Администратор"
+        case .client: return InterfaceText.value("Клиент")
+        case .driver: return InterfaceText.value("Жүргізуші")
+        case .admin: return InterfaceText.value("Администратор")
         }
     }
 }
@@ -166,6 +169,7 @@ struct VehicleRow: Codable {
 }
 
 struct DriverDocumentRow: Codable {
+    var revision: UUID? = nil
     let driverId: String
     let documentType: String
     let number: String
@@ -190,6 +194,7 @@ struct DriverDocumentRow: Codable {
     let inspectionCenter: String?
 
     enum CodingKeys: String, CodingKey {
+        case revision
         case driverId = "driver_id"
         case documentType = "document_type"
         case number
@@ -216,6 +221,7 @@ struct DriverDocumentRow: Codable {
 
     func toDocumentInfo() -> DocumentInfo {
         DocumentInfo(
+            revision: revision,
             number: number,
             expiryDate: expiryDate,
             isVerified: isVerified,
@@ -369,10 +375,10 @@ enum TariffType: String, CaseIterable, Codable {
 
     var deliveryTime: String {
         switch self {
-        case .express: return "1-2 күн"
-        case .standard: return "3-5 күн"
-        case .economy: return "5-7 күн"
-        case .international: return "7-14 күн"
+        case .express: return InterfaceText.value("1-2 күн")
+        case .standard: return InterfaceText.value("3-5 күн")
+        case .economy: return InterfaceText.value("5-7 күн")
+        case .international: return InterfaceText.value("7-14 күн")
         }
     }
 }

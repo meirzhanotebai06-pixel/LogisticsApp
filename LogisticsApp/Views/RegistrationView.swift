@@ -9,164 +9,66 @@ struct RegistrationView: View {
     @State private var confirmPassword = ""
     @State private var name = ""
     @State private var phone = ""
-    @State private var selectedUserType: UserType = .client
-    @State private var showPassword = false
+    @State private var selectedUserType: UserType
     @State private var isLoading = false
     @State private var errorMessage = ""
 
+    init(initialRole: UserType = .client) {
+        _selectedUserType = State(initialValue: initialRole == .driver ? .driver : .client)
+    }
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    VStack(spacing: 8) {
-                        Text("Тіркелу")
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
+            AccessLayout(title: "Аккаунт ашу", subtitle: "Жұмыс түрін таңдап, байланыс деректеріңізді енгізіңіз.") {
+                VStack(alignment: .leading, spacing: 16) {
+                    StitchRoleSelector(selection: $selectedUserType)
+                        .accessibilityLabel(Text("Аккаунт түрі"))
 
-                        Text("Жаңа аккаунт жасау")
-                            .font(.title3)
-                            .foregroundColor(.secondary)
+                    Text(selectedUserType == .client ? "Тасымалдауға өтінім жасап, ұсыныстарды салыстырасыз." : "Өтінімдерді қарап, рейс бағасын ұсынасыз.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+
+                    AccessField(title: "Аты-жөні") {
+                        TextField("Аты-жөні", text: $name, prompt: Text("Айдар Нұрлан"))
+                            .textInputAutocapitalization(.words).textContentType(.name)
                     }
-                    .padding(.top, 20)
 
-                    VStack(spacing: 16) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Аккаунт түрі")
-                                .font(.headline)
-
-                            Picker("Аккаунт түрі", selection: $selectedUserType) {
-                                Text("Клиент").tag(UserType.client)
-                                Text("Жүргізуші").tag(UserType.driver)
-                            }
-                            .pickerStyle(.segmented)
-                        }
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Аты-жөні")
-                                .font(.headline)
-
-                            TextField("Айдар Нұрлан", text: $name)
-                                .textFieldStyle(.roundedBorder)
-                                .textInputAutocapitalization(.words)
-                                .textContentType(.name)
-                        }
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Телефон нөмірі")
-                                .font(.headline)
-
-                            TextField("+77001234567", text: $phone)
-                                .textFieldStyle(.roundedBorder)
-                                .keyboardType(.phonePad)
-                                .textContentType(.telephoneNumber)
-
-                            if !phone.isEmpty && !AuthValidation.isValidPhone(phone) {
-                                Text("Мысалы: +77001234567 немесе 87001234567")
-                                    .font(.caption)
-                                    .foregroundColor(.orange)
-                            }
-                        }
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Электрондық пошта")
-                                .font(.headline)
-
-                            TextField("example@domain.com", text: $email)
-                                .textFieldStyle(.roundedBorder)
-                                .keyboardType(.emailAddress)
-                                .textInputAutocapitalization(.never)
-                                .autocorrectionDisabled()
-                                .textContentType(.emailAddress)
-                        }
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Құпия сөз")
-                                .font(.headline)
-
-                            HStack {
-                                Group {
-                                    if showPassword {
-                                        TextField("Кемінде 6 таңба", text: $password)
-                                    } else {
-                                        SecureField("Кемінде 6 таңба", text: $password)
-                                    }
-                                }
-                                .textContentType(.newPassword)
-
-                                Button {
-                                    showPassword.toggle()
-                                } label: {
-                                    Image(systemName: showPassword ? "eye.slash" : "eye")
-                                        .foregroundColor(.secondary)
-                                }
-                            }
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 8)
-                            .background(Color(.secondarySystemGroupedBackground))
-                            .cornerRadius(8)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(Color(.separator), lineWidth: 0.5)
-                            )
-                        }
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Құпия сөзді растау")
-                                .font(.headline)
-
-                            SecureField("Құпия сөзді қайта енгізіңіз", text: $confirmPassword)
-                                .textFieldStyle(.roundedBorder)
-                                .textContentType(.newPassword)
-
-                            if !confirmPassword.isEmpty && password != confirmPassword {
-                                Text("Құпия сөздер сәйкес келмейді")
-                                    .font(.caption)
-                                    .foregroundColor(.red)
-                            }
-                        }
+                    AccessField(title: "Телефон нөмірі") {
+                        TextField("Телефон нөмірі", text: $phone, prompt: Text("+77001234567"))
+                            .keyboardType(.phonePad).textContentType(.telephoneNumber)
                     }
-                    .padding(.horizontal)
+                    if !phone.isEmpty && !AuthValidation.isValidPhone(phone) {
+                        Text("Мысалы: +77001234567 немесе 87001234567")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
 
+                    AccessField(title: "Электрондық пошта") {
+                        TextField("Электрондық пошта", text: $email, prompt: Text(verbatim: "example@domain.com"))
+                            .keyboardType(.emailAddress).textInputAutocapitalization(.never)
+                            .autocorrectionDisabled().textContentType(.emailAddress)
+                    }
+
+                    AccessPasswordField(title: "Құпия сөз", prompt: "Кемінде 6 таңба", contentType: .newPassword, password: $password)
+
+                    AccessPasswordField(title: "Құпия сөзді растау", prompt: "Құпия сөзді қайта енгізіңіз", contentType: .newPassword, password: $confirmPassword)
+
+                    if !confirmPassword.isEmpty && password != confirmPassword {
+                        Label("Құпия сөздер сәйкес келмейді", systemImage: "exclamationmark.circle.fill")
+                            .font(.subheadline)
+                            .foregroundStyle(.red)
+                    }
                     if !errorMessage.isEmpty {
-                        Text(errorMessage)
-                            .foregroundColor(.red)
-                            .font(.caption)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                        Label(errorMessage, systemImage: "exclamationmark.circle.fill")
+                            .font(.subheadline)
+                            .foregroundStyle(.red)
                     }
 
-                    Button(action: register) {
-                        if isLoading {
-                            ProgressView()
-                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
-                                .frame(maxWidth: .infinity)
-                        } else {
-                            Text("Тіркелу")
-                                .fontWeight(.semibold)
-                                .frame(maxWidth: .infinity)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(isFormValid ? Color.blue : Color.gray)
-                    .foregroundColor(.white)
-                    .cornerRadius(12)
-                    .padding(.horizontal)
-                    .disabled(!isFormValid || isLoading)
-
-                    Button("Аккаунтыңыз бар ма? Кіру") {
-                        dismiss()
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .foregroundColor(.blue)
-                    .background(Color(.secondarySystemGroupedBackground))
-                    .cornerRadius(12)
-                    .padding(.horizontal)
-                    .padding(.bottom, 20)
+                    AccessSubmit(title: "Тіркелу", busy: isLoading, icon: "arrow.right", action: register)
+                        .disabled(!isFormValid || isLoading)
+                        .padding(.top, 4)
                 }
             }
-            .background(Color(.systemGroupedBackground))
             .navigationTitle("Тіркелу")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -202,7 +104,7 @@ struct RegistrationView: View {
             if success {
                 dismiss()
             } else {
-                errorMessage = message ?? "Тіркелу кезінде қате орын алды"
+                errorMessage = message ?? InterfaceText.value("Тіркелу кезінде қате орын алды")
             }
         }
     }

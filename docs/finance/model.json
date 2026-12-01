@@ -9,7 +9,7 @@
   "orders_per_week": 40,
   "weeks_per_year": 50,
   "minutes_saved": 10,
-  "operator_rate": 2500,
+  "customer_staff_rate": 2500,
   "error_incidents_per_month": 2,
   "error_hours": 2,
   "error_reduction": 0.5,

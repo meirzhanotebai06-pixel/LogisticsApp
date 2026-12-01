@@ -12,8 +12,8 @@ extra = pro_year - assumed_year
 
 
 def economics(tco):
-    annual = (m["orders_per_week"] * m["weeks_per_year"] * m["minutes_saved"] / 60 * m["operator_rate"]
-              + m["error_incidents_per_month"] * 12 * m["error_hours"] * m["operator_rate"] * m["error_reduction"])
+    annual = (m["orders_per_week"] * m["weeks_per_year"] * m["minutes_saved"] / 60 * m["customer_staff_rate"]
+              + m["error_incidents_per_month"] * 12 * m["error_hours"] * m["customer_staff_rate"] * m["error_reduction"])
     effects = [annual * m["year1_effect_share"], annual, annual]
     flows = [e - c for e, c in zip(effects, tco)]
     npv = sum(f / (1 + m["discount_rate"]) ** y for y, f in enumerate(flows, 1))

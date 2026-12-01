@@ -1,4 +1,4 @@
-"""Файлы из JSON-источников: финмодель .ods, story map, WBS, зависимости, RAID, прогноз и факт, слайды.
+"""Файлы из JSON-источников: финмодель .ods, story map, WBS, зависимости, RAID, слайд оценки.
   python3 scripts/pm.py all && python3 scripts/build_artifacts.py     (нужны matplotlib и python-pptx)
 """
 import json, zipfile
@@ -153,18 +153,7 @@ def plans():
     lines += ["", "## Зависимости", "", "[Реестр](../plan/dependencies.md)."]
     md("docs/security/raid.md", lines)
 
-    f, d, mc = R["flow"], R["dora"], R["monte_carlo"]
-    md("docs/portfolio/forecast-vs-fact.md", ["# Прогноз и факт (ЛЗ 15)", "", f"Данные на {d['collected_at'][:10]}.", ""] + table(
-        ["Показатель", "План / прогноз", "Факт", "Причина отклонения"], [
-            ["Срок бэклога", f"P85 {mc['levels']['P85']['date']} (учебный ряд)", "ещё не наступил", "—"],
-            ["Объём", f"{f['issues']} issues", f"закрыто {f['closed']}", "статусы не обновлялись"],
-            ["Трудозатраты", f"{p['scope']} ч", "нет данных", "часы не учитывались"],
-            ["Расход резерва", f"{p['reserve']} ч", "нет данных", "часы не учитывались"],
-            ["Развёртывания", "≥ 1 в неделю", d["deployments"], "первое развёртывание 2026-12-01 после I-01"],
-            ["UAT", "≥ 8 сценариев", "не проводился", "нужны внешние участники"]]))
 
-
-# ---------- ЛЗ 6, 15: слайды ----------
 def slides():
     from pptx import Presentation
     from pptx.util import Inches, Pt
@@ -195,22 +184,8 @@ def slides():
         "Что изменит прогноз: реальный темп, новые задачи, внешние согласования", "Пересмотр прогноза: 15 декабря 2026"])
     estimate.save(ROOT / "docs/portfolio/estimate-slide.pptx")
 
-    p = deck()
-    slide(p, "LogisticsApp", ["iOS-приложение грузоперевозок: клиент, перевозчик, администратор", "Команда: ________   Дата защиты: ________"])
-    slide(p, "Проблема в цифрах", ["Обработка заявки 15 минут (допущение)", "40 заявок в неделю (допущение)", "Цель: 5 минут за 3 месяца пилота"])
-    slide(p, "Живая демонстрация (4 минуты)", ["Заявка → подсказка категории → публикация", "Предложение перевозчика → выбор → этапы рейса", "Настройки: история релизов и надёжность", "Запасной вариант: записанное видео — ещё не записано"])
-    slide(p, "Экономика", [f"ROI 3 года: {fin['roi_3y_pct']} %, NPV {fin['npv']} ₸", f"Затраты +30 %: ROI {fin['sensitivity']['Шығын +30 %']} %",
-        f"Безубыточность тарифа: {fin['unit_breakeven_orders_month']} заявок в месяц против плановых {fin['planned_orders_month']}", "Все исходные числа — допущения"])
-    slide(p, "Прогноз и факт", [f"Задач {f['issues']}, закрыто {f['closed']}", f"P85: {mc['levels']['P85']['date']} (учебный темп)", "Факт часов не учитывался"], "docs/metrics/monte-carlo.png")
-    slide(p, "Поток и DORA", [f"Успешных развёртываний: {d['deployments']} из {d['main_runs']}", f"Lead time {d['lead_time_h_p85']} ч (выборка {d['lead_time_sample']}); восстановление {d['mttr_min']} мин", f"Открытые инциденты: {', '.join(d['open_incidents']) or 'нет'}"], "docs/metrics/cfd.png")
-    slide(p, "Риски", [f"{x['id']}: {x['text']} ({x['emv']:g} ч)" for x in k["top5"][:3]] + [f"EMV {k['emv_total']} ч против резерва {k['capacity_reserve']} ч"])
-    hold = R["evals"][1]
-    slide(p, "Решение по ИИ-функции", ["Правила по ключевым словам, LLM не включаем", f"Свой набор: macro F1 {R['evals'][0]['macro_f1']:.2f}; трудные примеры: {hold['macro_f1']:.2f}", "Подсказка не меняет заявку и отключается флагом"])
-    slide(p, "Уроки и передача", ["Без защиты ветки CI только сообщает об ошибке", "Число без источника нельзя защитить", "Статус задачи обновляется в день изменения", "Передача: runbook, релизный план, журнал инцидентов"])
-    p.save(ROOT / "docs/portfolio/defense.pptx")
-
 
 if __name__ == "__main__":
     for build in (finmodel, story_map, plans, slides):
         build()
-    print("finmodel.ods, story-map.png, wbs.md, dependencies.md, raid.md, forecast-vs-fact.md, estimate-slide.pptx, defense.pptx")
+    print("finmodel.ods, story-map.png, wbs.md, dependencies.md, raid.md, estimate-slide.pptx")

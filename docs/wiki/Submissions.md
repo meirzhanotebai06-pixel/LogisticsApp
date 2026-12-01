@@ -17,4 +17,3 @@
 | 12 | | [открыть](../ai/feature-card.md) | |
 | 13 | | [открыть](../pm-assistant/README.md) | |
 | 14 | | [открыть](../plan/portfolio_wsjf.json) | |
-| 15 | | [открыть](../portfolio/README.md) | |

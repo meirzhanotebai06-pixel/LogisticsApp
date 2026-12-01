@@ -173,7 +173,7 @@ def lab9():
     r.p("Тар жер: жұмыс Backlog пен Ready-де тұр, ағын басталмаған. Литтл заңын тексеру мүмкін емес (throughput = 0). "
         "Ескі есептегі екі спринт пен «Code Review тар жері» — оқу симуляциясы, репозиторий дерегімен расталмайды.")
     r.p("Ретроспективаның бір әрекеті: әр өзгеріс PR арқылы және «Closes #N» бар. Иесі: Мейіржан Ө. Метрика: main-ге PR-сыз коммит 0. Мерзімі: 2026-12-15.")
-    r.save("kanban-flow", ["docs/process/kanban.json", "scripts/collect_github.py", "docs/metrics/flow-history.csv", "docs/portfolio/lessons-learned.md"],
+    r.save("kanban-flow", ["docs/process/kanban.json", "scripts/collect_github.py", "docs/metrics/flow-history.csv", "docs/process/retrospective.md"],
            ["Екі нақты спринт өткізіп, карточкаларды сол күні жылжыту", "Тақтаның CSV экспортын қоса тіркеу"])
 
 
@@ -260,18 +260,8 @@ def lab14():
            ["Демеушімен рөлдік әңгіме", "Факт сағаттарын есепке алу"])
 
 
-def lab15():
-    r = Report(15, "Қорытынды: жоспар мен факт, алынған сабақтар", "Жобаны қорғауға арналған адал қорытынды.")
-    r.table(["Бағыт", "Жоспар", "Факт"], [["Мүмкіндік / көлем", f"{R['plan']['capacity']} сағ", f"жоспарланған көлем {R['plan']['scope']} сағ; факт сағат жазылмаған"],
-            ["Throughput", "апта сайын жеткізу", f"жабылған issue {R['flow']['closed']}"], ["CI", "жасыл main", f"жасыл; {R['dora']['mttr_min']} мин ішінде қалпына келтірілді"],
-            ["UAT", "≥ 8 сценарий", "өткізілмеген"], ["ЖИ", "macro F1 ≥ 0,8 нақты деректе", "тек синтетикалық жиындар"]])
-    r.table(["Не болды", "Не түсіндік", "Не өзгертеміз"], [["Merge ескі файлдарды қайтарды", "қорғалмаған тармақта CI тек хабарлайды", "PR және міндетті тексеру"],
-            ["Метрикалардың дереккөзі болмаған", "дәлелсіз санды қорғау мүмкін емес", "метрика тек скрипттен"], ["Issue жылжымаған", "ағын өлшенбейді", "статусты сол күні жаңарту"]])
-    r.save("final-retrospective", ["docs/portfolio/README.md", "docs/portfolio/lessons-learned.md", "docs/portfolio/forecast-vs-fact.md", "docs/portfolio/defense.pptx"], ["Презентацияны тексеріп репетиция жасау, демо видеосы, резюме, 90 секундтық әңгіме"])
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (lab2, lab3, lab4, lab5, lab6, lab7, lab8, lab9, lab10, lab11, lab12, lab13, lab14, lab15):
+    for build in (lab2, lab3, lab4, lab5, lab6, lab7, lab8, lab9, lab10, lab11, lab12, lab13, lab14):
         build()
     print(f"{len(list(OUT.glob('*.docx')))} reports -> {OUT.relative_to(ROOT)}")

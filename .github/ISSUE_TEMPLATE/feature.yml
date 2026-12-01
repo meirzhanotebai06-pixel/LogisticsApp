@@ -24,7 +24,7 @@ body:
     id: risks
     attributes:
       label: Риски и зависимости
-      description: Укажите влияние на Firebase, данные, безопасность и другие задачи.
+      description: Укажите влияние на Supabase, данные, безопасность и другие задачи.
     validations:
       required: true
 

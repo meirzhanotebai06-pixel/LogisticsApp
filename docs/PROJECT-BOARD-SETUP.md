@@ -4,7 +4,7 @@
 
 Рекомендуемое имя репозитория: `LogisticsApp`.
 
-Перед публикацией необходимо убедиться, что в историю Git не попали `GoogleService-Info.plist`, каталоги сборки, пользовательские данные Xcode и другие локальные файлы. Эти пути уже добавлены в `.gitignore`.
+Перед публикацией необходимо убедиться, что в историю Git не попали `Secrets.plist`, каталоги сборки, пользовательские данные Xcode и другие локальные файлы. Эти пути уже добавлены в `.gitignore`.
 
 ## Типы задач
 
@@ -38,7 +38,7 @@
 |---|---|---|
 | Type | Single select | Epic, Feature, User Story, Task, Bug, Research, Documentation |
 | Priority | Single select | P0 Critical, P1 High, P2 Medium, P3 Low |
-| Component | Single select | Auth, Client, Driver, Orders, Tracking, Maps, Vehicle Docs, Firebase, UX, Documentation |
+| Component | Single select | Auth, Client, Driver, Orders, Tracking, Maps, Vehicle Docs, Supabase, UX, Documentation |
 | Size | Single select | XS, S, M, L, XL |
 | Iteration | Iteration | Двухнедельные итерации |
 | Risk | Single select | Low, Medium, High |
@@ -68,7 +68,7 @@
 
 - `type:feature`, `type:bug`, `type:task`, `type:research`, `type:docs`;
 - `priority:P0`, `priority:P1`, `priority:P2`, `priority:P3`;
-- `component:auth`, `component:orders`, `component:tracking`, `component:firebase`, `component:maps`;
+- `component:auth`, `component:orders`, `component:tracking`, `component:supabase`, `component:maps`;
 - `risk:high`, `blocked`, `security`.
 
 ## Порядок запуска пространства

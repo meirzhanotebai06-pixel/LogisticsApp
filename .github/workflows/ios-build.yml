@@ -70,7 +70,7 @@ jobs:
         run: ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LogisticsApp.app LogisticsApp-simulator.zip
 
       - name: Publish build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: LogisticsApp-simulator-${{ github.sha }}
           path: LogisticsApp-simulator.zip

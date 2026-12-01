@@ -4,3 +4,5 @@ numpy
 scikit-learn
 streamlit
 matplotlib
+python-docx
+python-pptx

@@ -231,11 +231,15 @@ final class FreightService: ObservableObject {
     }
     private func call<P: Encodable>(_ name: String, _ params: P, trace: String = UUID().uuidString) async throws {
         logger.info("RPC start: \(name, privacy: .public) trace=\(trace, privacy: .public)")
+        let started = Date()
         do {
             _ = try await client.rpc(name, params: params).execute()
+            ServiceMonitor.shared.record(operation: name, succeeded: true, since: started)
             logger.info("RPC success: \(name, privacy: .public) trace=\(trace, privacy: .public)")
         } catch {
             logger.error("RPC failed: \(name, privacy: .public) trace=\(trace, privacy: .public)")
+            // Отказ по бизнес-правилу — сервер ответил корректно и не расходует error budget.
+            ServiceMonitor.shared.record(operation: name, succeeded: isDefiniteRejection(error), since: started)
             throw error
         }
     }

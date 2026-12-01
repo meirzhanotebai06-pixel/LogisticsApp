@@ -1,0 +1,10 @@
+name: Техническая задача
+description: Техдолг, инфраструктура, действие из postmortem
+title: "[Tech] "
+labels: ["type:task"]
+body:
+  - type: textarea
+    attributes: { label: Результат и проверка }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Связанный риск или инцидент", placeholder: "R20 / I-01" }

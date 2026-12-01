@@ -1,0 +1,9 @@
+# ЛЗ 10: небольшой набор правил, чтобы проверка оставалась зелёной и расширялась постепенно.
+included:
+  - LogisticsApp
+  - Tests
+only_rules:
+  - duplicate_imports
+  - duplicated_key_in_dictionary_literal
+  - unused_setter_value
+  - weak_delegate

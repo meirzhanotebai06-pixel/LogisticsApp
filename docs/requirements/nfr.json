@@ -1,0 +1,114 @@
+[
+  {
+    "id": "NFR-01",
+    "category": "Өнімділік",
+    "requirement": "Тапсырыс тізімі 1 000 жазбада p95 ≤ 2,0 с",
+    "verification": "Staging, 30 сеанс, 10 минут",
+    "status": "not_run",
+    "evidence": ""
+  },
+  {
+    "id": "NFR-02",
+    "category": "Өнімділік",
+    "requirement": "Тапсырыс жіберу p95 ≤ 3,0 с",
+    "verification": "Tests/load/order_flow.js (k6) және қолданбадағы ServiceLevelWindow",
+    "status": "instrumented",
+    "evidence": "LogisticsApp/Models/ServiceLevel.swift"
+  },
+  {
+    "id": "NFR-03",
+    "category": "Масштабталу",
+    "requirement": "50 қатарлас пайдаланушы, 5 000 тапсырыс кезінде NFR-01 сақталады",
+    "verification": "k6, 15 минут",
+    "status": "not_run",
+    "evidence": "Tests/load/order_flow.js"
+  },
+  {
+    "id": "NFR-04",
+    "category": "Қолжетімділік",
+    "requirement": "08:00–22:00 аралығында айлық ≥ 99 %",
+    "verification": "5 минут сайын синтетикалық тексеру",
+    "status": "not_run",
+    "evidence": ""
+  },
+  {
+    "id": "NFR-05",
+    "category": "Қауіпсіздік",
+    "requirement": "Өзге тапсырысты оқу/өзгерту 0 жағдай",
+    "verification": "RLS оң және теріс тесттері",
+    "status": "automated",
+    "evidence": "Tests/Database/freight.test.mjs"
+  },
+  {
+    "id": "NFR-06",
+    "category": "Қауіпсіздік",
+    "requirement": "Құжатты рұқсатсыз жүктеу 0 жағдай",
+    "verification": "Storage 10 рөлдік тесті",
+    "status": "partial",
+    "evidence": "Tests/Database/freight.test.mjs"
+  },
+  {
+    "id": "NFR-07",
+    "category": "Аудит",
+    "requirement": "Мәртебе өзгерісінің 100 %-ы журналда",
+    "verification": "20 ауысуды журналмен салыстыру",
+    "status": "partial",
+    "evidence": "supabase/migrations/202611270001_freight.sql"
+  },
+  {
+    "id": "NFR-08",
+    "category": "Қалпына келтіру",
+    "requirement": "RPO ≤ 24 сағ, RTO ≤ 4 сағ",
+    "verification": "Ай сайын тест жобаға қалпына келтіру",
+    "status": "not_run",
+    "evidence": "docs/ops/runbook.md"
+  },
+  {
+    "id": "NFR-09",
+    "category": "Дербес деректер",
+    "requirement": "Жою сұрауынан кейін 30 күнде өшіру",
+    "verification": "Тест тіркелгісімен тексеру",
+    "status": "not_run",
+    "evidence": ""
+  },
+  {
+    "id": "NFR-10",
+    "category": "Локализация",
+    "requirement": "Негізгі 8 экранда kk/ru 100 %",
+    "verification": "8 экран × 2 тіл чек-листі",
+    "status": "partial",
+    "evidence": "docs/REVIEW_KK_RU_VERIFICATION.md"
+  },
+  {
+    "id": "NFR-11",
+    "category": "Қолжетімді интерфейс",
+    "requirement": "Контраст ≥ 4,5:1; Dynamic Type 200 % кезінде қиылу 0",
+    "verification": "Accessibility Inspector",
+    "status": "not_run",
+    "evidence": ""
+  },
+  {
+    "id": "NFR-12",
+    "category": "Үйлесімділік",
+    "requirement": "iOS 17 және 18, 3 экран өлшемі, 8 сценарий",
+    "verification": "6 конфигурация матрицасы",
+    "status": "not_run",
+    "evidence": ""
+  },
+  {
+    "id": "NFR-13",
+    "category": "Эксплуатация",
+    "requirement": "Қате үлесі 5 минутта 2 %-дан асса ескерту",
+    "verification": "10 әдейі қате, ескерту уақытын өлшеу",
+    "status": "not_run",
+    "evidence": ""
+  },
+  {
+    "id": "NFR-14",
+    "category": "Тұтастық",
+    "requirement": "Қатар қабылдауда 100/100 жағдайда бір ғана орындаушы",
+    "verification": "Екі клиенттен қатар жазатын тест",
+    "status": "not_run",
+    "evidence": ""
+  }
+]

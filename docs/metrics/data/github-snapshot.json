@@ -1,0 +1,572 @@
+{
+ "repo": "meirzhanotebai06-pixel/LogisticsApp",
+ "collected_at": "2026-12-01T16:37:15+00:00",
+ "issues": [
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:10Z",
+   "labels": [
+    "priority:P1",
+    "type:task"
+   ],
+   "number": 1,
+   "state": "OPEN",
+   "title": "[Task] Настроить проверку pull request"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:10Z",
+   "labels": [
+    "priority:P2",
+    "type:research"
+   ],
+   "number": 2,
+   "state": "OPEN",
+   "title": "[Research] Проверить сценарий первого заказа"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:10Z",
+   "labels": [
+    "priority:P1",
+    "risk:high",
+    "type:feature"
+   ],
+   "number": 3,
+   "state": "OPEN",
+   "title": "[Feature] Контролировать переходы статусов заказа"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:10Z",
+   "labels": [
+    "priority:P2",
+    "type:feature"
+   ],
+   "number": 4,
+   "state": "OPEN",
+   "title": "[Feature] Добавить уведомления об изменении статуса"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:10Z",
+   "labels": [
+    "priority:P1",
+    "risk:high",
+    "type:task"
+   ],
+   "number": 5,
+   "state": "OPEN",
+   "title": "[Task] Добавить тесты жизненного цикла заказа"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:10Z",
+   "labels": [
+    "priority:P2",
+    "type:feature"
+   ],
+   "number": 6,
+   "state": "OPEN",
+   "title": "[Feature] Добавить фильтрацию заказов водителя"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:11Z",
+   "labels": [
+    "priority:P2",
+    "type:docs"
+   ],
+   "number": 7,
+   "state": "OPEN",
+   "title": "[Docs] Описать настройку Firebase"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:11Z",
+   "labels": [
+    "priority:P1",
+    "type:bug"
+   ],
+   "number": 8,
+   "state": "OPEN",
+   "title": "[Bug] Обработать ошибку загрузки профиля после входа"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:11Z",
+   "labels": [
+    "priority:P2",
+    "type:task"
+   ],
+   "number": 9,
+   "state": "OPEN",
+   "title": "[Task] Проверить локализацию интерфейса"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:11Z",
+   "labels": [
+    "priority:P2",
+    "type:task"
+   ],
+   "number": 10,
+   "state": "OPEN",
+   "title": "[Task] Очистить TrackingService от устаревших реализаций"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:11Z",
+   "labels": [
+    "priority:P1",
+    "risk:high",
+    "security",
+    "type:task"
+   ],
+   "number": 11,
+   "state": "OPEN",
+   "title": "[Task] Проверить безопасность документов автомобиля"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:12Z",
+   "labels": [
+    "priority:P1",
+    "type:feature"
+   ],
+   "number": 12,
+   "state": "OPEN",
+   "title": "[Feature] Показать состояние ошибки Firebase"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:13Z",
+   "labels": [
+    "priority:P1",
+    "type:feature"
+   ],
+   "number": 13,
+   "state": "OPEN",
+   "title": "[Feature] Добавить отмену заказа клиентом"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-09-22T11:53:13Z",
+   "labels": [
+    "risk:high",
+    "priority:P0",
+    "security",
+    "type:task"
+   ],
+   "number": 14,
+   "state": "OPEN",
+   "title": "[Task] Проверить правила доступа Firestore"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:20Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:access",
+    "slice:mvp"
+   ],
+   "number": 15,
+   "state": "OPEN",
+   "title": "[LZ4 LA-01] Клиент: электрондық пошта арқылы тіркелгім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:22Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:access",
+    "slice:mvp"
+   ],
+   "number": 16,
+   "state": "OPEN",
+   "title": "[LZ4 LA-02] Жүргізуші: өз рөліммен жүйеге кіргім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:23Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:order",
+    "slice:mvp"
+   ],
+   "number": 17,
+   "state": "OPEN",
+   "title": "[LZ4 LA-03] Клиент: бағыт пен жүк бойынша тарифті алдын ала көргім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:26Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:order",
+    "slice:mvp"
+   ],
+   "number": 18,
+   "state": "OPEN",
+   "title": "[LZ4 LA-04] Клиент: жөнелту және жеткізу деректерімен тапсырыс жасағым келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:30Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:order",
+    "slice:mvp"
+   ],
+   "number": 19,
+   "state": "OPEN",
+   "title": "[LZ4 LA-05] Клиент: тапсырыс нысанында қате деректі бірден білгім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:32Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:order",
+    "slice:mvp"
+   ],
+   "number": 20,
+   "state": "OPEN",
+   "title": "[LZ4 LA-06] Клиент: өз тапсырыстарымның тізімін көргім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:34Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:delivery",
+    "slice:mvp"
+   ],
+   "number": 21,
+   "state": "OPEN",
+   "title": "[LZ4 LA-07] Жүргізуші: қолжетімді тапсырыстарды көргім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:37Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:delivery",
+    "slice:mvp"
+   ],
+   "number": 22,
+   "state": "OPEN",
+   "title": "[LZ4 LA-08] Жүргізуші: бос тапсырысты қабылдағым келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:40Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:delivery",
+    "slice:mvp"
+   ],
+   "number": 23,
+   "state": "OPEN",
+   "title": "[LZ4 LA-09] Жүргізуші: жеткізу мәртебесін кезең-кезеңмен жаңартқым келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:44Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:tracking",
+    "slice:mvp"
+   ],
+   "number": 24,
+   "state": "OPEN",
+   "title": "[LZ4 LA-10] Клиент: тапсырыс мәртебесін ашып көргім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:46Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:delivery",
+    "slice:mvp"
+   ],
+   "number": 25,
+   "state": "OPEN",
+   "title": "[LZ4 LA-11] Жүргізуші: жеткізуді аяқтағым келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:48Z",
+   "labels": [
+    "priority:P1",
+    "type:feature",
+    "lab:4",
+    "epic:tracking",
+    "slice:mvp"
+   ],
+   "number": 26,
+   "state": "OPEN",
+   "title": "[LZ4 LA-12] Клиент: тапсырыс бағытын картада көргім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:50Z",
+   "labels": [
+    "priority:P2",
+    "type:feature",
+    "lab:4",
+    "epic:order",
+    "slice:next"
+   ],
+   "number": 27,
+   "state": "OPEN",
+   "title": "[LZ4 LA-13] Клиент: жүргізуші қабылдамаған тапсырыстан бас тартқым келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:52Z",
+   "labels": [
+    "priority:P2",
+    "type:feature",
+    "lab:4",
+    "epic:tracking",
+    "slice:next"
+   ],
+   "number": 28,
+   "state": "OPEN",
+   "title": "[LZ4 LA-14] Клиент: мәртебе өзгергенде хабарлама алғым келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:54Z",
+   "labels": [
+    "priority:P2",
+    "type:feature",
+    "lab:4",
+    "epic:delivery",
+    "slice:next"
+   ],
+   "number": 29,
+   "state": "OPEN",
+   "title": "[LZ4 LA-15] Жүргізуші: қолжетімді тапсырыстарды қала бойынша сүзгілегім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:56Z",
+   "labels": [
+    "priority:P2",
+    "type:feature",
+    "lab:4",
+    "epic:access",
+    "slice:next"
+   ],
+   "number": 30,
+   "state": "OPEN",
+   "title": "[LZ4 LA-16] Жүргізуші: көлік деректері мен құжаттарын жүктегім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:46:59Z",
+   "labels": [
+    "priority:P2",
+    "type:feature",
+    "lab:4",
+    "epic:access",
+    "slice:next"
+   ],
+   "number": 31,
+   "state": "OPEN",
+   "title": "[LZ4 LA-17] Әкімші: жүргізуші құжатын тексергім келеді"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-10-06T11:47:02Z",
+   "labels": [
+    "priority:P2",
+    "type:feature",
+    "lab:4",
+    "epic:tracking",
+    "slice:next"
+   ],
+   "number": 32,
+   "state": "OPEN",
+   "title": "[LZ4 LA-18] Клиент: жеткізілген тапсырыстар тарихын көргім келеді"
+  }
+ ],
+ "runs": [
+  {
+   "id": 46665850562,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "648f335bb6e6d06fb49af313addcc8665cbbea0a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T14:18:21Z",
+   "updated_at": "2026-12-01T14:21:27Z"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "648f335bb6e6d06fb49af313addcc8665cbbea0a",
+   "committed_at": "2026-12-01T13:59:31Z",
+   "parents": "16ca41396a025ba937c1e44339f6dc77da13d503"
+  },
+  {
+   "sha": "16ca41396a025ba937c1e44339f6dc77da13d503",
+   "committed_at": "2026-12-01T13:28:43Z",
+   "parents": "4bf50abdff86175898cf5255e4ce5718172a0b5d cad0c5ac568c11c26dcf76d6e798a9290cccc76d"
+  },
+  {
+   "sha": "1c49928234b7385d3228dc88cce10526ff258620",
+   "committed_at": "2026-12-01T13:28:42Z",
+   "parents": "4bf50abdff86175898cf5255e4ce5718172a0b5d"
+  },
+  {
+   "sha": "4bf50abdff86175898cf5255e4ce5718172a0b5d",
+   "committed_at": "2026-12-01T12:42:03Z",
+   "parents": "7ba0f0367262a17c092c1bdee60339c1e19a32aa"
+  },
+  {
+   "sha": "7ba0f0367262a17c092c1bdee60339c1e19a32aa",
+   "committed_at": "2026-12-01T12:40:22Z",
+   "parents": "32b602fe186df18433071e14a02a3744d11299d9"
+  },
+  {
+   "sha": "32b602fe186df18433071e14a02a3744d11299d9",
+   "committed_at": "2026-11-23T15:43:07+05:00",
+   "parents": "a6d047c50c367ca18029915cd933af1ba3b7d7e3"
+  },
+  {
+   "sha": "a6d047c50c367ca18029915cd933af1ba3b7d7e3",
+   "committed_at": "2026-11-22T09:40:15Z",
+   "parents": "d10b5b60a965fb7944a645dab52ae0de13d96d0f"
+  },
+  {
+   "sha": "d10b5b60a965fb7944a645dab52ae0de13d96d0f",
+   "committed_at": "2026-11-22T09:08:40Z",
+   "parents": "e439ce3671af3fe15b6cde53fe3e101863a0fab0"
+  },
+  {
+   "sha": "e439ce3671af3fe15b6cde53fe3e101863a0fab0",
+   "committed_at": "2026-11-22T08:32:32Z",
+   "parents": "108be291baa77adc6a9a18dda96fd92eb3559fb0"
+  },
+  {
+   "sha": "108be291baa77adc6a9a18dda96fd92eb3559fb0",
+   "committed_at": "2026-11-22T08:31:56Z",
+   "parents": "c98b72c1bb5c7689b09efbcfe2a200ae65f84bd8"
+  },
+  {
+   "sha": "c98b72c1bb5c7689b09efbcfe2a200ae65f84bd8",
+   "committed_at": "2026-11-15T21:43:44+05:00",
+   "parents": "314ebe6bff101b92107935fccd7e3cf6773b0017"
+  },
+  {
+   "sha": "e506fabd24d99908d0fd8a948a7de0871c6901a3",
+   "committed_at": "2026-11-15T21:40:59+05:00",
+   "parents": ""
+  },
+  {
+   "sha": "314ebe6bff101b92107935fccd7e3cf6773b0017",
+   "committed_at": "2026-10-12T18:40:09+05:00",
+   "parents": "c21f4be74cd21bd8dea97b49612ceb2684a59186"
+  },
+  {
+   "sha": "c21f4be74cd21bd8dea97b49612ceb2684a59186",
+   "committed_at": "2026-10-05T18:55:50+05:00",
+   "parents": ""
+  },
+  {
+   "sha": "cad0c5ac568c11c26dcf76d6e798a9290cccc76d",
+   "committed_at": "2026-09-22T17:00:29+05:00",
+   "parents": "745f7dc3df1305357d8c13d7d556ca9d2b301da3"
+  },
+  {
+   "sha": "745f7dc3df1305357d8c13d7d556ca9d2b301da3",
+   "committed_at": "2026-09-22T16:49:26+05:00",
+   "parents": ""
+  }
+ ],
+ "board": [
+  {
+   "number": 1,
+   "status": "Backlog"
+  },
+  {
+   "number": 10,
+   "status": "Backlog"
+  },
+  {
+   "number": 5,
+   "status": "Ready"
+  },
+  {
+   "number": 2,
+   "status": "Backlog"
+  },
+  {
+   "number": 7,
+   "status": "Ready"
+  },
+  {
+   "number": 6,
+   "status": "Backlog"
+  },
+  {
+   "number": 3,
+   "status": "Backlog"
+  },
+  {
+   "number": 8,
+   "status": "Backlog"
+  },
+  {
+   "number": 4,
+   "status": "Backlog"
+  },
+  {
+   "number": 14,
+   "status": "Ready"
+  },
+  {
+   "number": 12,
+   "status": "Backlog"
+  },
+  {
+   "number": 11,
+   "status": "Backlog"
+  },
+  {
+   "number": 9,
+   "status": "Backlog"
+  },
+  {
+   "number": 13,
+   "status": "Backlog"
+  }
+ ],
+ "board_error": null
+}

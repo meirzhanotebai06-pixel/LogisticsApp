@@ -1,0 +1,14 @@
+name: История пользователя
+description: Story с критериями приёмки (ЛЗ 4)
+title: "[Story] "
+labels: ["type:feature"]
+body:
+  - type: textarea
+    attributes: { label: История, value: "Как <роль>, я хочу <действие>, чтобы <польза>." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Критерии приёмки, description: "Дано — Когда — Тогда, минимум один отрицательный сценарий" }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: Размер, description: "L разбивается до взятия в работу", options: [S, M, L] }
+    validations: { required: true }

@@ -1,0 +1,75 @@
+{
+  "wip_limit": 3,
+  "initiatives": [
+    {
+      "name": "Резервтік көшірме және тексерілген қалпына келтіру",
+      "value": 3,
+      "urgency": 8,
+      "risk": 13,
+      "size": 2
+    },
+    {
+      "name": "Толық қазақ локализациясы",
+      "value": 5,
+      "urgency": 8,
+      "risk": 8,
+      "size": 3
+    },
+    {
+      "name": "Мерзім мен SLA есебі (CSV)",
+      "value": 5,
+      "urgency": 8,
+      "risk": 3,
+      "size": 3
+    },
+    {
+      "name": "Маршруттау өзегі (2GIS)",
+      "value": 8,
+      "urgency": 5,
+      "risk": 8,
+      "size": 8
+    },
+    {
+      "name": "Жүк санатын автоматты ұсыну",
+      "value": 5,
+      "urgency": 3,
+      "risk": 2,
+      "size": 5
+    },
+    {
+      "name": "1С және ЭСФ интеграциясы",
+      "value": 13,
+      "urgency": 2,
+      "risk": 3,
+      "size": 13
+    },
+    {
+      "name": "Telegram/WhatsApp хабарламалары",
+      "value": 3,
+      "urgency": 2,
+      "risk": 1,
+      "size": 5
+    },
+    {
+      "name": "Электронды ТТН-ге ЭЦҚ",
+      "value": 8,
+      "urgency": 2,
+      "risk": 5,
+      "size": 13
+    },
+    {
+      "name": "Диспетчерлік веб-панель",
+      "value": 5,
+      "urgency": 3,
+      "risk": 1,
+      "size": 8
+    },
+    {
+      "name": "Жөнелтушінің аналитикалық кабинеті",
+      "value": 8,
+      "urgency": 3,
+      "risk": 2,
+      "size": 13
+    }
+  ]
+}

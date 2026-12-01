@@ -41,6 +41,11 @@ struct SettingsView: View {
                         Text(appVersion)
                             .foregroundColor(.secondary)
                     }
+                    NavigationLink("История релизов") { ReleaseNotesView() }
+                }
+
+                if FeatureFlag.serviceDiagnostics.isEnabled {
+                    ServiceDiagnosticsSection()
                 }
 
                 Section {

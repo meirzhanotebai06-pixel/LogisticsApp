@@ -69,6 +69,9 @@ for r in pmlib.risks()["top5"]:
 for p in wbs["packages"]:
     check(p["c"] and p["i"] and p["a"] not in p["c"] + p["i"], f"RACI {p['id']}: заполнить C и I")
 
+for item in pmlib.load("docs/finance/tariffs.json")["items"]:
+    check(item["source"].startswith("https://") and pmlib.load("docs/finance/tariffs.json")["accessed"], f"тариф {item['id']}: нужны источник и дата")
+
 board = None
 try:
     board = pmlib.flow()

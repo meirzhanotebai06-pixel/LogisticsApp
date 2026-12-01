@@ -1,0 +1,59 @@
+{
+  "accessed": "2026-12-02",
+  "examples": 42,
+  "tokenizers": {
+    "o200k_base": {
+      "input_mean": 317.3,
+      "input_max": 330,
+      "output": 14
+    },
+    "cl100k_base": {
+      "input_mean": 583.3,
+      "input_max": 603,
+      "output": 14
+    }
+  },
+  "rows": [
+    {
+      "model": "claude-haiku-5-5",
+      "scenario": "план",
+      "requests_month": 167,
+      "usd_per_request": 6.5e-05,
+      "usd_month": 0.0109,
+      "kzt_month": 5.4
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "scenario": "рост ×10",
+      "requests_month": 1667,
+      "usd_per_request": 6.5e-05,
+      "usd_month": 0.1089,
+      "kzt_month": 54.4
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "scenario": "план",
+      "requests_month": 167,
+      "usd_per_request": 0.001307,
+      "usd_month": 0.2178,
+      "kzt_month": 108.9
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "scenario": "рост ×10",
+      "requests_month": 1667,
+      "usd_per_request": 0.001307,
+      "usd_month": 2.1777,
+      "kzt_month": 1088.8
+    }
+  ],
+  "self_hosted": {
+    "usd_month": 241.79,
+    "kzt_month": 120893,
+    "amortized_setup_months": 36,
+    "breakeven_requests_month": {
+      "claude-haiku-5-5": 3700997,
+      "claude-sonnet-5-5": 185050
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
  "repo": "meirzhanotebai06-pixel/LogisticsApp",
- "collected_at": "2026-12-01T17:37:34+00:00",
+ "collected_at": "2026-12-01T19:39:10+00:00",
  "issues": [
   {
    "closedAt": null,
@@ -417,15 +417,147 @@
  ],
  "runs": [
   {
+   "id": 46728196005,
+   "name": "iOS Build",
+   "head_branch": "demo/red-build-block",
+   "head_sha": "2894a6bccf21a21daa0ee56588602c420322d6db",
+   "event": "pull_request",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-01T19:36:17Z",
+   "updated_at": "2026-12-01T19:36:17Z"
+  },
+  {
+   "id": 46728195824,
+   "name": "Quality gates",
+   "head_branch": "demo/red-build-block",
+   "head_sha": "2894a6bccf21a21daa0ee56588602c420322d6db",
+   "event": "pull_request",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-01T19:36:17Z",
+   "updated_at": "2026-12-01T19:36:17Z"
+  },
+  {
+   "id": 46726213880,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "39931ace9e19ee89f81135e22d156ed7508515c0",
+   "event": "push",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-01T19:25:52Z",
+   "updated_at": "2026-12-01T19:25:52Z"
+  },
+  {
+   "id": 46726213847,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "39931ace9e19ee89f81135e22d156ed7508515c0",
+   "event": "push",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-01T19:25:52Z",
+   "updated_at": "2026-12-01T19:25:52Z"
+  },
+  {
+   "id": 46725454890,
+   "name": "Quality gates",
+   "head_branch": "chore/github-defense-map",
+   "head_sha": "64d06dc098c9a3ab724438473f24e3e84033225e",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T19:21:53Z",
+   "updated_at": "2026-12-01T19:37:00Z"
+  },
+  {
+   "id": 46725454878,
+   "name": "iOS Build",
+   "head_branch": "chore/github-defense-map",
+   "head_sha": "64d06dc098c9a3ab724438473f24e3e84033225e",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T19:21:53Z",
+   "updated_at": "2026-12-01T19:36:57Z"
+  },
+  {
+   "id": 46715999732,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "424499a8dea1b5b1da6d4a8081caa4296161def1",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T18:32:44Z",
+   "updated_at": "2026-12-01T19:03:30Z"
+  },
+  {
+   "id": 46715999725,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "424499a8dea1b5b1da6d4a8081caa4296161def1",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T18:32:44Z",
+   "updated_at": "2026-12-01T18:33:09Z"
+  },
+  {
+   "id": 46712321586,
+   "name": "iOS Build",
+   "head_branch": "feature/post-merge-metrics",
+   "head_sha": "7350355c60add37d52095c424cde76f7969541bc",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T18:14:00Z",
+   "updated_at": "2026-12-01T18:22:51Z"
+  },
+  {
+   "id": 46712321521,
+   "name": "Quality gates",
+   "head_branch": "feature/post-merge-metrics",
+   "head_sha": "7350355c60add37d52095c424cde76f7969541bc",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T18:14:00Z",
+   "updated_at": "2026-12-01T18:24:28Z"
+  },
+  {
+   "id": 46705500333,
+   "name": "iOS Build",
+   "head_branch": "feature/post-merge-metrics",
+   "head_sha": "8490fb9ecdc2a7e457cee05f815293647b696ed0",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T17:38:27Z",
+   "updated_at": "2026-12-01T17:44:51Z"
+  },
+  {
+   "id": 46705500302,
+   "name": "Quality gates",
+   "head_branch": "feature/post-merge-metrics",
+   "head_sha": "8490fb9ecdc2a7e457cee05f815293647b696ed0",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T17:38:27Z",
+   "updated_at": "2026-12-01T17:41:13Z"
+  },
+  {
    "id": 46703132411,
    "name": "Quality gates",
    "head_branch": "dependabot/npm_and_yarn/Tests/Database/electric-sql/pglite-0.6.1",
    "head_sha": "17ab37f3226be2da956502295fa3dde929a21732",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T17:26:20Z",
-   "updated_at": "2026-12-01T17:26:20Z"
+   "updated_at": "2026-12-01T17:51:32Z"
   },
   {
    "id": 46703131873,
@@ -433,10 +565,10 @@
    "head_branch": "dependabot/npm_and_yarn/Tests/Database/electric-sql/pglite-0.6.1",
    "head_sha": "17ab37f3226be2da956502295fa3dde929a21732",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T17:26:20Z",
-   "updated_at": "2026-12-01T17:26:20Z"
+   "updated_at": "2026-12-01T17:53:36Z"
   },
   {
    "id": 46703115637,
@@ -455,10 +587,10 @@
    "head_branch": "dependabot/github_actions/actions/upload-artifact-7",
    "head_sha": "e4d1549fc6dd2341a59be94baa02b9d9d1dceef7",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T17:26:15Z",
-   "updated_at": "2026-12-01T17:26:15Z"
+   "updated_at": "2026-12-01T17:51:03Z"
   },
   {
    "id": 46703106214,
@@ -466,10 +598,10 @@
    "head_branch": "dependabot/github_actions/actions/cache-6",
    "head_sha": "21f2b8084160cf58c22f069e26b5cb5ee33ce5cc",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T17:26:13Z",
-   "updated_at": "2026-12-01T17:26:13Z"
+   "updated_at": "2026-12-01T17:51:15Z"
   },
   {
    "id": 46703105652,
@@ -477,10 +609,10 @@
    "head_branch": "dependabot/github_actions/actions/cache-6",
    "head_sha": "21f2b8084160cf58c22f069e26b5cb5ee33ce5cc",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T17:26:12Z",
-   "updated_at": "2026-12-01T17:26:12Z"
+   "updated_at": "2026-12-01T17:48:36Z"
   },
   {
    "id": 46703092246,
@@ -488,10 +620,10 @@
    "head_branch": "dependabot/github_actions/actions/checkout-7",
    "head_sha": "ab87d358d064a1649547842fd9bc4f594a1b2221",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "created_at": "2026-12-01T17:26:08Z",
-   "updated_at": "2026-12-01T17:26:08Z"
+   "updated_at": "2026-12-01T17:43:35Z"
   },
   {
    "id": 46703092210,
@@ -543,10 +675,10 @@
    "head_branch": "dependabot/github_actions/actions/setup-python-7",
    "head_sha": "33f26653d64df9692dc19f4f8b8244e6034527cb",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T17:25:58Z",
-   "updated_at": "2026-12-01T17:25:58Z"
+   "updated_at": "2026-12-01T17:49:52Z"
   },
   {
    "id": 46702919868,
@@ -638,6 +770,36 @@
   }
  ],
  "commits": [
+  {
+   "sha": "2894a6bccf21a21daa0ee56588602c420322d6db",
+   "committed_at": "2026-12-02T00:36:06+05:00",
+   "parents": "39931ace9e19ee89f81135e22d156ed7508515c0"
+  },
+  {
+   "sha": "39931ace9e19ee89f81135e22d156ed7508515c0",
+   "committed_at": "2026-12-02T00:25:48+05:00",
+   "parents": "424499a8dea1b5b1da6d4a8081caa4296161def1 64d06dc098c9a3ab724438473f24e3e84033225e"
+  },
+  {
+   "sha": "64d06dc098c9a3ab724438473f24e3e84033225e",
+   "committed_at": "2026-12-02T00:21:41+05:00",
+   "parents": "424499a8dea1b5b1da6d4a8081caa4296161def1"
+  },
+  {
+   "sha": "424499a8dea1b5b1da6d4a8081caa4296161def1",
+   "committed_at": "2026-12-01T23:32:39+05:00",
+   "parents": "8d6dd5784d03bbcd1882ceb2bf080fd2c61f860f 7350355c60add37d52095c424cde76f7969541bc"
+  },
+  {
+   "sha": "7350355c60add37d52095c424cde76f7969541bc",
+   "committed_at": "2026-12-01T23:13:51+05:00",
+   "parents": "8490fb9ecdc2a7e457cee05f815293647b696ed0"
+  },
+  {
+   "sha": "8490fb9ecdc2a7e457cee05f815293647b696ed0",
+   "committed_at": "2026-12-01T22:38:14+05:00",
+   "parents": "8d6dd5784d03bbcd1882ceb2bf080fd2c61f860f"
+  },
   {
    "sha": "17ab37f3226be2da956502295fa3dde929a21732",
    "committed_at": "2026-12-01T17:26:09Z",
@@ -814,6 +976,78 @@
   },
   {
    "number": 13,
+   "status": "Backlog"
+  },
+  {
+   "number": 15,
+   "status": "Backlog"
+  },
+  {
+   "number": 16,
+   "status": "Backlog"
+  },
+  {
+   "number": 17,
+   "status": "Backlog"
+  },
+  {
+   "number": 18,
+   "status": "Backlog"
+  },
+  {
+   "number": 19,
+   "status": "Backlog"
+  },
+  {
+   "number": 20,
+   "status": "Backlog"
+  },
+  {
+   "number": 21,
+   "status": "Backlog"
+  },
+  {
+   "number": 22,
+   "status": "Backlog"
+  },
+  {
+   "number": 23,
+   "status": "Backlog"
+  },
+  {
+   "number": 24,
+   "status": "Backlog"
+  },
+  {
+   "number": 25,
+   "status": "Backlog"
+  },
+  {
+   "number": 26,
+   "status": "Backlog"
+  },
+  {
+   "number": 27,
+   "status": "Backlog"
+  },
+  {
+   "number": 28,
+   "status": "Backlog"
+  },
+  {
+   "number": 29,
+   "status": "Backlog"
+  },
+  {
+   "number": 30,
+   "status": "Backlog"
+  },
+  {
+   "number": 31,
+   "status": "Backlog"
+  },
+  {
+   "number": 32,
    "status": "Backlog"
   }
  ],

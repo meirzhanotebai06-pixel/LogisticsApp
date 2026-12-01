@@ -1,0 +1,76 @@
+{
+  "accessed": "2026-12-02",
+  "note": "Цены сняты с официальных страниц провайдеров в указанную дату; даты публикации на страницах нет. Налоги не включены, если не сказано иное.",
+  "items": [
+    {
+      "id": "claude-haiku-5-5-in",
+      "provider": "Anthropic",
+      "item": "Claude Haiku 5.5, вход, запросы до 100 000 токенов",
+      "price": 0.1,
+      "currency": "USD",
+      "unit": "за 1 млн токенов",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-haiku-5-5-out",
+      "provider": "Anthropic",
+      "item": "Claude Haiku 5.5, выход",
+      "price": 0.5,
+      "currency": "USD",
+      "unit": "за 1 млн токенов",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-sonnet-5-5-in",
+      "provider": "Anthropic",
+      "item": "Claude Sonnet 5.5, вход",
+      "price": 2.0,
+      "currency": "USD",
+      "unit": "за 1 млн токенов",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-sonnet-5-5-out",
+      "provider": "Anthropic",
+      "item": "Claude Sonnet 5.5, выход",
+      "price": 10.0,
+      "currency": "USD",
+      "unit": "за 1 млн токенов",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "supabase-free",
+      "provider": "Supabase",
+      "item": "План Free: 500 МБ БД, 1 ГБ файлов, пауза после недели неактивности",
+      "price": 0,
+      "currency": "USD",
+      "unit": "в месяц",
+      "source": "https://supabase.com/pricing"
+    },
+    {
+      "id": "supabase-pro",
+      "provider": "Supabase",
+      "item": "План Pro: 8 ГБ диска, ежедневные копии 7 дней, 100 000 MAU",
+      "price": 25,
+      "currency": "USD",
+      "unit": "в месяц",
+      "source": "https://supabase.com/pricing",
+      "note": "налоги страница не уточняет"
+    },
+    {
+      "id": "hetzner-gex45",
+      "provider": "Hetzner",
+      "item": "GEX45: RTX PRO 4000 Blackwell SFF, 24 ГБ, 64 ГБ RAM",
+      "price": 214.0,
+      "currency": "EUR",
+      "unit": "в месяц без НДС",
+      "setup_fee": 209.0,
+      "source": "https://www.hetzner.com/dedicated-rootserver/matrix-gpu/"
+    }
+  ],
+  "assumptions": {
+    "usd_to_kzt": 500,
+    "eur_to_usd": 1.1,
+    "note": "Курсы — допущения: 500 ₸/$ взят из бизнес-кейса (ЛЗ 3), курс EUR/USD не получен из официального источника"
+  }
+}

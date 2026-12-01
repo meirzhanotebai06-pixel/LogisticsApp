@@ -29,7 +29,8 @@
 
 ## Готовые сообщения для ботов
 
-[bot-messages.md](bot-messages.md) — тексты для отправки каждому боту.
+[bot-messages.md](bot-messages.md) — тексты для ботов в Telegram.
+[model-messages.md](model-messages.md) — тексты для ИИ-модели, которая знает проект (она не независима, см. файл).
 
 ## Сценарии
 

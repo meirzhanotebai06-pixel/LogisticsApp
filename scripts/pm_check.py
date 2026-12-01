@@ -72,6 +72,9 @@ for p in wbs["packages"]:
 for item in pmlib.load("docs/finance/tariffs.json")["items"]:
     check(item["source"].startswith("https://") and pmlib.load("docs/finance/tariffs.json")["accessed"], f"тариф {item['id']}: нужны источник и дата")
 
+for sim in (ROOT / "docs/simulations").rglob("*.md"):
+    check("СИМУЛЯЦИЯ" in sim.read_text().split("\n", 1)[0], f"{sim.relative_to(ROOT)}: первая строка должна содержать пометку СИМУЛЯЦИЯ")
+
 board = None
 try:
     board = pmlib.flow()

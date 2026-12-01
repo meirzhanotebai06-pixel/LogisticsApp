@@ -36,7 +36,7 @@ def finmodel():
     m, f = pmlib.load("docs/finance/model.json"), R["finance"]
     a = [("Ставка дисконтирования", m["discount_rate"]), ("Заявок в неделю", m["orders_per_week"]),
          ("Недель в году", m["weeks_per_year"]), ("Минут экономии", m["minutes_saved"]),
-         ("Ставка оператора, ₸/ч", m["operator_rate"]), ("Ошибок в месяц", m["error_incidents_per_month"]),
+         ("Ставка сотрудника заказчика, ₸/ч", m["customer_staff_rate"]), ("Ошибок в месяц", m["error_incidents_per_month"]),
          ("Часов на ошибку", m["error_hours"]), ("Снижение ошибок", m["error_reduction"]),
          ("Доля эффекта в 1-й год", m["year1_effect_share"])]
     assumptions = [["Параметр", "Значение (допущение)"]] + [[k, v] for k, v in a]

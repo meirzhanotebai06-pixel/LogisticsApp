@@ -130,8 +130,8 @@ def monte_carlo():
 
 def finance():
     m = load("docs/finance/model.json")
-    time_saving = m["orders_per_week"] * m["weeks_per_year"] * m["minutes_saved"] / 60 * m["operator_rate"]
-    errors = m["error_incidents_per_month"] * 12 * m["error_hours"] * m["operator_rate"] * m["error_reduction"]
+    time_saving = m["orders_per_week"] * m["weeks_per_year"] * m["minutes_saved"] / 60 * m["customer_staff_rate"]
+    errors = m["error_incidents_per_month"] * 12 * m["error_hours"] * m["customer_staff_rate"] * m["error_reduction"]
     annual = time_saving + errors
     effects = [annual * m["year1_effect_share"], annual, annual]
     flows = [e - c for e, c in zip(effects, m["tco_by_year"])]

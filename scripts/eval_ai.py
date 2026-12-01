@@ -2,7 +2,7 @@
 import json, requests, numpy as np
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
-PROMPT_FEWSHOT = """Сіз - LogisticsApp жүйесінің диспетчер көмекшісісіз.
+PROMPT_FEWSHOT = """Сіз - LogisticsApp жүйесінің жүк санатын анықтайтын көмекшісіз.
 Берілген мәтіннен жүкті келесі 5 санаттың біреуіне ғана жіктеңіз:
 1 - Құрылыс материалдары (Ашық борт / Самосвал)
 2 - Температуралық жүктер (Рефрижератор / Изотерм)

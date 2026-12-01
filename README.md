@@ -37,6 +37,8 @@ iOS-приложение (SwiftUI) для заказа и выполнения �
 
 Word-отчёты с пересчётами (казахский): [docs/practical-works/2026-12-recalculated](docs/practical-works/2026-12-recalculated). Прежние отчёты: [docs/practical-works](docs/practical-works); часть их цифр (DORA, спринты, число тестов) учебные и репозиторием не подтверждаются.
 
+ИИ-симуляции сценариев (участники — боты, не реальные люди, в метриках и артефактах не учитываются): [docs/simulations](docs/simulations/README.md).
+
 **Релизы:** срез MVP (#15–#26) и «следующий релиз» (#27–#32) в story map, план R1–R3 в [WBS](docs/plan/wbs.md), версия приложения 2.1.0 в [CHANGELOG](CHANGELOG.md). Git-теги и GitHub Releases пока не создавались.
 
 ### Запуск артефактов лабораторных

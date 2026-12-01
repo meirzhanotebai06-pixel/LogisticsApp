@@ -1,0 +1,74 @@
+{
+  "board": "https://github.com/users/meirzhanotebai06-pixel/projects/1",
+  "status_field": "Delivery Status",
+  "sprint_goal": "Клиент жүк өтінімін жариялап, тасымалдаушыны таңдап, рейсті аяғына дейін бақылай алады",
+  "columns": [
+    {
+      "name": "Backlog",
+      "wip": null,
+      "entry": "Талап тіркелген",
+      "exit": "Басымдық пен өлшем қойылған"
+    },
+    {
+      "name": "Ready",
+      "wip": 6,
+      "entry": "DoR толық",
+      "exit": "Әзірлеуші алды"
+    },
+    {
+      "name": "In Progress",
+      "wip": 3,
+      "entry": "Иесі тағайындалған, тармақ ашылған",
+      "exit": "Тесттер жергілікті өтті, PR ашылды"
+    },
+    {
+      "name": "Review",
+      "wip": 2,
+      "entry": "PR ашық, CI жасыл",
+      "exit": "Екінші адам мақұлдады"
+    },
+    {
+      "name": "Testing",
+      "wip": 2,
+      "entry": "main-ге біріктірілді",
+      "exit": "Тексеру сценарийі өтті"
+    },
+    {
+      "name": "Blocked",
+      "wip": 3,
+      "entry": "Сыртқы кедергі, себебі жазылған",
+      "exit": "Кедергі жойылды"
+    },
+    {
+      "name": "Done",
+      "wip": null,
+      "entry": "DoD орындалған",
+      "exit": "—"
+    }
+  ],
+  "definition_of_ready": [
+    "Пайдаланушы құндылығы жазылған",
+    "Дано–Когда–Тогда критерийлері, кемінде бір теріс сценарий",
+    "Өлшемі S немесе M (L бөлінеді)",
+    "Тәуелділіктер белгіленген"
+  ],
+  "definition_of_done": "docs/wiki/Definition-of-Done.md",
+  "classes_of_service": [
+    {
+      "name": "Expedite",
+      "rule": "Production ақауы немесе қызыл main; WIP-тен тыс, бірден 1 ғана",
+      "sla_hours": 24
+    },
+    {
+      "name": "Standard",
+      "rule": "Кезек тәртібімен",
+      "sla_hours": 120
+    },
+    {
+      "name": "Fixed date",
+      "rule": "Сыртқы мерзімі бар тапсырма",
+      "sla_hours": null
+    }
+  ],
+  "branch_rule": "Бір тармақ — бір тапсырма, өмірі 3 күннен аспайды"
+}

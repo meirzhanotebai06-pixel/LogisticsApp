@@ -1,0 +1,17 @@
+name: Риск
+description: Запись для RAID-лога (ЛЗ 7)
+title: "[Risk] "
+labels: ["risk:high"]
+body:
+  - type: textarea
+    attributes: { label: "Если <событие>, то <последствие>" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Вероятность и влияние (1–5)" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Владелец (один человек) }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Наблюдаемый триггер и дата пересмотра }
+    validations: { required: true }

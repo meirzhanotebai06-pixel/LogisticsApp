@@ -1,0 +1,12 @@
+[
+  {
+    "id": "I-01",
+    "title": "main CI құлады (no such module 'Firebase')",
+    "severity": "SEV-3 (пайдаланушыға әсері жоқ, поставка тоқтады)",
+    "detected_at": "2026-12-01T14:21:27Z",
+    "started_at": "2026-12-01T14:18:21Z",
+    "restored_at": null,
+    "run_id": 46665850562,
+    "cause_commit": "16ca413"
+  }
+]

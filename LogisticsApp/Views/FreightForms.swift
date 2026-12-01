@@ -145,6 +145,11 @@ struct FreightRequestForm: View {
                 TextField("Наименование груза", text: $draft.title, prompt: Text("Например, складское оборудование"))
                     .font(.body.weight(.semibold))
                     .accessibilityIdentifier("freight.draft.title")
+
+                if FeatureFlag.cargoCategorySuggestion.isEnabled,
+                   let suggestion = CargoClassifier.classify(draft.title) {
+                    CargoSuggestionLabel(suggestion: suggestion)
+                }
             }
         }
     }

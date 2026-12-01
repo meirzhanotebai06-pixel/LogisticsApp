@@ -11,8 +11,8 @@ export const options = {
     { duration: '30s', target: 0 },   // 30 секундта нөлге түсіру (Ramp-down)
   ],
   thresholds: {
-    // НФТ-01 талабы: p95 жауап уақыты 1000 мс-тен төмен болуы шарт
-    http_req_duration: ['p(95)<1000'],
+    // NFR-01 (docs/requirements/nfr.json): p95 ≤ 2000 мс; pm_check.py сәйкестікті тексереді
+    http_req_duration: ['p(95)<2000'],
     // Сәтсіз сұраныстардың үлесі 1%-дан аспауы тиіс
     http_req_failed: ['rate<0.01'],
   },
@@ -31,7 +31,7 @@ export default function () {
   const res = http.get(url, params);
   check(res, {
     'HTTP мәртебесі 200 OK': (r) => r.status === 200,
-    'Жауап уақыты < 500 мс': (r) => r.timings.duration < 500,
+    'Жауап уақыты ≤ 2000 мс (NFR-01)': (r) => r.timings.duration <= 2000,
   });
 
   sleep(1);

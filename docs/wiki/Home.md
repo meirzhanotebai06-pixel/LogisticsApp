@@ -18,6 +18,11 @@ LogisticsApp помогает клиенту оформить доставку �
 - [Критерии готовности](Definition-of-Done.md)
 - [ADR-001](../adr/ADR-001-delivery-model.md)
 - [Рабочий процесс](../WORKFLOW.md)
+- [Глоссарий](Glossary.md)
+- [Процесс команды](Process.md)
+- [Контакты и доступы](Access.md)
+- [Журнал решений](Decisions.md)
+- [Журнал сдач](Submissions.md)
 
 ## Текущая модель поставки
 

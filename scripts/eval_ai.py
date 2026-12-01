@@ -1,4 +1,4 @@
-# scripts/eval_ai.py
+# scripts/eval_ai.py — ЛЗ 12: необязательное сравнение LLM с baseline (Tests/CargoClassifier). Нужен Ollama.
 import json, requests, numpy as np
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
@@ -30,7 +30,7 @@ def evaluate():
     for item in dataset:
         resp = requests.post('http://localhost:11434/api/generate', json={
             'model': 'qwen2.5:3b',
-            'prompt': PROMPT_FEWSHOT.format(text=item['text']),
+            'prompt': PROMPT_FEWSHOT.replace('{text}', item['text']),
             'stream': False,
             'options': {'temperature': 0, 'seed': 42}
         })

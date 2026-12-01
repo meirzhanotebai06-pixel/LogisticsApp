@@ -1,0 +1,39 @@
+name: Weekly metrics and status
+
+on:
+  schedule:
+    - cron: '0 10 * * 5'   # пятница, 10:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  actions: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      - name: Collect, calculate and draft status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROJECT_TOKEN: ${{ secrets.GH_PROJECT_TOKEN }}   # read:project; без него доска = «нет данных»
+        run: |
+          python scripts/collect_github.py
+          python scripts/pm.py all
+          python scripts/weekly_status.py
+          cat docs/portfolio/dashboard.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-metrics
+          path: |
+            docs/metrics
+            docs/portfolio/dashboard.md
+            docs/pm-assistant/latest-status.md

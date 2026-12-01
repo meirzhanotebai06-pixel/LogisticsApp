@@ -1,108 +1,62 @@
-# scripts/weekly_status.py
-# Lab 13 version was abridged (helper functions were not shown); they are implemented below with the GitHub REST API.
-import os, json, requests
+"""ЛЗ 13: черновик еженедельного статуса. Числа считает скрипт; модель (по желанию) только формулирует.
+  python3 scripts/weekly_status.py [--ollama qwen2.5:3b]
+"""
+import argparse, json, re
+from datetime import timedelta
+import requests
+import pmlib
 
-REPO = os.getenv("GH_REPO", "meirzhanotebai06-pixel/LogisticsApp")
-HEADERS = {"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"}
-API = "https://api.github.com"
-WORKFLOW = os.getenv("GH_WORKFLOW", "ios-build.yml")
 
-from datetime import datetime, timedelta, timezone
-import statistics
+def facts():
+    s, f, d = pmlib.snapshot(), pmlib.flow(), pmlib.dora()
+    since = pmlib.ts(s["collected_at"]) - timedelta(days=7)
+    in_status = lambda name: sum(b["status"] == name for b in s["board"] or [])
+    return {"период_до": s["collected_at"][:10],
+            "создано_за_7_дней": sum(pmlib.ts(i["createdAt"]) >= since for i in s["issues"]),
+            "закрыто_за_7_дней": sum(bool(i["closedAt"]) and pmlib.ts(i["closedAt"]) >= since for i in s["issues"]),
+            "открыто_всего": f["open"], "в_работе": in_status("In Progress"), "заблокировано": in_status("Blocked"),
+            "вне_доски": None if f["not_on_board"] is None else len(f["not_on_board"]),
+            "развёртываний_всего": d["deployments"], "запусков_main": d["main_runs"], "открытые_инциденты": d["open_incidents"]}
 
-def _get(path, **params):
-    r = requests.get(f"{API}/repos/{REPO}{path}", headers=HEADERS, params={"per_page": 100, **params}, timeout=20)
-    r.raise_for_status()
-    return r.json()
 
-def _since(days=7):
-    return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+def template(x):
+    na = lambda v: "нет данных" if v is None else v
+    color = "КРАСНЫЙ" if x["открытые_инциденты"] else ("ЖЁЛТЫЙ" if x["закрыто_за_7_дней"] == 0 else "ЗЕЛЁНЫЙ")
+    why = (f"открыты инциденты: {', '.join(x['открытые_инциденты'])}" if x["открытые_инциденты"]
+           else "за 7 дней не закрыто ни одной задачи" if x["закрыто_за_7_дней"] == 0 else "задачи закрываются, инцидентов нет")
+    return "\n".join([
+        f"# Статус на {x['период_до']}: {color}", "", f"Причина цвета: {why}.", "",
+        f"- За 7 дней создано: {x['создано_за_7_дней']}, закрыто: {x['закрыто_за_7_дней']}; открыто всего: {x['открыто_всего']}.",
+        f"- В работе: {x['в_работе']}; заблокировано: {x['заблокировано']}; вне доски: {na(x['вне_доски'])}.",
+        f"- Успешных развёртываний: {x['развёртываний_всего']} из {x['запусков_main']} запусков main.", "",
+        "**Нужно решение:** заполняет человек (что, от кого, к какой дате, что будет по умолчанию)."])
 
-def _issues(**params):
-    return [i for i in _get("/issues", **params) if "pull_request" not in i]
 
-def _title(i):
-    return f"#{i['number']} {i['title']}"
+def unknown_numbers(text, x):
+    allowed = set(re.findall(r"\d+", json.dumps(x, ensure_ascii=False)))
+    return sorted(set(re.findall(r"\d+", text)) - allowed)
 
-def count_closed_issues(repo, headers):
-    return len(_issues(state="closed", since=_since()))
 
-def count_opened_issues(repo, headers):
-    return len([i for i in _issues(state="all", since=_since()) if i["created_at"] >= _since()])
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ollama")
+    args = parser.parse_args()
+    x = facts()
+    if args.ollama:
+        prompt = (pmlib.ROOT / "docs/pm-assistant/prompt.txt").read_text().replace("{facts}", json.dumps(x, ensure_ascii=False))
+        r = requests.post("http://localhost:11434/api/generate", json={"model": args.ollama, "prompt": prompt,
+                          "stream": False, "options": {"temperature": 0.2, "seed": 42}}, timeout=300)
+        r.raise_for_status()
+        text = r.json()["response"].strip()
+        bad = unknown_numbers(text, x)
+        footer = f"Текст: модель {args.ollama}. Числа вне фактов: {', '.join(bad) or 'не найдены'}."
+    else:
+        text, footer = template(x), "Текст собран скриптом по шаблону, языковая модель не использовалась."
+    report = f"{text}\n\n---\n{footer} Факты проверил: ________\n"
+    out = pmlib.ROOT / "docs/pm-assistant/latest-status.md"
+    out.write_text(report)
+    print(report)
 
-def list_in_progress(repo, headers):
-    return [_title(i) for i in _issues(state="open", labels="in progress")]
-
-def list_blocked_issues(repo, headers):
-    return [_title(i) for i in _issues(state="open", labels="blocked")]
-
-def calc_cycle_time_p85(repo, headers):
-    days = []
-    for i in _issues(state="closed", since=_since(28)):
-        a = datetime.fromisoformat(i["created_at"].replace("Z", "+00:00"))
-        b = datetime.fromisoformat(i["closed_at"].replace("Z", "+00:00"))
-        days.append((b - a).total_seconds() / 86400)
-    if len(days) < 2:
-        return None  # not enough data: prompt says to write 'data not available'
-    return round(statistics.quantiles(days, n=100)[84], 1)
-
-def _runs():
-    return _get(f"/actions/workflows/{WORKFLOW}/runs", status="completed", created=f">={_since()[:10]}")["workflow_runs"]
-
-def count_successful_deploys(repo, headers):
-    return sum(1 for r in _runs() if r["conclusion"] == "success")
-
-def count_failed_deploys(repo, headers):
-    return sum(1 for r in _runs() if r["conclusion"] == "failure")
-
-def get_milestone_progress(repo, headers):
-    ms = _get("/milestones", state="open")
-    if not ms:
-        return None
-    m = ms[0]
-    total = m["open_issues"] + m["closed_issues"]
-    return {"title": m["title"], "pct": round(100 * m["closed_issues"] / total) if total else None}
-
-def get_top_risks(repo, headers, limit=3):
-    return [_title(i) for i in _issues(state="open", labels="risk")[:limit]]
-
-def collect_facts(week_label):
-    # GitHub API арқылы нақты метрикаларды есептеу
-    facts = {
-        "period": week_label,
-        "closed": count_closed_issues(REPO, HEADERS),
-        "opened": count_opened_issues(REPO, HEADERS),
-        "in_progress": list_in_progress(REPO, HEADERS),
-        "blocked": list_blocked_issues(REPO, HEADERS),
-        "cycle_p85_days": calc_cycle_time_p85(REPO, HEADERS),
-        "deploys": count_successful_deploys(REPO, HEADERS),
-        "failed_deploys": count_failed_deploys(REPO, HEADERS),
-        "milestone_pct": get_milestone_progress(REPO, HEADERS),
-        "risks_top": get_top_risks(REPO, HEADERS, limit=3),
-    }
-    return facts
-
-PROMPT_TEMPLATE = """Рөл: Сен LogisticsApp IT-жобасының жетекшісіне тапсырыс беруші мен
-демеушіге арналған апталық статус-есеп дайындауға көмектесесің.
-
-Деректер (фактілердің жалғыз көзі, ештеңе қоспа):
-{facts}
-
-Мәтінге қойылатын талаптар:
-- көлемі 250 сөзден аспасын, төрт бөлім: Жасалды / Орындалуда / Мәселелер / Шешім қажет;
-- тек деректердегі сандарды қолдан, дөңгелектеме және қайта есептеме;
-- деректерде жоқ мерзімдерді бағалама және күндерді уәде етпе;
-- 'сәтті', 'керемет', 'айтарлықтай' сияқты бағалаушы сөздерді қолданба;
-- әр мәселе бойынша біздің тараптан не жасалғанын және тапсырыс берушіден не қажет екенін көрсет;
-- егер бөлімге деректер болмаса, 'деректер жоқ' деп жаз, ойдан шығарма.
-Пішім: Markdown, екінші деңгейлі тақырыптар."""
 
 if __name__ == "__main__":
-    facts = collect_facts("17-23 қараша 2026")
-    prompt = PROMPT_TEMPLATE.format(facts=json.dumps(facts, ensure_ascii=False))
-    r = requests.post("http://localhost:11434/api/generate", json={
-        "model": "qwen2.5:7b", "prompt": prompt, "stream": False, "options": {"temperature": 0.2}
-    })
-    os.makedirs("reports", exist_ok=True)
-    with open("reports/DRAFT-status-2026-11-23.md", "w", encoding="utf-8") as f:
-        f.write(r.json()["response"])
+    main()

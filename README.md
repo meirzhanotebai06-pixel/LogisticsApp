@@ -35,21 +35,38 @@ iOS-приложение (SwiftUI) для заказа и выполнения �
 | 14 | WSJF, дашборд, статус-отчёт, управление изменениями | [lab-14](docs/practical-works/lab-14-wsjf-dashboard-status-report.docx) | [scripts/dashboard.py](scripts/dashboard.py) (Streamlit, 6 панелей) |
 | доп. | СРО: эволюция треугольника талантов PMI | [extra](docs/practical-works/extra-pmi-talent-triangle.docx) | — |
 
+### Компоненты лабораторных внутри проекта (обновление 2026-12-01)
+
+Карта «ЛЗ → артефакт → расчёт → что ещё требует людей»: [docs/portfolio/README.md](docs/portfolio/README.md). Пересчитанные отчёты: [docs/practical-works/2026-12-recalculated](docs/practical-works/2026-12-recalculated).
+
+| Компонент | Где |
+|---|---|
+| ADR | [docs/adr](docs/adr/README.md) |
+| Kanban: колонки, WIP, DoR, классы обслуживания | [kanban.json](docs/process/kanban.json) |
+| DORA и метрики потока | [dashboard.md](docs/portfolio/dashboard.md), `scripts/dora.py` |
+| Релизы | [CHANGELOG](CHANGELOG.md), [релизный план](docs/ops/release-plan.md), `release.yml` |
+| Feature flags, SLO, подсказка категории | `LogisticsApp/Platform`, `LogisticsApp/Models` |
+| Quality gates | `.github/workflows`, `scripts/pm_check.py` |
+
 ### Запуск артефактов лабораторных
 
 ```bash
 pip install -r scripts/requirements.txt
-python scripts/critical_path.py --plot   # ЛЗ 5: критический путь и диаграмма
-python scripts/dora.py                   # ЛЗ 10: DORA (GH_TOKEN, GH_REPO, GH_WORKFLOW — по желанию)
-streamlit run scripts/dashboard.py       # ЛЗ 14: дашборд
-python scripts/eval_ai.py                # ЛЗ 12: нужен локальный Ollama (qwen2.5:3b)
-python scripts/weekly_status.py          # ЛЗ 13: нужны GH_TOKEN и Ollama (qwen2.5:7b)
-k6 run -e SUPABASE_URL=... -e SUPABASE_ANON_KEY=... -e TEST_JWT=... Tests/load/order_flow.js   # ЛЗ 11, только staging
+python3 scripts/collect_github.py        # снимок issues, доски, CI (нужен gh)
+python3 scripts/pm.py all                # расчёты, графики, дашборд
+python3 scripts/build_artifacts.py       # финмодель .ods, story map, WBS, RAID, слайды
+scripts/coverage.sh                      # покрытие доменных моделей
+python3 scripts/pm_check.py              # проверка артефактов
+python3 scripts/weekly_status.py         # статус (модель — по желанию: --ollama qwen2.5:3b)
+python3 scripts/build_reports.py         # Word-отчёты
+streamlit run scripts/dashboard.py
+python3 scripts/critical_path.py --plot
+k6 run -e SUPABASE_URL=... -e SUPABASE_ANON_KEY=... -e TEST_JWT=... Tests/load/order_flow.js   # только staging
 ```
 
 ### Важно знать
 
-- `dora.py` без `GH_TOKEN` использует симуляционные данные из отчёта ЛЗ 10 и прямо предупреждает об этом; `dashboard.py` показывает значения из отчёта ЛЗ 14 (статический снимок).
-- Числа в отчётах (DORA, бюджет, спринты, число тестов) — данные самих работ; при обновлении исправлялись описания технологий, а не расчёты.
-- `*.yml.example` — примеры из отчётов (Python-бэкенд, секреты, Ollama); реальный CI проекта — `ios-build.yml`.
+- Метрики считаются только по данным репозитория; если данных нет, выводится «нет данных».
+- Отчёты в `docs/practical-works/*.docx` — прежние; часть их цифр (DORA, спринты, число тестов) учебные и репозиторием не подтверждаются.
+- `*.yml.example` — примеры из отчётов; рабочие workflows лежат в `.github/workflows`.
 - Контактные данные из runbook (телефоны, Telegram) в репозиторий не включены.

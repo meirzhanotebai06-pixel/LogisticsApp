@@ -34,6 +34,16 @@ jobs:
           swiftc LogisticsApp/Models/FreightCore.swift Tests/FreightCore/main.swift -o /tmp/LogisticsAppFreightCoreTests
           /tmp/LogisticsAppFreightCoreTests
 
+      - name: Check service level and cargo classifier (labs 8, 12)
+        run: |
+          swiftc LogisticsApp/Models/ServiceLevel.swift Tests/ServiceLevel/main.swift -o /tmp/LogisticsAppServiceLevelTests
+          /tmp/LogisticsAppServiceLevelTests
+          swiftc LogisticsApp/Models/CargoClassifier.swift Tests/CargoClassifier/main.swift -o /tmp/LogisticsAppCargoEval
+          /tmp/LogisticsAppCargoEval
+
+      - name: Coverage threshold for domain models
+        run: scripts/coverage.sh
+
       - name: Set up Node for PostgreSQL replay
         uses: actions/setup-node@v4
         with:
@@ -52,5 +62,16 @@ jobs:
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             -clonedSourcePackagesDirPath .spm-cache \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Package simulator app
+        run: ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LogisticsApp.app LogisticsApp-simulator.zip
+
+      - name: Publish build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LogisticsApp-simulator-${{ github.sha }}
+          path: LogisticsApp-simulator.zip
+          retention-days: 14

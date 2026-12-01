@@ -1,0 +1,45 @@
+{
+  "component": "iOS қолданбасы → (сенім шекарасы) → Supabase Auth/PostgREST/Storage → PostgreSQL",
+  "threats": [
+    {
+      "stride": "Spoofing",
+      "threat": "Бөгде аккаунтпен ұсыныс қабылдау",
+      "mitigation": "Supabase Auth JWT; MFA жоқ",
+      "status": "partial"
+    },
+    {
+      "stride": "Tampering",
+      "threat": "Клиентте баға/салмақты өзгерту",
+      "mitigation": "RPC ішіндегі серверлік тексерулер",
+      "status": "implemented",
+      "evidence": "supabase/migrations"
+    },
+    {
+      "stride": "Repudiation",
+      "threat": "Рейс кезеңін жоққа шығару",
+      "mitigation": "Кезең оқиғалары мен дәлелдеме файлдары",
+      "status": "implemented",
+      "evidence": "supabase/migrations/202611270001_freight.sql"
+    },
+    {
+      "stride": "Information Disclosure",
+      "threat": "Жеке мекенжай/құжаттың ашылуы",
+      "mitigation": "RLS, қол қойылған уақытша сілтеме (300 с)",
+      "status": "implemented",
+      "evidence": "Tests/Database/freight.test.mjs; LogisticsApp/Services/FreightService.swift"
+    },
+    {
+      "stride": "Denial of Service",
+      "threat": "Сұраныс тасқыны",
+      "mitigation": "Supabase rate limit баптауы тексерілмеген",
+      "status": "planned"
+    },
+    {
+      "stride": "Elevation of Privilege",
+      "threat": "Клиент өзіне admin рөлін беру",
+      "mitigation": "RLS/RPC тыйымы",
+      "status": "needs_verification",
+      "evidence": "supabase/schema.sql"
+    }
+  ]
+}

@@ -16,14 +16,19 @@ def facts():
             "закрыто_за_7_дней": sum(bool(i["closedAt"]) and pmlib.ts(i["closedAt"]) >= since for i in s["issues"]),
             "открыто_всего": f["open"], "в_работе": in_status("In Progress"), "заблокировано": in_status("Blocked"),
             "вне_доски": None if f["not_on_board"] is None else len(f["not_on_board"]),
-            "развёртываний_всего": d["deployments"], "запусков_main": d["main_runs"], "открытые_инциденты": d["open_incidents"]}
+            "развёртываний_всего": d["deployments"], "запусков_main": d["main_runs"], "открытые_инциденты": d["open_incidents"],
+            "нарушены_WIP": f["wip_violations"], "красных_запусков_main_%": d["red_main_runs_pct"]}
 
 
 def template(x):
     na = lambda v: "нет данных" if v is None else v
-    color = "КРАСНЫЙ" if x["открытые_инциденты"] else ("ЖЁЛТЫЙ" if x["закрыто_за_7_дней"] == 0 else "ЗЕЛЁНЫЙ")
-    why = (f"открыты инциденты: {', '.join(x['открытые_инциденты'])}" if x["открытые_инциденты"]
-           else "за 7 дней не закрыто ни одной задачи" if x["закрыто_за_7_дней"] == 0 else "задачи закрываются, инцидентов нет")
+    reasons = []
+    if x["открытые_инциденты"]: reasons.append(f"открыты инциденты: {', '.join(x['открытые_инциденты'])}")
+    if x["закрыто_за_7_дней"] == 0: reasons.append("за 7 дней не закрыто ни одной задачи")
+    if x["нарушены_WIP"]: reasons.append(f"нарушен WIP-лимит: {', '.join(x['нарушены_WIP'])}")
+    if (x["красных_запусков_main_%"] or 0) > 50: reasons.append(f"красных запусков main: {x['красных_запусков_main_%']} %")
+    color = "КРАСНЫЙ" if x["открытые_инциденты"] else ("ЖЁЛТЫЙ" if reasons else "ЗЕЛЁНЫЙ")
+    why = "; ".join(reasons) or "задачи закрываются, инцидентов и нарушений WIP нет"
     return "\n".join([
         f"# Статус на {x['период_до']}: {color}", "", f"Причина цвета: {why}.", "",
         f"- За 7 дней создано: {x['создано_за_7_дней']}, закрыто: {x['закрыто_за_7_дней']}; открыто всего: {x['открыто_всего']}.",

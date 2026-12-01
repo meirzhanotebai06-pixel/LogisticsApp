@@ -1,16 +1,16 @@
 {
  "repo": "meirzhanotebai06-pixel/LogisticsApp",
- "collected_at": "2026-12-01T19:39:10+00:00",
+ "collected_at": "2026-12-01T23:08:09+00:00",
  "issues": [
   {
-   "closedAt": null,
+   "closedAt": "2026-12-01T22:59:56Z",
    "createdAt": "2026-09-22T11:53:10Z",
    "labels": [
     "priority:P1",
     "type:task"
    ],
    "number": 1,
-   "state": "OPEN",
+   "state": "CLOSED",
    "title": "[Task] Настроить проверку pull request"
   },
   {
@@ -25,7 +25,7 @@
    "title": "[Research] Проверить сценарий первого заказа"
   },
   {
-   "closedAt": null,
+   "closedAt": "2026-12-01T22:59:59Z",
    "createdAt": "2026-09-22T11:53:10Z",
    "labels": [
     "priority:P1",
@@ -33,7 +33,7 @@
     "type:feature"
    ],
    "number": 3,
-   "state": "OPEN",
+   "state": "CLOSED",
    "title": "[Feature] Контролировать переходы статусов заказа"
   },
   {
@@ -48,7 +48,7 @@
    "title": "[Feature] Добавить уведомления об изменении статуса"
   },
   {
-   "closedAt": null,
+   "closedAt": "2026-12-01T23:00:02Z",
    "createdAt": "2026-09-22T11:53:10Z",
    "labels": [
     "priority:P1",
@@ -56,7 +56,7 @@
     "type:task"
    ],
    "number": 5,
-   "state": "OPEN",
+   "state": "CLOSED",
    "title": "[Task] Добавить тесты жизненного цикла заказа"
   },
   {
@@ -71,14 +71,14 @@
    "title": "[Feature] Добавить фильтрацию заказов водителя"
   },
   {
-   "closedAt": null,
+   "closedAt": "2026-12-01T23:00:08Z",
    "createdAt": "2026-09-22T11:53:11Z",
    "labels": [
     "priority:P2",
     "type:docs"
    ],
    "number": 7,
-   "state": "OPEN",
+   "state": "CLOSED",
    "title": "[Docs] Описать настройку Firebase"
   },
   {
@@ -104,14 +104,14 @@
    "title": "[Task] Проверить локализацию интерфейса"
   },
   {
-   "closedAt": null,
+   "closedAt": "2026-12-01T23:00:05Z",
    "createdAt": "2026-09-22T11:53:11Z",
    "labels": [
     "priority:P2",
     "type:task"
    ],
    "number": 10,
-   "state": "OPEN",
+   "state": "CLOSED",
    "title": "[Task] Очистить TrackingService от устаревших реализаций"
   },
   {
@@ -128,14 +128,14 @@
    "title": "[Task] Проверить безопасность документов автомобиля"
   },
   {
-   "closedAt": null,
+   "closedAt": "2026-12-01T23:00:11Z",
    "createdAt": "2026-09-22T11:53:12Z",
    "labels": [
     "priority:P1",
     "type:feature"
    ],
    "number": 12,
-   "state": "OPEN",
+   "state": "CLOSED",
    "title": "[Feature] Показать состояние ошибки Firebase"
   },
   {
@@ -150,7 +150,7 @@
    "title": "[Feature] Добавить отмену заказа клиентом"
   },
   {
-   "closedAt": null,
+   "closedAt": "2026-12-01T23:00:14Z",
    "createdAt": "2026-09-22T11:53:13Z",
    "labels": [
     "risk:high",
@@ -159,7 +159,7 @@
     "type:task"
    ],
    "number": 14,
-   "state": "OPEN",
+   "state": "CLOSED",
    "title": "[Task] Проверить правила доступа Firestore"
   },
   {
@@ -417,15 +417,400 @@
  ],
  "runs": [
   {
+   "id": 46764869828,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "495fe7673294a5935e4d996e8078bf447e5a2ce5",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:56:15Z",
+   "updated_at": "2026-12-01T22:56:40Z"
+  },
+  {
+   "id": 46764869744,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "495fe7673294a5935e4d996e8078bf447e5a2ce5",
+   "event": "push",
+   "status": "in_progress",
+   "conclusion": null,
+   "created_at": "2026-12-01T22:56:15Z",
+   "updated_at": "2026-12-01T23:06:20Z"
+  },
+  {
+   "id": 46763702183,
+   "name": "iOS Build",
+   "head_branch": "docs/readme-protection-release",
+   "head_sha": "a5cd29a4b87178fdfa6b0d041077bede25808ba5",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:49:15Z",
+   "updated_at": "2026-12-01T22:54:13Z"
+  },
+  {
+   "id": 46763702040,
+   "name": "Quality gates",
+   "head_branch": "docs/readme-protection-release",
+   "head_sha": "a5cd29a4b87178fdfa6b0d041077bede25808ba5",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:49:15Z",
+   "updated_at": "2026-12-01T22:54:39Z"
+  },
+  {
+   "id": 46761966968,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "a95c52d1f5226487c646baaf771f7008d57a93f7",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T22:39:07Z",
+   "updated_at": "2026-12-01T22:56:35Z"
+  },
+  {
+   "id": 46761966922,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "a95c52d1f5226487c646baaf771f7008d57a93f7",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T22:39:07Z",
+   "updated_at": "2026-12-01T22:56:36Z"
+  },
+  {
+   "id": 46761646120,
+   "name": "Quality gates",
+   "head_branch": "docs/learning-interpretations",
+   "head_sha": "034901c182fea9ac3ec9c8491a9ad0cb14fbe8af",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:37:14Z",
+   "updated_at": "2026-12-01T22:47:43Z"
+  },
+  {
+   "id": 46761645981,
+   "name": "iOS Build",
+   "head_branch": "docs/learning-interpretations",
+   "head_sha": "034901c182fea9ac3ec9c8491a9ad0cb14fbe8af",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:37:14Z",
+   "updated_at": "2026-12-01T22:44:00Z"
+  },
+  {
+   "id": 46759656964,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "aec4371f3118c34ce9dcd99a73984b4c3b8970e4",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T22:26:04Z",
+   "updated_at": "2026-12-01T22:41:40Z"
+  },
+  {
+   "id": 46759656822,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "aec4371f3118c34ce9dcd99a73984b4c3b8970e4",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:26:04Z",
+   "updated_at": "2026-12-01T22:26:39Z"
+  },
+  {
+   "id": 46759557481,
+   "name": "Quality gates",
+   "head_branch": "docs/readme-lab-table",
+   "head_sha": "24252da01d928996925dcf7bcd620bc7647c380a",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:25:31Z",
+   "updated_at": "2026-12-01T22:27:02Z"
+  },
+  {
+   "id": 46759557474,
+   "name": "iOS Build",
+   "head_branch": "docs/readme-lab-table",
+   "head_sha": "24252da01d928996925dcf7bcd620bc7647c380a",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:25:31Z",
+   "updated_at": "2026-12-01T22:40:32Z"
+  },
+  {
+   "id": 46759044263,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "bf6f686b67fe35499a395d9c40e787928edc6a1e",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T22:22:37Z",
+   "updated_at": "2026-12-01T22:41:34Z"
+  },
+  {
+   "id": 46759043988,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "bf6f686b67fe35499a395d9c40e787928edc6a1e",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T22:22:37Z",
+   "updated_at": "2026-12-01T22:41:34Z"
+  },
+  {
+   "id": 46758847615,
+   "name": "Quality gates",
+   "head_branch": "docs/chatgpt-simulation-findings",
+   "head_sha": "82f2390e213437fe5c9a7344f068a855b424d37a",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:21:30Z",
+   "updated_at": "2026-12-01T22:31:41Z"
+  },
+  {
+   "id": 46758847609,
+   "name": "iOS Build",
+   "head_branch": "docs/chatgpt-simulation-findings",
+   "head_sha": "82f2390e213437fe5c9a7344f068a855b424d37a",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:21:30Z",
+   "updated_at": "2026-12-01T22:31:21Z"
+  },
+  {
+   "id": 46758811063,
+   "name": "Quality gates",
+   "head_branch": "docs/chatgpt-simulation-findings",
+   "head_sha": "d50f3edd2a1facc2008a5bd7561665820c840aab",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:21:17Z",
+   "updated_at": "2026-12-01T22:26:38Z"
+  },
+  {
+   "id": 46758810940,
+   "name": "iOS Build",
+   "head_branch": "docs/chatgpt-simulation-findings",
+   "head_sha": "d50f3edd2a1facc2008a5bd7561665820c840aab",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T22:21:17Z",
+   "updated_at": "2026-12-01T22:37:03Z"
+  },
+  {
+   "id": 46755415042,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "8a0c8826cb6c763f7c5aa91ec05e00e382826e88",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:02:12Z",
+   "updated_at": "2026-12-01T22:02:41Z"
+  },
+  {
+   "id": 46755414721,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "8a0c8826cb6c763f7c5aa91ec05e00e382826e88",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T22:02:12Z",
+   "updated_at": "2026-12-01T22:06:00Z"
+  },
+  {
+   "id": 46754989417,
+   "name": "Quality gates",
+   "head_branch": "docs/model-messages",
+   "head_sha": "45adab0f57e6f61126b90dfe5f36523f5bcd6d8a",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T21:59:56Z",
+   "updated_at": "2026-12-01T22:10:19Z"
+  },
+  {
+   "id": 46754989065,
+   "name": "iOS Build",
+   "head_branch": "docs/model-messages",
+   "head_sha": "45adab0f57e6f61126b90dfe5f36523f5bcd6d8a",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T21:59:56Z",
+   "updated_at": "2026-12-01T22:14:16Z"
+  },
+  {
+   "id": 46751948759,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "6e9aa2496a086badafcccbd645e0a5c2a845050a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T21:43:07Z",
+   "updated_at": "2026-12-01T21:58:11Z"
+  },
+  {
+   "id": 46751948748,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "6e9aa2496a086badafcccbd645e0a5c2a845050a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T21:43:07Z",
+   "updated_at": "2026-12-01T21:49:10Z"
+  },
+  {
+   "id": 46751774130,
+   "name": "iOS Build",
+   "head_branch": "docs/real-roles-scenarios",
+   "head_sha": "93e72c0db0c12e631aa1797aa1b69ae1c197e5e8",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T21:42:08Z",
+   "updated_at": "2026-12-01T21:46:03Z"
+  },
+  {
+   "id": 46751774077,
+   "name": "Quality gates",
+   "head_branch": "docs/real-roles-scenarios",
+   "head_sha": "93e72c0db0c12e631aa1797aa1b69ae1c197e5e8",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T21:42:08Z",
+   "updated_at": "2026-12-01T21:52:33Z"
+  },
+  {
+   "id": 46749316127,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "7050f50bb1bab70d948a51bfb56f43d005c61cf7",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T21:28:57Z",
+   "updated_at": "2026-12-01T21:44:00Z"
+  },
+  {
+   "id": 46749316023,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "7050f50bb1bab70d948a51bfb56f43d005c61cf7",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T21:28:57Z",
+   "updated_at": "2026-12-01T21:44:00Z"
+  },
+  {
+   "id": 46748963766,
+   "name": "Quality gates",
+   "head_branch": "docs/team-sessions",
+   "head_sha": "d6ed2baaffb40ab864d3d193cbf08d160ebbea2f",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T21:27:03Z",
+   "updated_at": "2026-12-01T21:27:36Z"
+  },
+  {
+   "id": 46748963646,
+   "name": "iOS Build",
+   "head_branch": "docs/team-sessions",
+   "head_sha": "d6ed2baaffb40ab864d3d193cbf08d160ebbea2f",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T21:27:03Z",
+   "updated_at": "2026-12-01T21:42:06Z"
+  },
+  {
+   "id": 46731076388,
+   "name": "Release",
+   "head_branch": "v2.1.0",
+   "head_sha": "a81f23a2f88eae2f9531d01561dd197586e7612a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T19:51:26Z",
+   "updated_at": "2026-12-01T20:00:37Z"
+  },
+  {
+   "id": 46729575612,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "a81f23a2f88eae2f9531d01561dd197586e7612a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T19:43:38Z",
+   "updated_at": "2026-12-01T19:58:41Z"
+  },
+  {
+   "id": 46729575607,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "a81f23a2f88eae2f9531d01561dd197586e7612a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T19:43:38Z",
+   "updated_at": "2026-12-01T19:54:44Z"
+  },
+  {
+   "id": 46728846293,
+   "name": "Quality gates",
+   "head_branch": "docs/tariffs-ai-cost",
+   "head_sha": "feb78d5725a96031fec7fc579a329a0c9a99c8f4",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T19:39:46Z",
+   "updated_at": "2026-12-01T19:55:57Z"
+  },
+  {
+   "id": 46728846172,
+   "name": "iOS Build",
+   "head_branch": "docs/tariffs-ai-cost",
+   "head_sha": "feb78d5725a96031fec7fc579a329a0c9a99c8f4",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T19:39:46Z",
+   "updated_at": "2026-12-01T19:53:22Z"
+  },
+  {
    "id": 46728196005,
    "name": "iOS Build",
    "head_branch": "demo/red-build-block",
    "head_sha": "2894a6bccf21a21daa0ee56588602c420322d6db",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T19:36:17Z",
-   "updated_at": "2026-12-01T19:36:17Z"
+   "updated_at": "2026-12-01T19:44:19Z"
   },
   {
    "id": 46728195824,
@@ -433,10 +818,10 @@
    "head_branch": "demo/red-build-block",
    "head_sha": "2894a6bccf21a21daa0ee56588602c420322d6db",
    "event": "pull_request",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T19:36:17Z",
-   "updated_at": "2026-12-01T19:36:17Z"
+   "updated_at": "2026-12-01T19:51:59Z"
   },
   {
    "id": 46726213880,
@@ -444,10 +829,10 @@
    "head_branch": "main",
    "head_sha": "39931ace9e19ee89f81135e22d156ed7508515c0",
    "event": "push",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T19:25:52Z",
-   "updated_at": "2026-12-01T19:25:52Z"
+   "updated_at": "2026-12-01T19:40:55Z"
   },
   {
    "id": 46726213847,
@@ -455,10 +840,10 @@
    "head_branch": "main",
    "head_sha": "39931ace9e19ee89f81135e22d156ed7508515c0",
    "event": "push",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "created_at": "2026-12-01T19:25:52Z",
-   "updated_at": "2026-12-01T19:25:52Z"
+   "updated_at": "2026-12-01T19:40:55Z"
   },
   {
    "id": 46725454890,
@@ -771,8 +1156,88 @@
  ],
  "commits": [
   {
-   "sha": "2894a6bccf21a21daa0ee56588602c420322d6db",
-   "committed_at": "2026-12-02T00:36:06+05:00",
+   "sha": "495fe7673294a5935e4d996e8078bf447e5a2ce5",
+   "committed_at": "2026-12-02T03:56:11+05:00",
+   "parents": "a95c52d1f5226487c646baaf771f7008d57a93f7 a5cd29a4b87178fdfa6b0d041077bede25808ba5"
+  },
+  {
+   "sha": "a5cd29a4b87178fdfa6b0d041077bede25808ba5",
+   "committed_at": "2026-12-02T03:49:03+05:00",
+   "parents": "a95c52d1f5226487c646baaf771f7008d57a93f7"
+  },
+  {
+   "sha": "a95c52d1f5226487c646baaf771f7008d57a93f7",
+   "committed_at": "2026-12-02T03:39:03+05:00",
+   "parents": "aec4371f3118c34ce9dcd99a73984b4c3b8970e4 034901c182fea9ac3ec9c8491a9ad0cb14fbe8af"
+  },
+  {
+   "sha": "034901c182fea9ac3ec9c8491a9ad0cb14fbe8af",
+   "committed_at": "2026-12-02T03:37:04+05:00",
+   "parents": "aec4371f3118c34ce9dcd99a73984b4c3b8970e4"
+  },
+  {
+   "sha": "aec4371f3118c34ce9dcd99a73984b4c3b8970e4",
+   "committed_at": "2026-12-02T03:26:00+05:00",
+   "parents": "bf6f686b67fe35499a395d9c40e787928edc6a1e 24252da01d928996925dcf7bcd620bc7647c380a"
+  },
+  {
+   "sha": "24252da01d928996925dcf7bcd620bc7647c380a",
+   "committed_at": "2026-12-02T03:25:21+05:00",
+   "parents": "bf6f686b67fe35499a395d9c40e787928edc6a1e"
+  },
+  {
+   "sha": "bf6f686b67fe35499a395d9c40e787928edc6a1e",
+   "committed_at": "2026-12-02T03:22:34+05:00",
+   "parents": "8a0c8826cb6c763f7c5aa91ec05e00e382826e88 82f2390e213437fe5c9a7344f068a855b424d37a"
+  },
+  {
+   "sha": "82f2390e213437fe5c9a7344f068a855b424d37a",
+   "committed_at": "2026-12-02T03:21:22+05:00",
+   "parents": "d50f3edd2a1facc2008a5bd7561665820c840aab"
+  },
+  {
+   "sha": "d50f3edd2a1facc2008a5bd7561665820c840aab",
+   "committed_at": "2026-12-02T03:21:05+05:00",
+   "parents": "8a0c8826cb6c763f7c5aa91ec05e00e382826e88"
+  },
+  {
+   "sha": "8a0c8826cb6c763f7c5aa91ec05e00e382826e88",
+   "committed_at": "2026-12-02T03:02:08+05:00",
+   "parents": "6e9aa2496a086badafcccbd645e0a5c2a845050a 45adab0f57e6f61126b90dfe5f36523f5bcd6d8a"
+  },
+  {
+   "sha": "45adab0f57e6f61126b90dfe5f36523f5bcd6d8a",
+   "committed_at": "2026-12-02T02:59:45+05:00",
+   "parents": "6e9aa2496a086badafcccbd645e0a5c2a845050a"
+  },
+  {
+   "sha": "6e9aa2496a086badafcccbd645e0a5c2a845050a",
+   "committed_at": "2026-12-02T02:43:03+05:00",
+   "parents": "7050f50bb1bab70d948a51bfb56f43d005c61cf7 93e72c0db0c12e631aa1797aa1b69ae1c197e5e8"
+  },
+  {
+   "sha": "93e72c0db0c12e631aa1797aa1b69ae1c197e5e8",
+   "committed_at": "2026-12-02T02:41:55+05:00",
+   "parents": "7050f50bb1bab70d948a51bfb56f43d005c61cf7"
+  },
+  {
+   "sha": "7050f50bb1bab70d948a51bfb56f43d005c61cf7",
+   "committed_at": "2026-12-02T02:28:53+05:00",
+   "parents": "a81f23a2f88eae2f9531d01561dd197586e7612a d6ed2baaffb40ab864d3d193cbf08d160ebbea2f"
+  },
+  {
+   "sha": "d6ed2baaffb40ab864d3d193cbf08d160ebbea2f",
+   "committed_at": "2026-12-02T02:26:52+05:00",
+   "parents": "a81f23a2f88eae2f9531d01561dd197586e7612a"
+  },
+  {
+   "sha": "a81f23a2f88eae2f9531d01561dd197586e7612a",
+   "committed_at": "2026-12-02T00:43:35+05:00",
+   "parents": "39931ace9e19ee89f81135e22d156ed7508515c0 feb78d5725a96031fec7fc579a329a0c9a99c8f4"
+  },
+  {
+   "sha": "feb78d5725a96031fec7fc579a329a0c9a99c8f4",
+   "committed_at": "2026-12-02T00:39:32+05:00",
    "parents": "39931ace9e19ee89f81135e22d156ed7508515c0"
   },
   {
@@ -924,23 +1389,23 @@
  "board": [
   {
    "number": 1,
-   "status": "Backlog"
+   "status": "Done"
   },
   {
    "number": 10,
-   "status": "Backlog"
+   "status": "Done"
   },
   {
    "number": 5,
-   "status": "Ready"
+   "status": "Done"
   },
   {
    "number": 2,
-   "status": "Backlog"
+   "status": "Review"
   },
   {
    "number": 7,
-   "status": "Ready"
+   "status": "Done"
   },
   {
    "number": 6,
@@ -948,11 +1413,11 @@
   },
   {
    "number": 3,
-   "status": "Backlog"
+   "status": "Done"
   },
   {
    "number": 8,
-   "status": "Backlog"
+   "status": "Ready"
   },
   {
    "number": 4,
@@ -960,75 +1425,75 @@
   },
   {
    "number": 14,
-   "status": "Ready"
+   "status": "Done"
   },
   {
    "number": 12,
-   "status": "Backlog"
+   "status": "Done"
   },
   {
    "number": 11,
-   "status": "Backlog"
+   "status": "Review"
   },
   {
    "number": 9,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 13,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 15,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 16,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 17,
-   "status": "Backlog"
+   "status": "In Progress"
   },
   {
    "number": 18,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 19,
-   "status": "Backlog"
+   "status": "In Progress"
   },
   {
    "number": 20,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 21,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 22,
-   "status": "Backlog"
+   "status": "In Progress"
   },
   {
    "number": 23,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 24,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 25,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 26,
-   "status": "Backlog"
+   "status": "In Progress"
   },
   {
    "number": 27,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 28,
@@ -1040,15 +1505,15 @@
   },
   {
    "number": 30,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 31,
-   "status": "Backlog"
+   "status": "Testing"
   },
   {
    "number": 32,
-   "status": "Backlog"
+   "status": "Testing"
   }
  ],
  "board_error": null

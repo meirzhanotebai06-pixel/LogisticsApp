@@ -37,9 +37,10 @@ def dora():
     first = min((ts(r["created_at"]) for r in runs), default=None)
     weeks = max((now - first).days / 7, 1) if first else None
     lead, delivered = [], set()
+    baseline = runs[0]["head_sha"] if runs else None
     for r in deploys:
         for c in s["commits"]:
-            if c["sha"] not in delivered and ts(c["committed_at"]) <= ts(r["created_at"]) and is_ancestor(c["sha"], r["head_sha"]):
+            if c["sha"] not in delivered and len(c["parents"].split()) < 2 and not is_ancestor(c["sha"], baseline) and ts(c["committed_at"]) <= ts(r["created_at"]) and is_ancestor(c["sha"], r["head_sha"]):
                 delivered.add(c["sha"])
                 lead.append((ts(r["updated_at"]) - ts(c["committed_at"])).total_seconds() / 3600)
     incidents = load("docs/ops/incidents.json")
@@ -49,6 +50,7 @@ def dora():
             "deploys_per_week": round(len(deploys) / weeks, 2) if weeks else None,
             "lead_time_h_median": round(statistics.median(lead), 2) if lead else None,
             "lead_time_h_p85": round(p85(lead), 2) if lead else None,
+            "lead_time_sample": len(lead),
             "change_failure_rate_pct": round(100 * len(caused) / len(deploys), 1) if deploys else None,
             "red_main_runs_pct": round(100 * sum(r["conclusion"] != "success" for r in runs) / len(runs), 1) if runs else None,
             "mttr_min": round(statistics.mean(restored), 1) if restored else None,

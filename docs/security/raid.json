@@ -227,7 +227,7 @@
       "text": "main тармағында iOS Build құлады: біріктіру ескі Firebase файлдарын қайтарды",
       "owner": "Нұрсұлтан Т.",
       "due": "2026-12-03",
-      "status": "fix_ready_not_merged"
+      "status": "resolved 2026-12-01 (PR #33)"
     },
     {
       "id": "I-02",

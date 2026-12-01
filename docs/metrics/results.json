@@ -108,18 +108,17 @@
   ]
  },
  "dora": {
-  "collected_at": "2026-12-01T16:37:15+00:00",
-  "main_runs": 1,
-  "deployments": 0,
-  "deploys_per_week": 0.0,
-  "lead_time_h_median": null,
-  "lead_time_h_p85": null,
-  "change_failure_rate_pct": null,
-  "red_main_runs_pct": 100.0,
-  "mttr_min": null,
-  "open_incidents": [
-   "I-01"
-  ]
+  "collected_at": "2026-12-01T17:37:34+00:00",
+  "main_runs": 2,
+  "deployments": 1,
+  "deploys_per_week": 1.0,
+  "lead_time_h_median": 0.79,
+  "lead_time_h_p85": 0.79,
+  "lead_time_sample": 1,
+  "change_failure_rate_pct": 0.0,
+  "red_main_runs_pct": 50.0,
+  "mttr_min": 192.3,
+  "open_incidents": []
  },
  "monte_carlo": {
   "backlog": 32,

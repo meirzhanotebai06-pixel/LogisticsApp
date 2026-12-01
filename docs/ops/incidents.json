@@ -5,7 +5,8 @@
     "severity": "SEV-3 (пайдаланушыға әсері жоқ, поставка тоқтады)",
     "detected_at": "2026-12-01T14:21:27Z",
     "started_at": "2026-12-01T14:18:21Z",
-    "restored_at": null,
+    "restored_at": "2026-12-01T17:30:39Z",
+    "restore_run_id": 46702894106,
     "run_id": 46665850562,
     "cause_commit": "16ca413"
   }

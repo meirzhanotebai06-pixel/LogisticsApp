@@ -15,7 +15,7 @@
 | 7 | [RAID](../security/raid.md), [STRIDE](../security/threat-model.json), [соответствие](../security/compliance.md) | `pm.py risks`, `quality.yml` | [pre-mortem](../security/pre-mortem.md), юрист, задачи в трекере |
 | 8 | [SoW](../initiation/sow.md), [SLO](../ops/slo.json), [пакет недель 1–8](checkpoint-1.md) | `pm.py slo`, `pm.py finance` | тарифы с датой, подписи |
 | 9 | [Kanban](../process/kanban.json), [процесс](../wiki/Process.md) | `collect_github.py`, `pm.py flow` | два спринта, ретроспектива |
-| 10 | `.github/workflows`, [релизный план](../ops/release-plan.md), [DORA](../process/dora-definitions.md) | `dora.py`, `coverage.sh` | защита `main`, первый тег |
+| 10 | `.github/workflows`, [релизный план](../ops/release-plan.md), [DORA](../process/dora-definitions.md) | `dora.py`, `coverage.sh` | пробный PR с красной сборкой, первый тег |
 | 11 | [стратегия](../qa/test-strategy.md), [UAT](../qa/uat.json), [postmortem](../qa/postmortem-I-01.md), [мониторинг](../ops/monitoring.md) | тесты в CI, `healthcheck.py` | UAT, k6, проверка runbook; UI и API тестов нет |
 | 12 | [карточка](../ai/feature-card.md), [ADR-0003](../adr/0003-ai-kategoriya-gruza.md), `evals/` | `Tests/CargoClassifier` | разметка людьми, прогоны LLM, расчёт стоимости токенов |
 | 13 | [ассистент](../pm-assistant/README.md) | `weekly_status.py` | два отчёта по спринтам, журнал проверки, замеры времени |

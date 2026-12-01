@@ -160,7 +160,7 @@ def plans():
             ["Объём", f"{f['issues']} issues", f"закрыто {f['closed']}", "статусы не обновлялись"],
             ["Трудозатраты", f"{p['scope']} ч", "нет данных", "часы не учитывались"],
             ["Расход резерва", f"{p['reserve']} ч", "нет данных", "часы не учитывались"],
-            ["Развёртывания", "≥ 1 в неделю", d["deployments"], "CI на main красный (I-01)"],
+            ["Развёртывания", "≥ 1 в неделю", d["deployments"], "первое развёртывание 2026-12-01 после I-01"],
             ["UAT", "≥ 8 сценариев", "не проводился", "нужны внешние участники"]]))
 
 
@@ -202,7 +202,7 @@ def slides():
     slide(p, "Экономика", [f"ROI 3 года: {fin['roi_3y_pct']} %, NPV {fin['npv']} ₸", f"Затраты +30 %: ROI {fin['sensitivity']['Шығын +30 %']} %",
         f"Безубыточность тарифа: {fin['unit_breakeven_orders_month']} заявок в месяц против плановых {fin['planned_orders_month']}", "Все исходные числа — допущения"])
     slide(p, "Прогноз и факт", [f"Задач {f['issues']}, закрыто {f['closed']}", f"P85: {mc['levels']['P85']['date']} (учебный темп)", "Факт часов не учитывался"], "docs/metrics/monte-carlo.png")
-    slide(p, "Поток и DORA", [f"Успешных развёртываний: {d['deployments']} из {d['main_runs']}", "Lead time и change failure rate: нет данных", f"Открытые инциденты: {', '.join(d['open_incidents']) or 'нет'}"], "docs/metrics/cfd.png")
+    slide(p, "Поток и DORA", [f"Успешных развёртываний: {d['deployments']} из {d['main_runs']}", f"Lead time {d['lead_time_h_p85']} ч (выборка {d['lead_time_sample']}); восстановление {d['mttr_min']} мин", f"Открытые инциденты: {', '.join(d['open_incidents']) or 'нет'}"], "docs/metrics/cfd.png")
     slide(p, "Риски", [f"{x['id']}: {x['text']} ({x['emv']:g} ч)" for x in k["top5"][:3]] + [f"EMV {k['emv_total']} ч против резерва {k['capacity_reserve']} ч"])
     hold = R["evals"][1]
     slide(p, "Решение по ИИ-функции", ["Правила по ключевым словам, LLM не включаем", f"Свой набор: macro F1 {R['evals'][0]['macro_f1']:.2f}; трудные примеры: {hold['macro_f1']:.2f}", "Подсказка не меняет заявку и отключается флагом"])

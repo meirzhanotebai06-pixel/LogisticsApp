@@ -15,46 +15,37 @@ iOS-приложение (SwiftUI) для заказа и выполнения �
 
 ## Практические работы по дисциплине «Управление ИТ-проектами»
 
-Проект LogisticsApp — сквозной проект практических работ (4 курс, АЖ-47). Отчёты написаны на казахском языке; 1 декабря 2026 года все отчёты приведены в соответствие с текущей версией проекта (Supabase вместо Firebase, реальный CI) — в конце каждого изменённого отчёта есть «Жаңарту ескертпесі». Папка с работами на Google Drive: https://drive.google.com/drive/folders/1cuQsFQlMgG4GJvJdVt5ENHnylFGv98vM
+Проект LogisticsApp — сквозной проект практических работ (4 курс, АЖ-47). Для каждой работы ниже: что сделано, где это смотреть **в репозитории**, и что ещё не сделано. Цифры в документах считаются скриптами из данных GitHub и JSON-файлов в `docs/`; где измерений нет, написано «нет данных», а денежные значения помечены как допущения. Задание: [папка курса на Google Drive](https://drive.google.com/drive/folders/1cuQsFQlMgG4GJvJdVt5ENHnylFGv98vM).
 
-| № | Тема | Отчёт | Артефакты в репозитории |
-|---|------|-------|-------------------------|
-| 1 | — | в папке с лабораторными не найден | — |
-| 2 | Выбор модели поставки, рабочее пространство GitHub | [lab-02](docs/practical-works/lab-02-delivery-model-and-workspace.docx) | [ADR-001](docs/adr/ADR-001-delivery-model.md), [сравнение кейсов](docs/LZ2-case-comparison.md), [материалы ЛЗ 2](docs/LZ2-SUBMISSION.md), [доска](docs/PROJECT-BOARD-SETUP.md), [бэклог](docs/INITIAL-BACKLOG.md), [workflow](docs/WORKFLOW.md), [wiki](docs/wiki/Home.md), [шаблоны issues/PR](.github) |
-| 3 | Бизнес-кейс (3 года, ROI) и устав проекта | [бизнес-кейс](docs/practical-works/lab-03-business-case.docx), [устав](docs/practical-works/lab-03-project-charter.docx) | — |
-| 4 | Story map и нефункциональные требования | [lab-04](docs/practical-works/lab-04-story-map-and-nfr.docx) | — |
-| 5 | Карта зависимостей, критический путь | [lab-05](docs/practical-works/lab-05-dependency-map.docx) | [docs/dependency-map](docs/dependency-map) (реестр, задачи, диаграмма), [scripts/critical_path.py](scripts/critical_path.py) |
-| 6 | Вероятностный прогноз сроков (Монте-Карло) + рефлексия | [lab-06](docs/practical-works/lab-06-monte-carlo-forecast.docx), [рефлексия](docs/practical-works/lab-06-reflection-sro.docx) | — |
-| 7 | Риски, модель безопасности, соответствие | [lab-07](docs/practical-works/lab-07-risks-security-compliance.docx) | [SUPABASE_SETUP.md](SUPABASE_SETUP.md), [CODE_REVIEW.md](CODE_REVIEW.md) |
-| 8 | SoW, SLA/SLO, FinOps и бюджет | [lab-08](docs/practical-works/lab-08-sow-sla-finops-budget.docx) | [docs/ops/runbook.md](docs/ops/runbook.md) |
-| 9 | Симуляция двух спринтов: Kanban, WIP, CFD, ретроспектива | [lab-09](docs/practical-works/lab-09-kanban-two-sprints.docx) | — |
-| 10 | CI/CD и дашборд DORA | [lab-10](docs/practical-works/lab-10-cicd-dora.docx) | [ios-build.yml](.github/workflows/ios-build.yml), [scripts/dora.py](scripts/dora.py), [старый ci.yml (архив)](docs/practical-works/artifacts/lab-10-ci.yml.example) |
-| 11 | Тест-план, UAT, blameless-постмортем, runbook | [lab-11](docs/practical-works/lab-11-testing-uat-postmortem-runbook.docx) | [Tests/FreightCore](Tests/FreightCore), [Tests/Database](Tests/Database), [Tests/load/order_flow.js](Tests/load/order_flow.js), [runbook](docs/ops/runbook.md) |
-| 12 | AI-функция: evals, стоимость, риски, ADR | [lab-12](docs/practical-works/lab-12-ai-evals-finops-adr.docx) | [scripts/eval_ai.py](scripts/eval_ai.py), [evals/dataset.jsonl](evals/dataset.jsonl) |
-| 13 | Личный AI-ассистент PM: статус-отчёт | [lab-13](docs/practical-works/lab-13-pm-ai-assistant.docx) | [scripts/weekly_status.py](scripts/weekly_status.py), [workflow (пример)](docs/practical-works/artifacts/lab-13-weekly-status.yml.example) |
-| 14 | WSJF, дашборд, статус-отчёт, управление изменениями | [lab-14](docs/practical-works/lab-14-wsjf-dashboard-status-report.docx) | [scripts/dashboard.py](scripts/dashboard.py) (Streamlit, 6 панелей) |
-| доп. | СРО: эволюция треугольника талантов PMI | [extra](docs/practical-works/extra-pmi-talent-triangle.docx) | — |
+| ЛЗ | Что сделано | Смотреть | Не сделано |
+|---|---|---|---|
+| 1 | — | — | вакансии, карта компетенций, разбор кейса, карточка проекта |
+| 2 | Выбор модели поставки (гибридная, два отвергнутых варианта); сравнение трёх кейсов; доска GitHub Projects, шаблоны задач и PR, ветки и коммиты | [ADR](docs/adr/README.md), [сравнение кейсов](docs/LZ2-case-comparison.md), [workflow](docs/WORKFLOW.md), [wiki](docs/wiki/Home.md), [шаблоны](.github/ISSUE_TEMPLATE) | на доске 14 из 32 задач; GitHub Wiki не опубликована |
+| 3 | Бизнес-кейс (4 варианта, ROI 20,2 %, NPV, чувствительность, безубыточность), устав, финмодель с формулами | [бизнес-кейс](docs/initiation/business-case.md), [устав](docs/initiation/charter.md), [finmodel.ods](docs/finance/finmodel.ods) | реальные замеры заказчика, подписи |
+| 4 | Story map, 18 историй с критериями Дано–Когда–Тогда (#15–#32), срез MVP и следующий релиз, 14 НФТ с числами, стейкхолдеры, план коммуникаций | [story map](docs/requirements/story-map.png), [НФТ](docs/requirements/nfr.json), [стейкхолдеры](docs/requirements/stakeholders.md), [коммуникации](docs/requirements/communication-plan.md), [issues с меткой lab:4](https://github.com/meirzhanotebai06-pixel/LogisticsApp/issues?q=label%3Alab%3A4) | реальные интервью |
+| 5 | WBS, словарь, RACI, capacity 204 ч, релизы R1–R3, зависимости, критический путь, топология | [WBS и RACI](docs/plan/wbs.md), [зависимости](docs/plan/dependencies.md), [топология](docs/plan/team-topology.md), [critical_path.py](scripts/critical_path.py) | подтвердить роли и даты |
+| 6 | Монте-Карло, 10 000 прогонов, слайд оценки | [расчёт](scripts/pmlib.py), [notebook](notebooks/monte_carlo.ipynb), [слайд](docs/portfolio/estimate-slide.pptx) | свой throughput (закрытых задач 0), покер планирования |
+| 7 | 20 рисков с EMV, STRIDE, соответствие, секреты и уязвимости проверяются в CI | [RAID](docs/security/raid.md), [STRIDE](docs/security/threat-model.json), [соответствие](docs/security/compliance.md), [quality.yml](.github/workflows/quality.yml) | pre-mortem, 3 меры в трекере, юридическая проверка |
+| 8 | SoW, SLO/SLA и error budget, бюджет 12 месяцев, юнит-экономика, 3 варианта размещения | [SoW](docs/initiation/sow.md), [SLO](docs/ops/slo.json), [пакет недель 1–8](docs/portfolio/checkpoint-1.md), [ServiceLevel.swift](LogisticsApp/Models/ServiceLevel.swift) | подписи, тарифы с датой |
+| 9 | Колонки, WIP-лимиты, DoR/DoD, классы обслуживания, сбор метрик потока, ретроспектива | [Kanban](docs/process/kanban.json), [процесс](docs/wiki/Process.md), [ретроспектива](docs/process/retrospective.md), [collect_github.py](scripts/collect_github.py) | два реальных спринта |
+| 10 | CI на каждый PR, защита `main` (PR, одно одобрение, 4 проверки), DORA, релизный план и откат, feature flags, CHANGELOG, версия 2.1.0 | [workflows](.github/workflows), [DORA](docs/process/dora-definitions.md), [релизный план](docs/ops/release-plan.md), [CHANGELOG](CHANGELOG.md), [дашборд](docs/portfolio/dashboard.md) | тег `v2.1.0`, пробный PR с красной сборкой |
+| 11 | Стратегия тестов, postmortem реального инцидента I-01, runbook, 10 сценариев UAT, нагрузочный сценарий, проверка доступности | [стратегия](docs/qa/test-strategy.md), [postmortem](docs/qa/postmortem-I-01.md), [UAT](docs/qa/uat.json), [runbook](docs/ops/runbook.md), [Tests](Tests) | UAT с другой командой, запуск k6, UI- и API-тесты |
+| 12 | Карточка ИИ-функции, baseline без ИИ (в приложении), 30 + 12 примеров, замер, ADR | [карточка](docs/ai/feature-card.md), [ADR-0003](docs/adr/0003-ai-kategoriya-gruza.md), [evals](evals), [CargoClassifier.swift](LogisticsApp/Models/CargoClassifier.swift) | прогоны LLM, стоимость токенов, разметка людьми |
+| 13 | Скрипт статуса (числа считает скрипт), расписание, инструкция и список запрещённых данных | [ассистент](docs/pm-assistant/README.md), [weekly_status.py](scripts/weekly_status.py), [workflow](.github/workflows/weekly-metrics.yml) | отчёты по двум спринтам, журнал проверки, замеры времени |
+| 14 | WSJF (10 инициатив), дашборд, статус-отчёт, три варианта эскалации, план внедрения | [WSJF](docs/plan/portfolio_wsjf.json), [дашборд](docs/portfolio/dashboard.md), [статус](docs/portfolio/status-report.md), [эскалация](docs/plan/escalation-options.md), [внедрение](docs/plan/change-management.md) | разговор со спонсором |
+| 15 | не проходили | — | — |
 
-### Компоненты лабораторных внутри проекта (обновление 2026-12-01)
+Word-отчёты с пересчётами (казахский): [docs/practical-works/2026-12-recalculated](docs/practical-works/2026-12-recalculated). Прежние отчёты: [docs/practical-works](docs/practical-works); часть их цифр (DORA, спринты, число тестов) учебные и репозиторием не подтверждаются.
 
-Карта «ЛЗ → артефакт → расчёт → что ещё требует людей»: [docs/portfolio/README.md](docs/portfolio/README.md). Пересчитанные отчёты: [docs/practical-works/2026-12-recalculated](docs/practical-works/2026-12-recalculated).
-
-| Компонент | Где |
-|---|---|
-| ADR | [docs/adr](docs/adr/README.md) |
-| Kanban: колонки, WIP, DoR, классы обслуживания | [kanban.json](docs/process/kanban.json) |
-| DORA и метрики потока | [dashboard.md](docs/portfolio/dashboard.md), `scripts/dora.py` |
-| Релизы | [CHANGELOG](CHANGELOG.md), [релизный план](docs/ops/release-plan.md), `release.yml` |
-| Feature flags, SLO, подсказка категории | `LogisticsApp/Platform`, `LogisticsApp/Models` |
-| Quality gates | `.github/workflows`, `scripts/pm_check.py` |
+**Релизы:** срез MVP (#15–#26) и «следующий релиз» (#27–#32) в story map, план R1–R3 в [WBS](docs/plan/wbs.md), версия приложения 2.1.0 в [CHANGELOG](CHANGELOG.md). Git-теги и GitHub Releases пока не создавались.
 
 ### Запуск артефактов лабораторных
 
 ```bash
 pip install -r scripts/requirements.txt
 python3 scripts/collect_github.py        # снимок issues, доски, CI (нужен gh)
-python3 scripts/pm.py all                # расчёты, графики, дашборд
-python3 scripts/build_artifacts.py       # финмодель .ods, story map, WBS, RAID, слайды
+python3 scripts/pm.py all                # расчёты, графики, docs/portfolio/dashboard.md
+python3 scripts/build_artifacts.py       # финмодель .ods, story map, WBS, RAID, слайд оценки
 scripts/coverage.sh                      # покрытие доменных моделей
 python3 scripts/pm_check.py              # проверка артефактов
 python3 scripts/weekly_status.py         # статус (модель — по желанию: --ollama qwen2.5:3b)

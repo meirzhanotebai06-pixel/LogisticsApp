@@ -60,7 +60,7 @@ check(f"'p(95)<{limit}'" in (ROOT / "Tests/load/order_flow.js").read_text(), f"�
 for path in ("docs/initiation/charter.md", "docs/initiation/business-case.md", "docs/initiation/sow.md",
              "docs/requirements/stakeholders.md", "docs/requirements/communication-plan.md", "docs/requirements/story-map.png",
              "docs/finance/finmodel.ods", "docs/plan/wbs.md", "docs/plan/dependencies.md", "docs/plan/team-topology.md",
-             "docs/security/raid.md", "docs/plan/escalation-options.md", "docs/portfolio/defense.pptx"):
+             "docs/security/raid.md", "docs/plan/escalation-options.md", "docs/portfolio/estimate-slide.pptx"):
     check((ROOT / path).exists(), f"нет артефакта {path}")
 for d in pmlib.load("docs/dependency-map/dependencies.json"):
     check(d["owner"] and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d.get("confirm_by", "")), f"{d['id']}: владелец и дата подтверждения")

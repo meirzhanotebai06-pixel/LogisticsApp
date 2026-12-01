@@ -1,5 +1,7 @@
 # Код-ревью, аудит проблем и план развития LogisticsApp 2.0
 
+> **Архивный документ.** Описывает состояние на 2026-11-22 до перехода на Supabase (стек Firebase и `firestore.rules` больше не используются). Актуально: [README](README.md), [миграция на Supabase](SUPABASE_SETUP.md), [ADR-0002](docs/adr/0002-supabase.md).
+
 **Дата аудита:** 2026-11-22  
 **Стек:** SwiftUI, iOS (Deployment Target 18.6 / Project 26.0), Firebase (Auth, Firestore, Storage, Analytics), MapKit, CoreLocation  
 **Объём кодовой базы:** ~33 файла, ~8 380 строк кода  

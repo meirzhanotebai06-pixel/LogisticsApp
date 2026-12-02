@@ -19,7 +19,7 @@ def charts(r):
     mc, flow = r["monte_carlo"], r["flow"]
     weeks, counts = zip(*((int(k), v) for k, v in mc["distribution"].items()))
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.6))
-    a.bar(weeks, counts); a.set_xlabel("апта"); a.set_ylabel("прогон саны"); a.set_title("Монте-Карло: таралу (учебный ряд)")
+    a.bar(weeks, counts); a.set_xlabel("апта"); a.set_ylabel("прогон саны"); a.set_title("Монте-Карло: таралу (supabase-swift қатары)")
     total, cumulative = 0, []
     for c in counts:
         total += c; cumulative.append(100 * total / mc["runs"])
@@ -65,7 +65,7 @@ def dashboard(r):
              f"| Change failure rate | {show(d['change_failure_rate_pct'], ' %')} (красные запуски main: {show(d['red_main_runs_pct'], ' %')}) |",
              f"| Восстановление | {show(d['mttr_min'], ' мин')}; открытые инциденты: {', '.join(d['open_incidents']) or 'нет'} |",
              "", "![CFD](../metrics/cfd.png)", "", "![Монте-Карло](../metrics/monte-carlo.png)",
-             "", f"Прогноз построен на **учебном** ряду: собственный throughput = {sum(f['throughput_per_week'])}."]
+             "", f"Прогноз построен на throughput открытого репозитория supabase/supabase-swift (reference class): своей истории команды пока мало (закрыто задач: {sum(f['throughput_per_week'])})."]
     (pmlib.ROOT / "docs/portfolio/dashboard.md").write_text("\n".join(lines) + "\n")
 
 

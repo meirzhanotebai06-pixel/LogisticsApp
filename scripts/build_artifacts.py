@@ -180,12 +180,38 @@ def slides():
     slide(estimate, "Когда будет готово", [
         f"С вероятностью 50 % — к {mc['levels']['P50']['date']}", f"С вероятностью 85 % — к {mc['levels']['P85']['date']}",
         f"Объём: {mc['backlog']} открытых задач", "Предложение: сначала только задачи MVP",
-        "Важно: темп взят из учебного примера. Своей истории у команды пока нет — это не обязательство.",
+        "Важно: темп взят из открытого репозитория supabase/supabase-swift. Своей истории у команды мало — это не обязательство.",
         "Что изменит прогноз: реальный темп, новые задачи, внешние согласования", "Пересмотр прогноза: 15 декабря 2026"])
     estimate.save(ROOT / "docs/portfolio/estimate-slide.pptx")
 
 
+def status_report():
+    f, d, fin, k = (R[x] for x in ("flow", "dora", "finance", "risks"))
+    date = f"{pmlib.ts(pmlib.snapshot()['collected_at']):%d.%m.%Y}"
+    text = f"""# Статус-отчёт на одну страницу (ЛЗ 14): LogisticsApp, {date}, КРАСНЫЙ
+
+Генерируется: `python3 scripts/build_artifacts.py`; числа — из снимка GitHub и JSON в `docs/`.
+
+**Почему красный:** запуск 15 декабря в полном объёме не состоится: просрочено согласование обработки данных (D-04).
+
+| | |
+|---|---|
+| **Сделано** | приложение с тремя ролями на Supabase; инцидент I-01 устранён (восстановление {d['mttr_min']:.0f} мин); `main` защищён; релиз 2.1.0 опубликован |
+| **Идёт** | приёмка реализованных историй, меры по рискам, дефекты UAT |
+| **Проблемы** | задачи: открыто {f['open']}, закрыто {f['closed']}; нарушен WIP-лимит: {', '.join(f['wip_violations']) or 'нет'}; EMV {k['emv_total']} ч при резерве {k['capacity_reserve']} ч; тариф не окупается при плановом объёме ({fin['planned_orders_month']} заявок в месяц против {fin['unit_breakeven_orders_month']}) |
+| **Что делаем** | все изменения идут через PR с проверками; не берём новое в работу, пока очередь проверки переполнена; пересматриваем тариф и объём |
+
+## Нужно решение спонсора до 5 декабря
+Выбрать вариант: **A** — перенос на 12 января (≈ 74 444 ₸); **B** — пилот 15 декабря на тестовых данных (0 ₸, рекомендуем); **C** — консультант по ИБ (140 000 ₸, срок не гарантирован).
+
+**Если решения не будет:** выполняем B; реальные персональные данные не вносим.
+
+*Учебный проект. Денежные значения — допущения. Черновик подготовлен с помощью ИИ; факты проверил: ________*
+"""
+    (ROOT / "docs/portfolio/status-report.md").write_text(text, encoding="utf-8")
+
+
 if __name__ == "__main__":
-    for build in (finmodel, story_map, plans, slides):
+    for build in (finmodel, story_map, plans, slides, status_report):
         build()
-    print("finmodel.ods, story-map.png, wbs.md, dependencies.md, raid.md, estimate-slide.pptx")
+    print("finmodel.ods, story-map.png, wbs.md, dependencies.md, raid.md, estimate-slide.pptx, status-report.md")

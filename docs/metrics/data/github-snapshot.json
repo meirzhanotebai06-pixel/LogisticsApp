@@ -1,6 +1,6 @@
 {
  "repo": "meirzhanotebai06-pixel/LogisticsApp",
- "collected_at": "2026-12-02T20:03:02+00:00",
+ "collected_at": "2026-12-02T20:16:56+00:00",
  "issues": [
   {
    "closedAt": "2026-12-01T22:59:56Z",
@@ -504,6 +504,50 @@
   }
  ],
  "runs": [
+  {
+   "id": 46960525732,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "e0dd26eda7eddc905f241530dbc25a77ae7e3821",
+   "event": "push",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-02T20:11:31Z",
+   "updated_at": "2026-12-02T20:11:31Z"
+  },
+  {
+   "id": 46960525618,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "e0dd26eda7eddc905f241530dbc25a77ae7e3821",
+   "event": "push",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-02T20:11:31Z",
+   "updated_at": "2026-12-02T20:11:31Z"
+  },
+  {
+   "id": 46959785160,
+   "name": "iOS Build",
+   "head_branch": "labs/lz02-14-bilingual",
+   "head_sha": "0d8699cecd685d2ed26b563cae6b9c376e423088",
+   "event": "pull_request",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-02T20:07:36Z",
+   "updated_at": "2026-12-02T20:07:36Z"
+  },
+  {
+   "id": 46959784180,
+   "name": "Quality gates",
+   "head_branch": "labs/lz02-14-bilingual",
+   "head_sha": "0d8699cecd685d2ed26b563cae6b9c376e423088",
+   "event": "pull_request",
+   "status": "queued",
+   "conclusion": null,
+   "created_at": "2026-12-02T20:07:35Z",
+   "updated_at": "2026-12-02T20:07:35Z"
+  },
   {
    "id": 46956443845,
    "name": "iOS Build",
@@ -1430,6 +1474,16 @@
   }
  ],
  "commits": [
+  {
+   "sha": "e0dd26eda7eddc905f241530dbc25a77ae7e3821",
+   "committed_at": "2026-12-03T01:11:26+05:00",
+   "parents": "308ebbe46c19235a7d21400618c57898d7c69207 0d8699cecd685d2ed26b563cae6b9c376e423088"
+  },
+  {
+   "sha": "0d8699cecd685d2ed26b563cae6b9c376e423088",
+   "committed_at": "2026-12-03T01:07:18+05:00",
+   "parents": "308ebbe46c19235a7d21400618c57898d7c69207"
+  },
   {
    "sha": "2999cacc02c502e9c330e3fd7aed9232db8f4913",
    "committed_at": "2026-12-03T00:49:52+05:00",

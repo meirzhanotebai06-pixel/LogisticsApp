@@ -98,8 +98,10 @@ def flow():
                 [i["number"] for i in issues if not i["closedAt"] and i["number"] not in on_board]}
 
 
-# Учебный ряд throughput из методички к ЛЗ 6 («набор, который выдаёт преподаватель»).
-TEACHING_THROUGHPUT = [4, 6, 0, 7, 5, 2, 6, 9, 4, 5, 0, 6, 7, 4, 5, 1, 6, 5, 9, 3, 4, 6, 5, 8, 2, 5]
+def reference_throughput():
+    """Reference class для ЛЗ 6: закрытые issues открытого репозитория по неделям (docs/labs/data)."""
+    with (ROOT / "docs/labs/data/throughput-open-repo.csv").open() as f:
+        return [int(r["closed_issues"]) for r in csv.DictReader(f)]
 
 
 def simulate(history, backlog, runs=10_000, seed=42):
@@ -116,13 +118,14 @@ def simulate(history, backlog, runs=10_000, seed=42):
 def monte_carlo():
     f, s = flow(), snapshot()
     start = ts(s["collected_at"]).date()
-    runs = simulate(TEACHING_THROUGHPUT, f["open"])
+    history = reference_throughput()
+    runs = simulate(history, f["open"])
     levels = {f"P{p}": runs[math.ceil(len(runs) * p / 100) - 1] for p in (50, 70, 85, 95)}
-    mean = statistics.mean(TEACHING_THROUGHPUT)
+    mean = statistics.mean(history)
     return {"backlog": f["open"], "runs": len(runs), "seed": 42,
             "own_history": f["throughput_per_week"],
             "own_forecast_possible": sum(f["throughput_per_week"]) > 0 and len(f["throughput_per_week"]) >= 8,
-            "series": "учебный ряд из методички (не данные команды)", "mean_throughput": round(mean, 2),
+            "series": "открытый репозиторий supabase/supabase-swift (не данные команды)", "mean_throughput": round(mean, 2),
             "deterministic_weeks": math.ceil(f["open"] / mean),
             "levels": {k: {"weeks": v, "date": (start + timedelta(weeks=v)).isoformat()} for k, v in levels.items()},
             "distribution": {w: runs.count(w) for w in sorted(set(runs))}}

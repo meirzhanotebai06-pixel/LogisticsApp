@@ -17,6 +17,7 @@
 
 ## Наборы
 - `evals/dataset.jsonl` — 30 примеров из ЛЗ 12.
-- `evals/holdout.jsonl` — 12 трудных примеров, **составлены ИИ-ассистентом 2026-12-01 и не проверены двумя людьми**.
+- `evals/holdout.jsonl` — 12 трудных примеров, **заменены 2026-12-03; заполнил Bilbo (ИИ), людьми не проверены**.
+- Все 42 эталонные метки сверены 2026-12-03: заполнил Bilbo ([sheet.csv](../../evals/labeling/sheet.csv)).
 
 Замер: `swiftc LogisticsApp/Models/CargoClassifier.swift Tests/CargoClassifier/main.swift -o /tmp/cc && /tmp/cc`

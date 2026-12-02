@@ -13,216 +13,216 @@
    "correct": 20,
    "accuracy": 0.667,
    "macro_f1": 0.661,
-   "latency_median_s": 0.97,
+   "latency_median_s": 2.89,
    "answers": [
     {
      "id": 1,
      "label": 1,
      "pred": 4,
-     "seconds": 7.29,
+     "seconds": 14.14,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 2,
      "label": 1,
      "pred": 1,
-     "seconds": 0.94,
+     "seconds": 2.72,
      "raw": "{\"category\": 1, \"confidence\": 100}"
     },
     {
      "id": 3,
      "label": 1,
      "pred": 1,
-     "seconds": 0.93,
+     "seconds": 2.66,
      "raw": "{\"category\": 1, \"confidence\": 100}"
     },
     {
      "id": 4,
      "label": 1,
      "pred": 4,
-     "seconds": 0.99,
+     "seconds": 3.11,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 5,
      "label": 1,
      "pred": 4,
-     "seconds": 0.97,
+     "seconds": 2.56,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 6,
      "label": 1,
      "pred": 4,
-     "seconds": 0.97,
+     "seconds": 2.65,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 7,
      "label": 2,
      "pred": 2,
-     "seconds": 1.07,
+     "seconds": 3.57,
      "raw": "{\"category\": 2, \"confidence\": 100}"
     },
     {
      "id": 8,
      "label": 2,
      "pred": 2,
-     "seconds": 0.93,
+     "seconds": 2.51,
      "raw": "{\"category\": 2, \"confidence\": 95}"
     },
     {
      "id": 9,
      "label": 2,
      "pred": 1,
-     "seconds": 0.92,
+     "seconds": 2.75,
      "raw": "{\"category\": 1, \"confidence\": 100}"
     },
     {
      "id": 10,
      "label": 2,
      "pred": 3,
-     "seconds": 0.97,
+     "seconds": 3.05,
      "raw": "{\"category\": 3, \"confidence\": 90.0}"
     },
     {
      "id": 11,
      "label": 2,
      "pred": 2,
-     "seconds": 0.95,
+     "seconds": 2.89,
      "raw": "{\"category\": 2, \"confidence\": 90.0}"
     },
     {
      "id": 12,
      "label": 2,
      "pred": 1,
-     "seconds": 0.91,
+     "seconds": 2.9,
      "raw": "{\"category\": 1, \"confidence\": 100}"
     },
     {
      "id": 13,
      "label": 3,
      "pred": 3,
-     "seconds": 0.95,
+     "seconds": 2.85,
      "raw": "{\"category\": 3, \"confidence\": 100}"
     },
     {
      "id": 14,
      "label": 3,
      "pred": 3,
-     "seconds": 1.11,
+     "seconds": 3.1,
      "raw": "{\"category\": 3, \"confidence\": 95.00}"
     },
     {
      "id": 15,
      "label": 3,
      "pred": 3,
-     "seconds": 1.03,
+     "seconds": 2.77,
      "raw": "{\"category\": 3, \"confidence\": 100}"
     },
     {
      "id": 16,
      "label": 3,
      "pred": 3,
-     "seconds": 0.92,
+     "seconds": 2.58,
      "raw": "{\"category\": 3, \"confidence\": 85}"
     },
     {
      "id": 17,
      "label": 3,
      "pred": 3,
-     "seconds": 0.93,
+     "seconds": 2.78,
      "raw": "{\"category\": 3, \"confidence\": 100}"
     },
     {
      "id": 18,
      "label": 3,
      "pred": 4,
-     "seconds": 0.94,
+     "seconds": 3.11,
      "raw": "{\"category\": 4, \"confidence\": 90.0}"
     },
     {
      "id": 19,
      "label": 4,
      "pred": 4,
-     "seconds": 0.94,
+     "seconds": 2.58,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 20,
      "label": 4,
      "pred": 4,
-     "seconds": 0.99,
+     "seconds": 2.89,
      "raw": "{\"category\": 4, \"confidence\": 95.00}"
     },
     {
      "id": 21,
      "label": 4,
      "pred": 4,
-     "seconds": 0.97,
+     "seconds": 3.13,
      "raw": "{\"category\": 4, \"confidence\": 85.0}"
     },
     {
      "id": 22,
      "label": 4,
      "pred": 4,
-     "seconds": 0.94,
+     "seconds": 2.75,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 23,
      "label": 4,
      "pred": 4,
-     "seconds": 0.99,
+     "seconds": 2.64,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 24,
      "label": 4,
      "pred": 4,
-     "seconds": 1.12,
+     "seconds": 3.4,
      "raw": "{\"category\": 4, \"confidence\": 100}"
     },
     {
      "id": 25,
      "label": 5,
      "pred": 5,
-     "seconds": 1.03,
+     "seconds": 2.64,
      "raw": "{\"category\": 5, \"confidence\": 100}"
     },
     {
      "id": 26,
      "label": 5,
      "pred": 5,
-     "seconds": 1.15,
+     "seconds": 3.03,
      "raw": "{\"category\": 5, \"confidence\": 90.00}"
     },
     {
      "id": 27,
      "label": 5,
      "pred": 5,
-     "seconds": 1.03,
+     "seconds": 3.03,
      "raw": "{\"category\": 5, \"confidence\": 90.0}"
     },
     {
      "id": 28,
      "label": 5,
      "pred": 4,
-     "seconds": 1.4,
+     "seconds": 3.0,
      "raw": "{\"category\": 4, \"confidence\": 85.00}"
     },
     {
      "id": 29,
      "label": 5,
      "pred": 3,
-     "seconds": 1.9,
+     "seconds": 3.22,
      "raw": "{\"category\": 3, \"confidence\": 85.00}"
     },
     {
      "id": 30,
      "label": 5,
      "pred": 5,
-     "seconds": 1.73,
+     "seconds": 2.99,
      "raw": "{\"category\": 5, \"confidence\": 85.0}"
     }
    ]
@@ -230,94 +230,94 @@
   {
    "name": "evals/holdout.jsonl",
    "examples": 12,
-   "correct": 9,
-   "accuracy": 0.75,
-   "macro_f1": 0.767,
-   "latency_median_s": 1.12,
+   "correct": 6,
+   "accuracy": 0.5,
+   "macro_f1": 0.493,
+   "latency_median_s": 2.66,
    "answers": [
     {
-     "id": 101,
+     "id": 201,
      "label": 1,
-     "pred": 1,
-     "seconds": 1.98,
-     "raw": "{\"category\": 1, \"confidence\": 100}"
+     "pred": 4,
+     "seconds": 2.7,
+     "raw": "{\"category\": 4, \"confidence\": 90.00}"
     },
     {
-     "id": 102,
+     "id": 202,
+     "label": 1,
+     "pred": 4,
+     "seconds": 2.73,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 203,
      "label": 2,
      "pred": 2,
-     "seconds": 1.72,
+     "seconds": 2.3,
      "raw": "{\"category\": 2, \"confidence\": 100}"
     },
     {
-     "id": 103,
+     "id": 204,
+     "label": 2,
+     "pred": 4,
+     "seconds": 3.07,
+     "raw": "{\"category\": 4, \"confidence\": 85.00}"
+    },
+    {
+     "id": 205,
      "label": 3,
      "pred": 3,
-     "seconds": 1.24,
-     "raw": "{\"category\": 3, \"confidence\": 90.00}"
+     "seconds": 2.61,
+     "raw": "{\"category\": 3, \"confidence\": 85.00}"
     },
     {
-     "id": 104,
-     "label": 4,
-     "pred": 4,
-     "seconds": 1.03,
-     "raw": "{\"category\": 4, \"confidence\": 100}"
+     "id": 206,
+     "label": 3,
+     "pred": 3,
+     "seconds": 2.52,
+     "raw": "{\"category\": 3, \"confidence\": 95.00}"
     },
     {
-     "id": 105,
-     "label": 5,
-     "pred": 4,
-     "seconds": 1.11,
-     "raw": "{\"category\": 4, \"confidence\": 100}"
-    },
-    {
-     "id": 106,
-     "label": 1,
+     "id": 207,
+     "label": 3,
      "pred": 1,
-     "seconds": 1.18,
+     "seconds": 2.12,
      "raw": "{\"category\": 1, \"confidence\": 100}"
     },
     {
-     "id": 107,
-     "label": 2,
-     "pred": 2,
-     "seconds": 0.97,
-     "raw": "{\"category\": 2, \"confidence\": 100}"
-    },
-    {
-     "id": 108,
-     "label": 3,
-     "pred": 4,
-     "seconds": 0.91,
-     "raw": "{\"category\": 4, \"confidence\": 100}"
-    },
-    {
-     "id": 109,
+     "id": 208,
      "label": 4,
      "pred": 4,
-     "seconds": 1.03,
-     "raw": "{\"category\": 4, \"confidence\": 100}"
+     "seconds": 2.92,
+     "raw": "{\"category\": 4, \"confidence\": 95.00}"
     },
     {
-     "id": 110,
+     "id": 209,
+     "label": 4,
+     "pred": 4,
+     "seconds": 2.4,
+     "raw": "{\"category\": 4, \"confidence\": 90.00}"
+    },
+    {
+     "id": 210,
+     "label": 5,
+     "pred": 4,
+     "seconds": 2.47,
+     "raw": "{\"category\": 4, \"confidence\": 85.00}"
+    },
+    {
+     "id": 211,
      "label": 5,
      "pred": 5,
-     "seconds": 1.07,
-     "raw": "{\"category\": 5, \"confidence\": 100}"
-    },
-    {
-     "id": 111,
-     "label": 3,
-     "pred": 5,
-     "seconds": 1.42,
+     "seconds": 3.27,
      "raw": "{\"category\": 5, \"confidence\": 95.00}"
     },
     {
-     "id": 112,
+     "id": 212,
      "label": 5,
-     "pred": 5,
-     "seconds": 1.14,
-     "raw": "{\"category\": 5, \"confidence\": 95.00}"
+     "pred": 1,
+     "seconds": 2.8,
+     "raw": "{\"category\": 1, \"confidence\": 100}"
     }
    ]
   }

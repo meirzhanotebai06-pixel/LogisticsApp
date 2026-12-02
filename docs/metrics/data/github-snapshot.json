@@ -1,6 +1,6 @@
 {
  "repo": "meirzhanotebai06-pixel/LogisticsApp",
- "collected_at": "2026-12-01T23:08:09+00:00",
+ "collected_at": "2026-12-02T20:03:02+00:00",
  "issues": [
   {
    "closedAt": "2026-12-01T22:59:56Z",
@@ -413,9 +413,284 @@
    "number": 32,
    "state": "OPEN",
    "title": "[LZ4 LA-18] Клиент: жеткізілген тапсырыстар тарихын көргім келеді"
+  },
+  {
+   "closedAt": "2026-12-02T19:37:11Z",
+   "createdAt": "2026-12-02T19:37:02Z",
+   "labels": [
+    "priority:P1",
+    "risk:high",
+    "type:task",
+    "lab:7",
+    "lab:11"
+   ],
+   "number": 54,
+   "state": "CLOSED",
+   "title": "[LZ7 R20 / I-01] main тармағын қорғау: PR және міндетті CI"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-12-02T19:37:20Z",
+   "labels": [
+    "priority:P1",
+    "risk:high",
+    "security",
+    "type:task",
+    "lab:7"
+   ],
+   "number": 55,
+   "state": "OPEN",
+   "title": "[LZ7 R02] Storage саясатының 10 рөлдік тесті"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-12-02T19:37:31Z",
+   "labels": [
+    "priority:P1",
+    "type:task",
+    "lab:7"
+   ],
+   "number": 56,
+   "state": "OPEN",
+   "title": "[LZ7 R01] Supabase лимиті бойынша ескерту және апталық тексеру"
+  },
+  {
+   "closedAt": "2026-12-02T19:37:52Z",
+   "createdAt": "2026-12-02T19:37:43Z",
+   "labels": [
+    "priority:P1",
+    "type:bug",
+    "lab:11"
+   ],
+   "number": 57,
+   "state": "CLOSED",
+   "title": "[LZ11 I-01-A1] Исправить сборку main после возврата старых файлов"
+  },
+  {
+   "closedAt": "2026-12-02T19:38:12Z",
+   "createdAt": "2026-12-02T19:38:01Z",
+   "labels": [
+    "priority:P2",
+    "type:task",
+    "lab:11"
+   ],
+   "number": 58,
+   "state": "CLOSED",
+   "title": "[LZ11 I-01-A3] pm_check: запрет import Firebase"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-12-02T19:38:22Z",
+   "labels": [
+    "type:bug",
+    "priority:P2",
+    "lab:11"
+   ],
+   "number": 59,
+   "state": "OPEN",
+   "title": "[LZ11 UAT-03] Пустое название груза: поле с ошибкой не выделяется"
+  },
+  {
+   "closedAt": null,
+   "createdAt": "2026-12-02T19:38:38Z",
+   "labels": [
+    "priority:P1",
+    "type:bug",
+    "lab:11"
+   ],
+   "number": 60,
+   "state": "OPEN",
+   "title": "[LZ11 UAT-01] Регистрация: аккаунт может создаться без профиля"
   }
  ],
  "runs": [
+  {
+   "id": 46956443845,
+   "name": "iOS Build",
+   "head_branch": "test/red-gate",
+   "head_sha": "2999cacc02c502e9c330e3fd7aed9232db8f4913",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-02T19:50:01Z",
+   "updated_at": "2026-12-02T19:54:10Z"
+  },
+  {
+   "id": 46956443470,
+   "name": "Quality gates",
+   "head_branch": "test/red-gate",
+   "head_sha": "2999cacc02c502e9c330e3fd7aed9232db8f4913",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-02T19:50:00Z",
+   "updated_at": "2026-12-02T19:50:25Z"
+  },
+  {
+   "id": 46954382351,
+   "name": "Quality gates",
+   "head_branch": "test/red-gate",
+   "head_sha": "e6bb7602b3c5484c7b31b4d22ee159e6b4561b76",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-02T19:39:14Z",
+   "updated_at": "2026-12-02T19:54:19Z"
+  },
+  {
+   "id": 46954382215,
+   "name": "iOS Build",
+   "head_branch": "test/red-gate",
+   "head_sha": "e6bb7602b3c5484c7b31b4d22ee159e6b4561b76",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-02T19:39:14Z",
+   "updated_at": "2026-12-02T19:54:18Z"
+  },
+  {
+   "id": 46904390447,
+   "name": "Staging health check",
+   "head_branch": "main",
+   "head_sha": "308ebbe46c19235a7d21400618c57898d7c69207",
+   "event": "schedule",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-02T14:35:35Z",
+   "updated_at": "2026-12-02T14:35:50Z"
+  },
+  {
+   "id": 46768737151,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "308ebbe46c19235a7d21400618c57898d7c69207",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:20:03Z",
+   "updated_at": "2026-12-01T23:22:24Z"
+  },
+  {
+   "id": 46768737032,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "308ebbe46c19235a7d21400618c57898d7c69207",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:20:03Z",
+   "updated_at": "2026-12-01T23:26:01Z"
+  },
+  {
+   "id": 46768566712,
+   "name": "Quality gates",
+   "head_branch": "docs/lz9-bottleneck",
+   "head_sha": "8bf3c935eb3774024756b7e20ca4a74d47b3f100",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:19:01Z",
+   "updated_at": "2026-12-01T23:22:18Z"
+  },
+  {
+   "id": 46768566575,
+   "name": "iOS Build",
+   "head_branch": "docs/lz9-bottleneck",
+   "head_sha": "8bf3c935eb3774024756b7e20ca4a74d47b3f100",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T23:19:01Z",
+   "updated_at": "2026-12-01T23:34:04Z"
+  },
+  {
+   "id": 46768422461,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "e0937367457b09439166a3cf50e8a4619fdfe520",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:18:06Z",
+   "updated_at": "2026-12-01T23:18:36Z"
+  },
+  {
+   "id": 46768422265,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "e0937367457b09439166a3cf50e8a4619fdfe520",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:18:06Z",
+   "updated_at": "2026-12-01T23:21:52Z"
+  },
+  {
+   "id": 46768235611,
+   "name": "Quality gates",
+   "head_branch": "docs/lz13-verification",
+   "head_sha": "b7a634f0b45e07cddd42083158186cd8fa50e616",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:16:56Z",
+   "updated_at": "2026-12-01T23:22:44Z"
+  },
+  {
+   "id": 46768235377,
+   "name": "iOS Build",
+   "head_branch": "docs/lz13-verification",
+   "head_sha": "b7a634f0b45e07cddd42083158186cd8fa50e616",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:16:56Z",
+   "updated_at": "2026-12-01T23:26:11Z"
+  },
+  {
+   "id": 46767702948,
+   "name": "Quality gates",
+   "head_branch": "main",
+   "head_sha": "b3a3f879101f2c347cdfc475a8bf56408592dc8a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:13:41Z",
+   "updated_at": "2026-12-01T23:14:11Z"
+  },
+  {
+   "id": 46767702454,
+   "name": "iOS Build",
+   "head_branch": "main",
+   "head_sha": "b3a3f879101f2c347cdfc475a8bf56408592dc8a",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "created_at": "2026-12-01T23:13:41Z",
+   "updated_at": "2026-12-01T23:28:44Z"
+  },
+  {
+   "id": 46766892837,
+   "name": "Quality gates",
+   "head_branch": "chore/recalc-board-metrics",
+   "head_sha": "398054f40a1eb3fe2952fc1925b827717c3b2bca",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:08:42Z",
+   "updated_at": "2026-12-01T23:09:08Z"
+  },
+  {
+   "id": 46766892340,
+   "name": "iOS Build",
+   "head_branch": "chore/recalc-board-metrics",
+   "head_sha": "398054f40a1eb3fe2952fc1925b827717c3b2bca",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-01T23:08:42Z",
+   "updated_at": "2026-12-01T23:13:52Z"
+  },
   {
    "id": 46764869828,
    "name": "Quality gates",
@@ -433,10 +708,10 @@
    "head_branch": "main",
    "head_sha": "495fe7673294a5935e4d996e8078bf447e5a2ce5",
    "event": "push",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "created_at": "2026-12-01T22:56:15Z",
-   "updated_at": "2026-12-01T23:06:20Z"
+   "updated_at": "2026-12-01T23:08:43Z"
   },
   {
    "id": 46763702183,
@@ -1156,6 +1431,46 @@
  ],
  "commits": [
   {
+   "sha": "2999cacc02c502e9c330e3fd7aed9232db8f4913",
+   "committed_at": "2026-12-03T00:49:52+05:00",
+   "parents": "e6bb7602b3c5484c7b31b4d22ee159e6b4561b76"
+  },
+  {
+   "sha": "e6bb7602b3c5484c7b31b4d22ee159e6b4561b76",
+   "committed_at": "2026-12-03T00:38:58+05:00",
+   "parents": "308ebbe46c19235a7d21400618c57898d7c69207"
+  },
+  {
+   "sha": "308ebbe46c19235a7d21400618c57898d7c69207",
+   "committed_at": "2026-12-02T04:19:59+05:00",
+   "parents": "e0937367457b09439166a3cf50e8a4619fdfe520 8bf3c935eb3774024756b7e20ca4a74d47b3f100"
+  },
+  {
+   "sha": "8bf3c935eb3774024756b7e20ca4a74d47b3f100",
+   "committed_at": "2026-12-02T04:18:51+05:00",
+   "parents": "e0937367457b09439166a3cf50e8a4619fdfe520"
+  },
+  {
+   "sha": "e0937367457b09439166a3cf50e8a4619fdfe520",
+   "committed_at": "2026-12-02T04:18:02+05:00",
+   "parents": "b3a3f879101f2c347cdfc475a8bf56408592dc8a b7a634f0b45e07cddd42083158186cd8fa50e616"
+  },
+  {
+   "sha": "b7a634f0b45e07cddd42083158186cd8fa50e616",
+   "committed_at": "2026-12-02T04:16:47+05:00",
+   "parents": "b3a3f879101f2c347cdfc475a8bf56408592dc8a"
+  },
+  {
+   "sha": "b3a3f879101f2c347cdfc475a8bf56408592dc8a",
+   "committed_at": "2026-12-02T04:13:36+05:00",
+   "parents": "495fe7673294a5935e4d996e8078bf447e5a2ce5 398054f40a1eb3fe2952fc1925b827717c3b2bca"
+  },
+  {
+   "sha": "398054f40a1eb3fe2952fc1925b827717c3b2bca",
+   "committed_at": "2026-12-02T04:08:30+05:00",
+   "parents": "495fe7673294a5935e4d996e8078bf447e5a2ce5"
+  },
+  {
    "sha": "495fe7673294a5935e4d996e8078bf447e5a2ce5",
    "committed_at": "2026-12-02T03:56:11+05:00",
    "parents": "a95c52d1f5226487c646baaf771f7008d57a93f7 a5cd29a4b87178fdfa6b0d041077bede25808ba5"
@@ -1514,6 +1829,34 @@
   {
    "number": 32,
    "status": "Testing"
+  },
+  {
+   "number": 54,
+   "status": "Done"
+  },
+  {
+   "number": 55,
+   "status": "Ready"
+  },
+  {
+   "number": 56,
+   "status": "Ready"
+  },
+  {
+   "number": 57,
+   "status": "Done"
+  },
+  {
+   "number": 58,
+   "status": "Done"
+  },
+  {
+   "number": 59,
+   "status": "Ready"
+  },
+  {
+   "number": 60,
+   "status": "Ready"
   }
  ],
  "board_error": null

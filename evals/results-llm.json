@@ -1,0 +1,325 @@
+{
+ "model": "qwen2.5:3b",
+ "run_at": "2026-12-03",
+ "options": {
+  "temperature": 0,
+  "seed": 42
+ },
+ "prompt": "Сіз - LogisticsApp жүйесінің жүк санатын анықтайтын көмекшісіз.\nБерілген мәтіннен жүкті келесі 5 санаттың біреуіне ғана жіктеңіз:\n1 - Құрылыс материалдары (Ашық борт / Самосвал)\n2 - Температуралық жүктер (Рефрижератор / Изотерм)\n3 - Қауіпті жүктер (ADR арнайы көлігі)\n4 - Жалпы өндірістік тауарлар (Стандартты Тент / Фура 20т)\n5 - Шағын көлемді жүктер (Газель / Экспресс 1.5т)\n\nМысалдар:\nӨтінім: Астанаға 20т цемент пен құм қажет -> 1\nӨтінім: -18 градус сақтайтын ет тасымалдау -> 2\nӨтінім: Қышқыл реагенттері, 8-сынып ADR -> 3\nӨтінім: 33 паллет тұрмыстық техника тентпен -> 4\nӨтінім: Қала ішінде 300 кг жиһаз Газельмен -> 5\n\nТек қана санаттың санын және сенімділік деңгейін JSON пішімінде қайтарыңыз:\n{\"category\": X, \"confidence\": 0.XX}\n\nӨтінім мәтіні: {text}",
+ "sets": [
+  {
+   "name": "evals/dataset.jsonl",
+   "examples": 30,
+   "correct": 20,
+   "accuracy": 0.667,
+   "macro_f1": 0.661,
+   "latency_median_s": 0.97,
+   "answers": [
+    {
+     "id": 1,
+     "label": 1,
+     "pred": 4,
+     "seconds": 7.29,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 2,
+     "label": 1,
+     "pred": 1,
+     "seconds": 0.94,
+     "raw": "{\"category\": 1, \"confidence\": 100}"
+    },
+    {
+     "id": 3,
+     "label": 1,
+     "pred": 1,
+     "seconds": 0.93,
+     "raw": "{\"category\": 1, \"confidence\": 100}"
+    },
+    {
+     "id": 4,
+     "label": 1,
+     "pred": 4,
+     "seconds": 0.99,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 5,
+     "label": 1,
+     "pred": 4,
+     "seconds": 0.97,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 6,
+     "label": 1,
+     "pred": 4,
+     "seconds": 0.97,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 7,
+     "label": 2,
+     "pred": 2,
+     "seconds": 1.07,
+     "raw": "{\"category\": 2, \"confidence\": 100}"
+    },
+    {
+     "id": 8,
+     "label": 2,
+     "pred": 2,
+     "seconds": 0.93,
+     "raw": "{\"category\": 2, \"confidence\": 95}"
+    },
+    {
+     "id": 9,
+     "label": 2,
+     "pred": 1,
+     "seconds": 0.92,
+     "raw": "{\"category\": 1, \"confidence\": 100}"
+    },
+    {
+     "id": 10,
+     "label": 2,
+     "pred": 3,
+     "seconds": 0.97,
+     "raw": "{\"category\": 3, \"confidence\": 90.0}"
+    },
+    {
+     "id": 11,
+     "label": 2,
+     "pred": 2,
+     "seconds": 0.95,
+     "raw": "{\"category\": 2, \"confidence\": 90.0}"
+    },
+    {
+     "id": 12,
+     "label": 2,
+     "pred": 1,
+     "seconds": 0.91,
+     "raw": "{\"category\": 1, \"confidence\": 100}"
+    },
+    {
+     "id": 13,
+     "label": 3,
+     "pred": 3,
+     "seconds": 0.95,
+     "raw": "{\"category\": 3, \"confidence\": 100}"
+    },
+    {
+     "id": 14,
+     "label": 3,
+     "pred": 3,
+     "seconds": 1.11,
+     "raw": "{\"category\": 3, \"confidence\": 95.00}"
+    },
+    {
+     "id": 15,
+     "label": 3,
+     "pred": 3,
+     "seconds": 1.03,
+     "raw": "{\"category\": 3, \"confidence\": 100}"
+    },
+    {
+     "id": 16,
+     "label": 3,
+     "pred": 3,
+     "seconds": 0.92,
+     "raw": "{\"category\": 3, \"confidence\": 85}"
+    },
+    {
+     "id": 17,
+     "label": 3,
+     "pred": 3,
+     "seconds": 0.93,
+     "raw": "{\"category\": 3, \"confidence\": 100}"
+    },
+    {
+     "id": 18,
+     "label": 3,
+     "pred": 4,
+     "seconds": 0.94,
+     "raw": "{\"category\": 4, \"confidence\": 90.0}"
+    },
+    {
+     "id": 19,
+     "label": 4,
+     "pred": 4,
+     "seconds": 0.94,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 20,
+     "label": 4,
+     "pred": 4,
+     "seconds": 0.99,
+     "raw": "{\"category\": 4, \"confidence\": 95.00}"
+    },
+    {
+     "id": 21,
+     "label": 4,
+     "pred": 4,
+     "seconds": 0.97,
+     "raw": "{\"category\": 4, \"confidence\": 85.0}"
+    },
+    {
+     "id": 22,
+     "label": 4,
+     "pred": 4,
+     "seconds": 0.94,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 23,
+     "label": 4,
+     "pred": 4,
+     "seconds": 0.99,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 24,
+     "label": 4,
+     "pred": 4,
+     "seconds": 1.12,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 25,
+     "label": 5,
+     "pred": 5,
+     "seconds": 1.03,
+     "raw": "{\"category\": 5, \"confidence\": 100}"
+    },
+    {
+     "id": 26,
+     "label": 5,
+     "pred": 5,
+     "seconds": 1.15,
+     "raw": "{\"category\": 5, \"confidence\": 90.00}"
+    },
+    {
+     "id": 27,
+     "label": 5,
+     "pred": 5,
+     "seconds": 1.03,
+     "raw": "{\"category\": 5, \"confidence\": 90.0}"
+    },
+    {
+     "id": 28,
+     "label": 5,
+     "pred": 4,
+     "seconds": 1.4,
+     "raw": "{\"category\": 4, \"confidence\": 85.00}"
+    },
+    {
+     "id": 29,
+     "label": 5,
+     "pred": 3,
+     "seconds": 1.9,
+     "raw": "{\"category\": 3, \"confidence\": 85.00}"
+    },
+    {
+     "id": 30,
+     "label": 5,
+     "pred": 5,
+     "seconds": 1.73,
+     "raw": "{\"category\": 5, \"confidence\": 85.0}"
+    }
+   ]
+  },
+  {
+   "name": "evals/holdout.jsonl",
+   "examples": 12,
+   "correct": 9,
+   "accuracy": 0.75,
+   "macro_f1": 0.767,
+   "latency_median_s": 1.12,
+   "answers": [
+    {
+     "id": 101,
+     "label": 1,
+     "pred": 1,
+     "seconds": 1.98,
+     "raw": "{\"category\": 1, \"confidence\": 100}"
+    },
+    {
+     "id": 102,
+     "label": 2,
+     "pred": 2,
+     "seconds": 1.72,
+     "raw": "{\"category\": 2, \"confidence\": 100}"
+    },
+    {
+     "id": 103,
+     "label": 3,
+     "pred": 3,
+     "seconds": 1.24,
+     "raw": "{\"category\": 3, \"confidence\": 90.00}"
+    },
+    {
+     "id": 104,
+     "label": 4,
+     "pred": 4,
+     "seconds": 1.03,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 105,
+     "label": 5,
+     "pred": 4,
+     "seconds": 1.11,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 106,
+     "label": 1,
+     "pred": 1,
+     "seconds": 1.18,
+     "raw": "{\"category\": 1, \"confidence\": 100}"
+    },
+    {
+     "id": 107,
+     "label": 2,
+     "pred": 2,
+     "seconds": 0.97,
+     "raw": "{\"category\": 2, \"confidence\": 100}"
+    },
+    {
+     "id": 108,
+     "label": 3,
+     "pred": 4,
+     "seconds": 0.91,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 109,
+     "label": 4,
+     "pred": 4,
+     "seconds": 1.03,
+     "raw": "{\"category\": 4, \"confidence\": 100}"
+    },
+    {
+     "id": 110,
+     "label": 5,
+     "pred": 5,
+     "seconds": 1.07,
+     "raw": "{\"category\": 5, \"confidence\": 100}"
+    },
+    {
+     "id": 111,
+     "label": 3,
+     "pred": 5,
+     "seconds": 1.42,
+     "raw": "{\"category\": 5, \"confidence\": 95.00}"
+    },
+    {
+     "id": 112,
+     "label": 5,
+     "pred": 5,
+     "seconds": 1.14,
+     "raw": "{\"category\": 5, \"confidence\": 95.00}"
+    }
+   ]
+  }
+ ]
+}

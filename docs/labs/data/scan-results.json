@@ -1,0 +1,27 @@
+{
+ "run_at": "2026-12-03",
+ "gitleaks": {
+  "version": "8.30.1",
+  "command": "gitleaks detect -s . --redact",
+  "commits": 38,
+  "leaks": 0
+ },
+ "trivy": {
+  "version": "0.76.2",
+  "command": "trivy fs --scanners vuln,secret",
+  "targets": {
+   "Package.resolved (swift)": {
+    "vulnerabilities": 0,
+    "secrets": 0
+   },
+   "Tests/Database/package-lock.json (npm)": {
+    "vulnerabilities": 0,
+    "secrets": 0
+   }
+  },
+  "summary_ru": "зависимости Swift и npm: уязвимостей 0, секретов 0",
+  "summary_kk": "Swift пен npm тәуелділіктері: осалдық 0, құпия 0",
+  "risk_ru": "R12 не сработал; остаётся под наблюдением (Dependabot)",
+  "risk_kk": "R12 іске қосылмады; бақылауда (Dependabot)"
+ }
+}

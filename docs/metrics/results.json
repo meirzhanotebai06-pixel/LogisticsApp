@@ -1,8 +1,8 @@
 {
  "flow": {
   "avg_wip": 20,
-  "avg_wip_days": 1,
-  "little_law_wip": 7.05,
+  "avg_wip_days": 2,
+  "little_law_wip": 6.95,
   "milestones": {
    "mvp": {
     "closed": 0,
@@ -13,9 +13,9 @@
     "total": 6
    }
   },
-  "issues": 32,
-  "open": 25,
-  "closed": 7,
+  "issues": 39,
+  "open": 29,
+  "closed": 10,
   "throughput_per_week": [
    0,
    0,
@@ -27,7 +27,7 @@
    0,
    0,
    0,
-   7
+   10
   ],
   "arrivals_per_week": [
    14,
@@ -40,14 +40,14 @@
    0,
    0,
    0,
-   0
+   7
   ],
   "first_week": "2026-09-22",
-  "lead_time_days_mean": 70.5,
+  "lead_time_days_mean": 49.3,
   "lead_time_days_p85": 70.5,
   "cycle_time_days": null,
-  "open_age_days_median": 56,
-  "open_age_days_max": 70,
+  "open_age_days_median": 57,
+  "open_age_days_max": 71,
   "columns": [
    {
     "name": "Backlog",
@@ -56,7 +56,7 @@
    },
    {
     "name": "Ready",
-    "count": 1,
+    "count": 5,
     "wip": 6
    },
    {
@@ -81,7 +81,7 @@
    },
    {
     "name": "Done",
-    "count": 7,
+    "count": 10,
     "wip": null
    }
   ],
@@ -92,20 +92,20 @@
   "not_on_board": []
  },
  "dora": {
-  "collected_at": "2026-12-01T23:08:09+00:00",
-  "main_runs": 11,
-  "deployments": 4,
-  "deploys_per_week": 4.0,
-  "lead_time_h_median": 0.81,
-  "lead_time_h_p85": 2.16,
-  "lead_time_sample": 8,
+  "collected_at": "2026-12-02T20:03:02+00:00",
+  "main_runs": 15,
+  "deployments": 7,
+  "deploys_per_week": 7.0,
+  "lead_time_h_median": 0.63,
+  "lead_time_h_p85": 1.42,
+  "lead_time_sample": 16,
   "change_failure_rate_pct": 0.0,
-  "red_main_runs_pct": 63.6,
+  "red_main_runs_pct": 53.3,
   "mttr_min": 192.3,
   "open_incidents": []
  },
  "monte_carlo": {
-  "backlog": 25,
+  "backlog": 29,
   "runs": 10000,
   "seed": 42,
   "own_history": [
@@ -119,42 +119,42 @@
    0,
    0,
    0,
-   7
+   10
   ],
   "own_forecast_possible": true,
   "series": "учебный ряд из методички (не данные команды)",
   "mean_throughput": 4.77,
-  "deterministic_weeks": 6,
+  "deterministic_weeks": 7,
   "levels": {
    "P50": {
     "weeks": 6,
-    "date": "2027-01-12"
+    "date": "2027-01-13"
    },
    "P70": {
-    "weeks": 6,
-    "date": "2027-01-12"
+    "weeks": 7,
+    "date": "2027-01-20"
    },
    "P85": {
-    "weeks": 7,
-    "date": "2027-01-19"
+    "weeks": 8,
+    "date": "2027-01-27"
    },
    "P95": {
-    "weeks": 8,
-    "date": "2027-01-26"
+    "weeks": 9,
+    "date": "2027-02-03"
    }
   },
   "distribution": {
-   "3": 25,
-   "4": 1211,
-   "5": 3349,
-   "6": 3067,
-   "7": 1514,
-   "8": 616,
-   "9": 160,
-   "10": 43,
-   "11": 12,
-   "12": 1,
-   "13": 2
+   "4": 162,
+   "5": 1696,
+   "6": 3345,
+   "7": 2615,
+   "8": 1396,
+   "9": 559,
+   "10": 156,
+   "11": 57,
+   "12": 9,
+   "13": 4,
+   "15": 1
   }
  },
  "finance": {

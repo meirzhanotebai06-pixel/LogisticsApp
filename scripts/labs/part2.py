@@ -63,6 +63,8 @@ def lz07(t):
         "```mermaid\nflowchart LR\n  U((" + t("Пользователь", "Пайдаланушы") + ")) --> A[iOS App]\n  subgraph TB[" + t("Граница доверия: Supabase", "Сенім шекарасы: Supabase") + "]\n    Auth[Auth] --> API[PostgREST / RPC] --> DB[(PostgreSQL + RLS)]\n    API --> S[(Storage)]\n  end\n  A -->|JWT| Auth\n  A -->|HTTPS| API\n```",
         table(["STRIDE", t("Угроза", "Қауіп"), t("Мера", "Шара"), t("Статус", "Мәртебе")], [(x["stride"], t(th_ru[k][0], x["threat"]), t(th_ru[k][1], x["mitigation"]), th_st[x["status"]]) for k, x in enumerate(th)]),
         t("Файл для OWASP Threat Dragon: ", "OWASP Threat Dragon файлы: ") + link("docs/security/threat-dragon.json", "threat-dragon.json"),
+        t("Открыт в OWASP Threat Dragon 2.6.2 (2026-12-03): модель загружается, у процесса Supabase 6 угроз STRIDE. Подписи потоков на диаграмме не заданы.", "OWASP Threat Dragon 2.6.2-де ашылды (2026-12-03): модель жүктеледі, Supabase процесінде 6 STRIDE қаупі бар. Диаграммадағы ағын атаулары берілмеген."),
+        "![Threat Dragon](../../security/threat-dragon-open.jpg)",
         "## " + t("gitleaks и Trivy (реальный прогон)", "gitleaks және Trivy (нақты іске қосу)"),
         table([t("Сканер", "Сканер"), t("Результат", "Нәтиже"), t("Как риск", "Тәуекел ретінде")], [
             (f"gitleaks {scan['gitleaks']['version']}", t(f"{scan['gitleaks']['commits']} коммитов, утечек: {scan['gitleaks']['leaks']}", f"{scan['gitleaks']['commits']} коммит, ағып кету: {scan['gitleaks']['leaks']}"), t("R11 не сработал", "R11 іске қосылмады")),

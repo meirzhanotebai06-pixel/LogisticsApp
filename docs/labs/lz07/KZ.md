@@ -71,6 +71,10 @@ flowchart LR
 
 OWASP Threat Dragon файлы: [threat-dragon.json](../../../docs/security/threat-dragon.json)
 
+OWASP Threat Dragon 2.6.2-де ашылды (2026-12-03): модель жүктеледі, Supabase процесінде 6 STRIDE қаупі бар. Диаграммадағы ағын атаулары берілмеген.
+
+![Threat Dragon](../../security/threat-dragon-open.jpg)
+
 ## gitleaks және Trivy (нақты іске қосу)
 
 | Сканер | Нәтиже | Тәуекел ретінде |

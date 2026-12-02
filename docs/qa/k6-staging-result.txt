@@ -1,0 +1,42 @@
+k6: Tests/load/order_flow.js, staging logistics-staging, 2026-12-03. Итоговая сводка (строки прогресса убраны).
+Сценарий: до 30 виртуальных пользователей, 3 минуты, только чтение freight_requests (в таблице 0 строк).
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<2000' p(95)=317.77ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6988    38.727809/s
+    checks_succeeded...: 100.00% 6988 out of 6988
+    checks_failed......: 0.00%   0 out of 6988
+
+    ✓ HTTP мәртебесі 200 OK
+    ✓ Жауап уақыты ≤ 2000 мс (NFR-01)
+
+    HTTP
+    http_req_duration..............: avg=294.42ms min=268.36ms med=289.42ms max=825.39ms p(90)=306.94ms p(95)=317.77ms
+      { expected_response:true }...: avg=294.42ms min=268.36ms med=289.42ms max=825.39ms p(90)=306.94ms p(95)=317.77ms
+    http_req_failed................: 0.00%  0 out of 3494
+    http_reqs......................: 3494   19.363904/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.29s    min=1.26s    med=1.29s    max=1.95s    p(90)=1.3s     p(95)=1.32s   
+    iterations.....................: 3494   19.363904/s
+    vus............................: 1      min=1         max=30
+    vus_max........................: 30     min=30        max=30
+
+    NETWORK
+    data_received..................: 1.9 MB 11 kB/s
+    data_sent......................: 212 kB 1.2 kB/s
+
+
+
+
+running (3m00.4s), 00/30 VUs, 3494 complete and 0 interrupted iterations
+default ✓ [ 100% ] 00/30 VUs  3m0s

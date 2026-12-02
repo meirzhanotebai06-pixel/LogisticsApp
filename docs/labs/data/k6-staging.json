@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-03",
+ "vus_max": 30,
+ "duration_min": 3,
+ "requests": 3494,
+ "p95_ms": 317.77,
+ "avg_ms": 294.42,
+ "max_ms": 825.39,
+ "failed_pct": 0.0,
+ "rps": 19.4,
+ "rows_in_table": 0
+}

@@ -71,6 +71,10 @@ flowchart LR
 
 Файл для OWASP Threat Dragon: [threat-dragon.json](../../../docs/security/threat-dragon.json)
 
+Открыт в OWASP Threat Dragon 2.6.2 (2026-12-03): модель загружается, у процесса Supabase 6 угроз STRIDE. Подписи потоков на диаграмме не заданы.
+
+![Threat Dragon](../../security/threat-dragon-open.jpg)
+
 ## gitleaks и Trivy (реальный прогон)
 
 | Сканер | Результат | Как риск |

@@ -1,0 +1,34 @@
+{
+ "note": "СИНТЕТИЧЕСКИЕ ДАННЫЕ (учебные). Подготовлены ИИ-моделью Bilbo, реальных клиентов и участников нет. Не входят в метрики репозитория.",
+ "sprints": [
+  {"id": 1, "start": "2026-11-02", "end": "2026-11-08", "goal_ru": "Заказчик публикует заявку и видит её в списке", "goal_kk": "Тапсырыс беруші өтінім жариялап, оны тізімнен көреді",
+   "cards": [
+    {"issue": 15, "start": 1, "review": 2, "testing": 4, "done": 5},
+    {"issue": 16, "start": 1, "review": 3, "testing": 5, "done": 6},
+    {"issue": 18, "start": 1, "review": 4, "testing": 6, "done": 7},
+    {"issue": 19, "start": 2, "review": 4, "testing": null, "done": null},
+    {"issue": 20, "start": 2, "review": 3, "testing": 6, "done": 7},
+    {"issue": 21, "start": 3, "review": 5, "testing": null, "done": null},
+    {"issue": 22, "start": 3, "review": null, "testing": null, "done": null},
+    {"issue": 17, "start": 4, "review": null, "testing": null, "done": null}
+   ]},
+  {"id": 2, "start": "2026-11-09", "end": "2026-11-15", "goal_ru": "Рейс проходит от выбора перевозчика до закрытия", "goal_kk": "Рейс тасымалдаушыны таңдаудан жабуға дейін өтеді",
+   "cards": [
+    {"issue": 19, "start": 1, "review": 1, "testing": 2, "done": 2},
+    {"issue": 21, "start": 1, "review": 1, "testing": 2, "done": 3},
+    {"issue": 22, "start": 1, "review": 3, "testing": 4, "done": 4},
+    {"issue": 23, "start": 3, "review": 4, "testing": 5, "done": 6},
+    {"issue": 24, "start": 3, "review": 4, "testing": 5, "done": 5},
+    {"issue": 25, "start": 4, "review": 5, "testing": 6, "done": 7},
+    {"issue": 26, "start": 6, "review": 7, "testing": null, "done": null}
+   ]}
+ ],
+ "uat_run": {"date": "2026-11-27", "team": "Команда B (синтетическая, роль заказчика)", "results": {
+   "UAT-01": "remark", "UAT-02": "pass", "UAT-03": "fail", "UAT-04": "pass", "UAT-05": "remark", "UAT-06": "pass", "UAT-07": "pass", "UAT-08": "pass", "UAT-09": "pass", "UAT-10": "fail"}},
+ "manual_timing_min": [
+   {"date": "2026-11-06", "manual": 35, "check": 9, "edit": 4},
+   {"date": "2026-11-13", "manual": 41, "check": 11, "edit": 5},
+   {"date": "2026-11-20", "manual": 32, "check": 8, "edit": 3}
+ ],
+ "poker_points": {"15": 5, "16": 3, "17": 5, "18": 5, "19": 3, "20": 2, "21": 3, "22": 8, "23": 8, "24": 3}
+}

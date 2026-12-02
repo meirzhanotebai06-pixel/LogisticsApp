@@ -1,0 +1,302 @@
+{
+ "version": "2.2.0",
+ "summary": {
+  "title": "LogisticsApp STRIDE",
+  "owner": "LogisticsApp team",
+  "description": "iOS → Supabase trust boundary",
+  "id": 0
+ },
+ "detail": {
+  "contributors": [],
+  "diagrams": [
+   {
+    "id": 0,
+    "title": "STRIDE",
+    "diagramType": "STRIDE",
+    "placeholder": "",
+    "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+    "version": "2.2.0",
+    "cells": [
+     {
+      "id": "user",
+      "shape": "actor",
+      "zIndex": 1,
+      "position": {
+       "x": 40,
+       "y": 200
+      },
+      "size": {
+       "width": 150,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "Пайдаланушы"
+       }
+      },
+      "data": {
+       "type": "tm.Actor",
+       "name": "Пайдаланушы",
+       "hasOpenThreats": false,
+       "threats": [],
+       "outOfScope": false,
+       "description": ""
+      }
+     },
+     {
+      "id": "app",
+      "shape": "process",
+      "zIndex": 1,
+      "position": {
+       "x": 280,
+       "y": 200
+      },
+      "size": {
+       "width": 150,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "iOS App"
+       }
+      },
+      "data": {
+       "type": "tm.Process",
+       "name": "iOS App",
+       "hasOpenThreats": false,
+       "threats": [],
+       "outOfScope": false,
+       "description": ""
+      }
+     },
+     {
+      "id": "api",
+      "shape": "process",
+      "zIndex": 1,
+      "position": {
+       "x": 560,
+       "y": 200
+      },
+      "size": {
+       "width": 150,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "Supabase Auth / PostgREST / RPC"
+       }
+      },
+      "data": {
+       "type": "tm.Process",
+       "name": "Supabase Auth / PostgREST / RPC",
+       "hasOpenThreats": true,
+       "threats": [
+        {
+         "id": "t1",
+         "number": 1,
+         "title": "Бөгде аккаунтпен ұсыныс қабылдау",
+         "type": "Spoofing",
+         "status": "Open",
+         "severity": "Medium",
+         "description": "Бөгде аккаунтпен ұсыныс қабылдау",
+         "mitigation": "Supabase Auth JWT; MFA жоқ",
+         "modelType": "STRIDE",
+         "score": ""
+        },
+        {
+         "id": "t2",
+         "number": 2,
+         "title": "Клиентте баға/салмақты өзгерту",
+         "type": "Tampering",
+         "status": "Mitigated",
+         "severity": "Medium",
+         "description": "Клиентте баға/салмақты өзгерту",
+         "mitigation": "RPC ішіндегі серверлік тексерулер",
+         "modelType": "STRIDE",
+         "score": ""
+        },
+        {
+         "id": "t3",
+         "number": 3,
+         "title": "Рейс кезеңін жоққа шығару",
+         "type": "Repudiation",
+         "status": "Mitigated",
+         "severity": "Medium",
+         "description": "Рейс кезеңін жоққа шығару",
+         "mitigation": "Кезең оқиғалары мен дәлелдеме файлдары",
+         "modelType": "STRIDE",
+         "score": ""
+        },
+        {
+         "id": "t4",
+         "number": 4,
+         "title": "Жеке мекенжай/құжаттың ашылуы",
+         "type": "Information disclosure",
+         "status": "Mitigated",
+         "severity": "Medium",
+         "description": "Жеке мекенжай/құжаттың ашылуы",
+         "mitigation": "RLS, қол қойылған уақытша сілтеме (300 с)",
+         "modelType": "STRIDE",
+         "score": ""
+        },
+        {
+         "id": "t5",
+         "number": 5,
+         "title": "Сұраныс тасқыны",
+         "type": "Denial of service",
+         "status": "Open",
+         "severity": "Medium",
+         "description": "Сұраныс тасқыны",
+         "mitigation": "Supabase rate limit баптауы тексерілмеген",
+         "modelType": "STRIDE",
+         "score": ""
+        },
+        {
+         "id": "t6",
+         "number": 6,
+         "title": "Клиент өзіне admin рөлін беру",
+         "type": "Elevation of privilege",
+         "status": "Open",
+         "severity": "Medium",
+         "description": "Клиент өзіне admin рөлін беру",
+         "mitigation": "RLS/RPC тыйымы",
+         "modelType": "STRIDE",
+         "score": ""
+        }
+       ],
+       "outOfScope": false,
+       "description": ""
+      }
+     },
+     {
+      "id": "db",
+      "shape": "store",
+      "zIndex": 1,
+      "position": {
+       "x": 860,
+       "y": 100
+      },
+      "size": {
+       "width": 150,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "PostgreSQL + RLS"
+       }
+      },
+      "data": {
+       "type": "tm.Store",
+       "name": "PostgreSQL + RLS",
+       "hasOpenThreats": false,
+       "threats": [],
+       "outOfScope": false,
+       "description": ""
+      }
+     },
+     {
+      "id": "st",
+      "shape": "store",
+      "zIndex": 1,
+      "position": {
+       "x": 860,
+       "y": 320
+      },
+      "size": {
+       "width": 150,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "Storage"
+       }
+      },
+      "data": {
+       "type": "tm.Store",
+       "name": "Storage",
+       "hasOpenThreats": false,
+       "threats": [],
+       "outOfScope": false,
+       "description": ""
+      }
+     },
+     {
+      "id": "f0",
+      "shape": "flow",
+      "zIndex": 2,
+      "source": {
+       "cell": "user"
+      },
+      "target": {
+       "cell": "app"
+      },
+      "data": {
+       "type": "tm.Flow",
+       "name": "UI",
+       "threats": [],
+       "hasOpenThreats": false,
+       "outOfScope": false
+      }
+     },
+     {
+      "id": "f1",
+      "shape": "flow",
+      "zIndex": 2,
+      "source": {
+       "cell": "app"
+      },
+      "target": {
+       "cell": "api"
+      },
+      "data": {
+       "type": "tm.Flow",
+       "name": "HTTPS + JWT",
+       "threats": [],
+       "hasOpenThreats": false,
+       "outOfScope": false
+      }
+     },
+     {
+      "id": "f2",
+      "shape": "flow",
+      "zIndex": 2,
+      "source": {
+       "cell": "api"
+      },
+      "target": {
+       "cell": "db"
+      },
+      "data": {
+       "type": "tm.Flow",
+       "name": "SQL",
+       "threats": [],
+       "hasOpenThreats": false,
+       "outOfScope": false
+      }
+     },
+     {
+      "id": "f3",
+      "shape": "flow",
+      "zIndex": 2,
+      "source": {
+       "cell": "api"
+      },
+      "target": {
+       "cell": "st"
+      },
+      "data": {
+       "type": "tm.Flow",
+       "name": "files",
+       "threats": [],
+       "hasOpenThreats": false,
+       "outOfScope": false
+      }
+     }
+    ]
+   }
+  ],
+  "diagramTop": 0,
+  "reviewer": "",
+  "threatTop": 6
+ }
+}

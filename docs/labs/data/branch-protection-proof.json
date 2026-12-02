@@ -1,0 +1,14 @@
+{
+ "pr": "https://github.com/meirzhanotebai06-pixel/LogisticsApp/pull/61",
+ "commit": "2999cac",
+ "checked_at": "2026-12-03",
+ "merge_state": "BLOCKED",
+ "checks": {
+  "PM artifacts check": "FAILURE",
+  "Build LogisticsApp (iOS Simulator)": "IN_PROGRESS",
+  "SwiftLint": "SUCCESS",
+  "Secrets and vulnerabilities": "SUCCESS"
+ },
+ "merge_attempt_exit_code": 1,
+ "merge_attempt_message": "X Pull request meirzhanotebai06-pixel/LogisticsApp#61 is not mergeable: the base branch policy prohibits the merge."
+}

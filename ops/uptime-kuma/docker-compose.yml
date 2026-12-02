@@ -1,0 +1,13 @@
+# ЛЗ 11: мониторинг демо-стенда. Запуск: docker compose -f ops/uptime-kuma/docker-compose.yml up -d
+# Интерфейс: http://127.0.0.1:3001 (учётную запись администратора создаёт человек при первом входе).
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime-kuma:/app/data
+    restart: unless-stopped
+volumes:
+  uptime-kuma:

@@ -1,6 +1,6 @@
 # Мониторинг стенда (ЛЗ 11)
 
-Вместо Uptime Kuma (допускается методичкой): `scripts/healthcheck.py` по расписанию в `.github/workflows/uptime.yml`.
+Uptime Kuma запускается локально ([монитор staging](../qa/uptime-kuma-monitor.jpg), 2026-12-03). Дополнительно есть `scripts/healthcheck.py` по расписанию в `.github/workflows/uptime.yml`.
 
 - Проверяет `GET /auth/v1/health` staging-проекта: статус и время ответа (порог 3 с).
 - Нужны secrets `STAGING_SUPABASE_URL`, `STAGING_SUPABASE_ANON_KEY`; без них запуск пропускается с сообщением.

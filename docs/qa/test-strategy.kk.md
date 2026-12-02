@@ -9,7 +9,7 @@
 | Функцияны бағалау | жүкті санаттау | `Tests/CargoClassifier`, `evals/` | әрбір PR |
 | Интеграциялық | SQL, RPC, RLS (PGlite; Auth және Storage — алмастырғыштар) | `Tests/Database` | әрбір PR |
 | Құрастыру | iOS Simulator | `ios-build.yml` | әрбір PR |
-| Жүктемелік (NFR-02, NFR-03) | жүктеме кезіндегі RPC | `Tests/load/order_flow.js` | релиз алдында, тек staging; **әлі іске қосылмаған** |
+| Жүктемелік (NFR-02, NFR-03) | жүктеме кезіндегі RPC | `Tests/load/order_flow.js` | релиз алдында, тек staging; 2026-12-03 іске қосылды ([нәтиже](k6-staging-result.txt): оқу, бос кесте) |
 | Қабылдау | тапсырыс берушінің сценарийлері | [uat.json](uat.json) | релиз алдында; **әлі жүргізілмеген** |
 
 Домендік модельдер жолдарының қамтылуы: шекті мән 60 % (`scripts/coverage.sh`). UI және API тестілері әзірге жоқ.

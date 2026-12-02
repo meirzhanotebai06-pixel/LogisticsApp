@@ -7,7 +7,7 @@
 | Оценка функции | категоризация груза | `Tests/CargoClassifier`, `evals/` | каждый PR |
 | Интеграционный | SQL, RPC, RLS (PGlite; Auth и Storage — заглушки) | `Tests/Database` | каждый PR |
 | Сборка | iOS Simulator | `ios-build.yml` | каждый PR |
-| Нагрузочный (NFR-02, NFR-03) | RPC под нагрузкой | `Tests/load/order_flow.js` | перед релизом, только staging; **ещё не запускался** |
+| Нагрузочный (NFR-02, NFR-03) | RPC под нагрузкой | `Tests/load/order_flow.js` | перед релизом, только staging; прогон 2026-12-03 ([результат](k6-staging-result.txt): чтение, пустая таблица) |
 | Приёмочный | сценарии заказчика | [uat.json](uat.json) | перед релизом; **ещё не проводился** |
 
 Покрытие строк доменных моделей: порог 60 % (`scripts/coverage.sh`). UI- и API-тестов пока нет.

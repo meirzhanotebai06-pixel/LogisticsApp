@@ -7,7 +7,7 @@
  {"id":"T6","name":"FreightService: Supabase RPC клиенті","days":3,"deps":["T2","T3"]},
  {"id":"T7","name":"Рөлдік кабинеттер UI (Workspace, Forms, Detail)","days":6,"deps":["T6"]},
  {"id":"T8","name":"Тесттер: FreightCore + PGlite RPC/RLS + CI","days":3,"deps":["T2","T5"]},
- {"id":"T9","name":"АҚ келісімі (D-04, сыртқы)","days":5,"deps":["T3"],"external":true},
+ {"id":"T9","name":"Пилоттық компанияның келісімі (D-04, сыртқы)","days":5,"deps":["T3"],"external":true},
  {"id":"T10","name":"UAT: рөлдер бойынша сценарийлер","days":3,"deps":["T5","T7","T8"]},
  {"id":"T11","name":"Өндірістік Supabase-ке миграция (қолданбадан бұрын)","days":1,"deps":["T10","T9"]},
  {"id":"T12","name":"TestFlight релизі (D-03)","days":1,"deps":["T11"]}

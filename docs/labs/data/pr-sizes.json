@@ -1,0 +1,153 @@
+{
+  "collected_at": "2026-12-03",
+  "source": "gh pr list --state merged, без Dependabot",
+  "prs": [
+    {
+      "number": 68,
+      "additions": 132,
+      "deletions": 15,
+      "changedFiles": 20,
+      "mergedAt": "2026-12-02T23:38:22Z"
+    },
+    {
+      "number": 67,
+      "additions": 3747,
+      "deletions": 2,
+      "changedFiles": 87,
+      "mergedAt": "2026-12-02T22:41:35Z"
+    },
+    {
+      "number": 66,
+      "additions": 114,
+      "deletions": 1,
+      "changedFiles": 8,
+      "mergedAt": "2026-12-02T22:21:10Z"
+    },
+    {
+      "number": 65,
+      "additions": 192,
+      "deletions": 186,
+      "changedFiles": 16,
+      "mergedAt": "2026-12-02T22:11:03Z"
+    },
+    {
+      "number": 64,
+      "additions": 15,
+      "deletions": 15,
+      "changedFiles": 6,
+      "mergedAt": "2026-12-02T21:31:47Z"
+    },
+    {
+      "number": 63,
+      "additions": 218,
+      "deletions": 61,
+      "changedFiles": 38,
+      "mergedAt": "2026-12-02T20:38:34Z"
+    },
+    {
+      "number": 62,
+      "additions": 4477,
+      "deletions": 85,
+      "changedFiles": 134,
+      "mergedAt": "2026-12-02T20:11:27Z"
+    },
+    {
+      "number": 53,
+      "additions": 2,
+      "deletions": 1,
+      "changedFiles": 2,
+      "mergedAt": "2026-12-01T23:20:01Z"
+    },
+    {
+      "number": 52,
+      "additions": 23,
+      "deletions": 10,
+      "changedFiles": 3,
+      "mergedAt": "2026-12-01T23:18:03Z"
+    },
+    {
+      "number": 51,
+      "additions": 585,
+      "deletions": 117,
+      "changedFiles": 6,
+      "mergedAt": "2026-12-01T23:13:38Z"
+    },
+    {
+      "number": 50,
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 1,
+      "mergedAt": "2026-12-01T22:56:12Z"
+    },
+    {
+      "number": 49,
+      "additions": 569,
+      "deletions": 541,
+      "changedFiles": 30,
+      "mergedAt": "2026-12-01T22:39:03Z"
+    },
+    {
+      "number": 48,
+      "additions": 10,
+      "deletions": 10,
+      "changedFiles": 1,
+      "mergedAt": "2026-12-01T22:26:01Z"
+    },
+    {
+      "number": 47,
+      "additions": 580,
+      "deletions": 36,
+      "changedFiles": 13,
+      "mergedAt": "2026-12-01T22:22:34Z"
+    },
+    {
+      "number": 46,
+      "additions": 120,
+      "deletions": 1,
+      "changedFiles": 2,
+      "mergedAt": "2026-12-01T22:02:08Z"
+    },
+    {
+      "number": 45,
+      "additions": 204,
+      "deletions": 73,
+      "changedFiles": 7,
+      "mergedAt": "2026-12-01T21:43:04Z"
+    },
+    {
+      "number": 44,
+      "additions": 690,
+      "deletions": 27,
+      "changedFiles": 31,
+      "mergedAt": "2026-12-01T21:28:53Z"
+    },
+    {
+      "number": 43,
+      "additions": 581,
+      "deletions": 61,
+      "changedFiles": 18,
+      "mergedAt": "2026-12-01T19:43:35Z"
+    },
+    {
+      "number": 41,
+      "additions": 36,
+      "deletions": 222,
+      "changedFiles": 16,
+      "mergedAt": "2026-12-01T19:25:49Z"
+    },
+    {
+      "number": 40,
+      "additions": 326,
+      "deletions": 62,
+      "changedFiles": 44,
+      "mergedAt": "2026-12-01T18:32:40Z"
+    },
+    {
+      "number": 33,
+      "additions": 5201,
+      "deletions": 2416,
+      "changedFiles": 144,
+      "mergedAt": "2026-12-01T17:25:04Z"
+    }
+  ]
+}

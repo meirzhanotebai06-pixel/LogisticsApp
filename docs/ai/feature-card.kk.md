@@ -23,3 +23,5 @@
 - Барлық 42 эталондық белгі 2026-12-03 салыстырылып тексерілген: Bilbo толтырған ([sheet.csv](../../evals/labeling/sheet.csv)).
 
 Өлшеу: `swiftc LogisticsApp/Models/CargoClassifier.swift Tests/CargoClassifier/main.swift -o /tmp/cc && /tmp/cc`
+
+Үшінші тәсіл: сол модель промптта мысалсыз — [results-llm-zeroshot.json](../../evals/results-llm-zeroshot.json): негізгі жиында macro F1 0.44, қиын жиында 0.21, мысалы бар нұсқадан нашар.

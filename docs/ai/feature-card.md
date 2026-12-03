@@ -21,3 +21,5 @@
 - Все 42 эталонные метки сверены 2026-12-03: заполнил Bilbo ([sheet.csv](../../evals/labeling/sheet.csv)).
 
 Замер: `swiftc LogisticsApp/Models/CargoClassifier.swift Tests/CargoClassifier/main.swift -o /tmp/cc && /tmp/cc`
+
+Третий подход (дата прогона — в файле): та же модель без примеров в промпте — [results-llm-zeroshot.json](../../evals/results-llm-zeroshot.json): macro F1 0.44 на основном наборе и 0.21 на трудном, хуже варианта с примерами.

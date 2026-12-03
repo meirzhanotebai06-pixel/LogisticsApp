@@ -1,5 +1,5 @@
 """Реальные прогоны локальной модели (Ollama) для ЛЗ 12 и ЛЗ 13. Сырые ответы сохраняются.
-  python3 scripts/labs/run_llm.py evals | pm
+  python3 scripts/labs/run_llm.py evals | zeroshot | pm
 """
 import json, re, statistics, sys, time, urllib.request
 from common import ROOT, SYN, pmlib
@@ -25,9 +25,13 @@ def f1(pairs):
     return round(statistics.mean(scores.values()), 3)
 
 
-def evals():
+def evals(zero_shot=False):
     source = (ROOT / "scripts/eval_ai.py").read_text(encoding="utf-8")
     template = source.split('PROMPT_FEWSHOT = """')[1].split('"""')[0]
+    if zero_shot:  # тот же промпт без блока примеров
+        head, tail = template.split("Мысалдар:")
+        template = head + tail[tail.index("Тек қана санаттың"):]
+    target = "evals/results-llm-zeroshot.json" if zero_shot else "evals/results-llm.json"
     result = {"model": MODEL, "run_at": time.strftime("%Y-%m-%d"), "options": {"temperature": 0, "seed": 42}, "prompt": template, "sets": []}
     for name in ("evals/dataset.jsonl", "evals/holdout.jsonl"):
         rows = [json.loads(x) for x in (ROOT / name).read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -44,7 +48,7 @@ def evals():
                                "accuracy": round(sum(y == p for y, p in pairs) / len(out), 3), "macro_f1": f1(pairs),
                                "latency_median_s": round(statistics.median(o["seconds"] for o in out), 2), "answers": out})
         print(name, result["sets"][-1]["accuracy"], result["sets"][-1]["macro_f1"], result["sets"][-1]["latency_median_s"], flush=True)
-    (ROOT / "evals/results-llm.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / target).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def pm():
@@ -65,4 +69,4 @@ def pm():
 
 
 if __name__ == "__main__":
-    {"evals": evals, "pm": pm}[sys.argv[1]]()
+    {"evals": evals, "zeroshot": lambda: evals(zero_shot=True), "pm": pm}[sys.argv[1]]()

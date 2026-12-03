@@ -116,29 +116,37 @@ def story_map():
 # ---------- ЛЗ 5, 7, 15 ----------
 def plans():
     w, p = pmlib.load("docs/plan/wbs.json"), R["plan"]
-    lines = ["# WBS, словарь, RACI, capacity (ЛЗ 5)", "", "Формируется из [wbs.json](wbs.json).", "", "## WBS", ""]
-    for gid, name in w["groups"].items():
-        kids = [x for x in w["packages"] if x["id"].rsplit(".", 1)[0] == gid]
-        hours = sum(x["hours"] for x in w["packages"] if x["id"].startswith(gid + "."))
-        lines.append("  " * gid.count(".") + f"- **{gid}** {name} — {hours} ч")
-        lines += ["  " * (gid.count(".") + 1) + f"- {x['id']} {x['name']} — {x['hours']} ч ({x['release']})" for x in kids]
-    lines += ["", "## Словарь", ""] + table(["ID", "Результат", "Вход", "Критерий готовности", "A", "Часы"],
-        [[d["id"], d["result"], d["input"], d["done"], pk["a"], pk["hours"]] for d in w["dictionary"]
-         for pk in w["packages"] if pk["id"] == d["id"]])
-    lines += ["", "## RACI", ""] + table(["Пакет", "R", "A", "C", "I"],
-        [[x["id"], x["r"], x["a"], ", ".join(x["c"]), ", ".join(x["i"])] for x in w["packages"]])
-    lines += ["", "## Релизы", ""] + table(["ID", "Версия", "Недели", "Цель", "Критерий вехи", "Часы"],
-        [[x["id"], x["version"], x["weeks"], x["goal"], x["milestone"], p["releases"][x["id"]]] for x in w["releases"]])
-    lines += ["", f"Capacity: {p['gross']} − {p['exam']} (сессия) − {p['reserve']} (резерв) = **{p['capacity']} ч**; объём {p['scope']} ч."]
-    md("docs/plan/wbs.md", lines)
-
     deps = pmlib.load("docs/dependency-map/dependencies.json")
-    md("docs/plan/dependencies.md", ["# Карта зависимостей (ЛЗ 5)", "", "Даты подтверждения — плановые (допущение).", "",
-        "```mermaid", "graph LR", "  D2[D-02 Supabase] --> T1[Схема БД] --> T3[RPC и RLS] --> T4[Проверка машины] --> T5[Рейс]",
-        "  T5 --> T8[Тесты и CI] --> T10[UAT] --> T11[Миграция prod] --> T12[TestFlight]", "  D1[D-01 2GIS] --> T6[Клиент RPC] & T7[Кабинеты UI]",
-        "  D4[D-04 Согласование ИБ] --> T11", "  D3[D-03 Apple Developer] --> T12", "  D5[D-05 Журнал заявок] --> P[Пилотный замер]", "```", ""]
-        + table(["ID", "Что", "От кого / владелец", "Подтвердить до", "Статус", "Блокирует", "План при срыве"],
-                [[d["id"], d["name"], d["owner"], d["confirm_by"] + (f" ({d['confirm_by_note']})" if d.get("confirm_by_note") else ""), d["status"], d["needed_by"], d["mitigation"]] for d in deps]))
+    for ru, suffix in ((True, ".md"), (False, ".kk.md")):
+        t = lambda a, b: a if ru else b
+        f = lambda obj, key: obj[key + "_ru"] if ru else obj[key]
+        groups = w["groups_ru"] if ru else w["groups"]
+        other = lambda name: [t(f"> Қазақша нұсқасы: [{name}.kk.md]({name}.kk.md).", f"> Орысша нұсқасы: [{name}.md]({name}.md)."), ""]
+        lines = [t("# WBS, словарь, RACI, capacity (ЛЗ 5)", "# WBS, сөздік, RACI, capacity (ЗС 5)"), ""] + other("wbs") + [t("Формируется из [wbs.json](wbs.json).", "[wbs.json](wbs.json) файлынан жасалады."), "", "## WBS", ""]
+        h = t("ч", "сағ")
+        for gid in w["groups"]:
+            kids = [x for x in w["packages"] if x["id"].rsplit(".", 1)[0] == gid]
+            hours = sum(x["hours"] for x in w["packages"] if x["id"].startswith(gid + "."))
+            lines.append("  " * gid.count(".") + f"- **{gid}** {groups[gid]} — {hours} {h}")
+            lines += ["  " * (gid.count(".") + 1) + f"- {x['id']} {f(x, 'name')} — {x['hours']} {h} ({x['release']})" for x in kids]
+        lines += ["", t("## Словарь", "## Сөздік"), ""] + table(["ID", t("Результат", "Нәтиже"), t("Вход", "Кіріс"), t("Критерий готовности", "Дайындық критерийі"), "A", t("Часы", "Сағат")],
+            [[d["id"], f(d, "result"), f(d, "input"), f(d, "done"), pk["a"], pk["hours"]] for d in w["dictionary"] for pk in w["packages"] if pk["id"] == d["id"]])
+        lines += ["", "## RACI", ""] + table([t("Пакет", "Пакет"), "R", "A", "C", "I"],
+            [[x["id"], x["r"], x["a"], ", ".join(x["c"]), ", ".join(x["i"]).replace("Преподаватель", t("Преподаватель", "Оқытушы"))] for x in w["packages"]])
+        lines += ["", t("## Релизы", "## Релиздер"), ""] + table(["ID", t("Версия", "Нұсқа"), t("Недели", "Апта"), t("Цель", "Мақсат"), t("Пакеты", "Пакеттер"), t("Критерий вехи", "Меже критерийі"), t("Часы", "Сағат"), t("Доля capacity", "Capacity үлесі")],
+            [[x["id"], x["version"], x["weeks"], f(x, "goal"), ", ".join(k["id"] for k in w["packages"] if k["release"] == x["id"]), f(x, "milestone"), p["releases"][x["id"]], f"{round(100 * p['releases'][x['id']] / p['capacity'])} %"] for x in w["releases"]])
+        lines += ["", t(f"Capacity: {p['gross']} − {p['exam']} (сессия) − {p['reserve']} (резерв) = **{p['capacity']} ч**; объём {p['scope']} ч.", f"Capacity: {p['gross']} − {p['exam']} (емтихан) − {p['reserve']} (резерв) = **{p['capacity']} сағ**; көлем {p['scope']} сағ."),
+                  "", t("При отставании первым выбывает: ", "Артта қалса, бірінші алынатын: ") + f(w, "first_to_drop") + "."]
+        md("docs/plan/wbs" + suffix, lines)
+        md("docs/plan/dependencies" + suffix, [t("# Карта зависимостей (ЛЗ 5)", "# Тәуелділіктер картасы (ЗС 5)"), ""] + other("dependencies") + [t("Даты подтверждения — плановые (допущение).", "Растау күндері — жоспарлы (жорамал)."), "",
+            "```mermaid", "graph LR", t("  D2[D-02 Supabase] --> T1[Схема БД] --> T3[RPC и RLS] --> T4[Проверка машины] --> T5[Рейс]", "  D2[D-02 Supabase] --> T1[ДҚ схемасы] --> T3[RPC және RLS] --> T4[Көлікті тексеру] --> T5[Рейс]"),
+            t("  T5 --> T8[Тесты и CI] --> T10[UAT] --> T11[Миграция prod] --> T12[TestFlight]", "  T5 --> T8[Тест және CI] --> T10[UAT] --> T11[prod миграциясы] --> T12[TestFlight]"),
+            t("  D1[D-01 2GIS] --> T6[Клиент RPC] & T7[Кабинеты UI]", "  D1[D-01 2GIS] --> T6[Клиент RPC] & T7[UI кабинеттері]"),
+            t("  D4[D-04 Согласие на данные] --> T11", "  D4[D-04 Деректерге келісім] --> T11"), "  D3[D-03 Apple Developer] --> T12",
+            t("  D5[D-05 Настоящие участники] --> T10", "  D5[D-05 Нақты қатысушылар] --> T10"), t("  D6[D-06 macOS-раннеры] --> T8", "  D6[D-06 macOS раннерлері] --> T8"), "```", ""]
+            + table(["ID", t("Что", "Не"), t("Владелец", "Иесі"), t("Подтвердить до", "Растау мерзімі"), t("Статус", "Мәртебе"), t("Блокирует", "Бөгейді"), t("План при срыве", "Үзілсе жоспар")],
+                    [[d["id"], f(d, "name"), f(d, "owner"), d["confirm_by"], {"confirmed": t("подтверждено", "расталды"), "overdue": t("просрочено", "мерзімі өтті"), "waiting": t("ожидание", "күтілуде")}[d["status"]], d["needed_by"].replace("Пилот өлшемі (ЗС 3)", t("Пилотный замер (ЛЗ 3)", "Пилот өлшемі (ЗС 3)")), f(d, "mitigation")] for d in deps])
+            + ["", t("D-04: 5 декабря — срок решения спонсора; на 3 декабря согласование не получено, но срок ещё не наступил, поэтому статус «ожидание».", "D-04: 5 желтоқсан — демеушінің шешім мерзімі; 3 желтоқсанда келісім алынған жоқ, бірақ мерзім әлі келген жоқ, сондықтан мәртебесі «күтілуде».")])
 
     raid, k = pmlib.load("docs/security/raid.json"), R["risks"]
     lines = ["# RAID-лог (ЛЗ 7)", "", "Формируется из [raid.json](raid.json).", "",
@@ -185,24 +193,30 @@ def slides():
     estimate.save(ROOT / "docs/portfolio/estimate-slide.pptx")
 
 
+def money(v):
+    return f"{v:,.0f}".replace(",", " ")
+
+
 def status_report():
     f, d, fin, k = (R[x] for x in ("flow", "dora", "finance", "risks"))
     date = f"{pmlib.ts(pmlib.snapshot()['collected_at']):%d.%m.%Y}"
+    testing = next(c for c in f["columns"] if c["name"] == "Testing")
+    late = money(fin["annual_effect"] / 12)
     text = f"""# Статус-отчёт на одну страницу (ЛЗ 14): LogisticsApp, {date}, КРАСНЫЙ
 
 Генерируется: `python3 scripts/build_artifacts.py`; числа — из снимка GitHub и JSON в `docs/`.
 
-**Почему красный:** запуск 15 декабря в полном объёме не состоится: просрочено согласование обработки данных (D-04).
+**Почему красный:** запуск 15 декабря в полном объёме под срывом: в Testing {testing['count']} карточек при лимите {testing['wip']}, приёмки с настоящими пользователями не было, согласование обработки данных (D-04) ещё не получено.
 
 | | |
 |---|---|
 | **Сделано** | приложение с тремя ролями на Supabase; инцидент I-01 устранён (восстановление {d['mttr_min']:.0f} мин); `main` защищён; релиз 2.1.0 опубликован |
 | **Идёт** | приёмка реализованных историй, меры по рискам, дефекты UAT |
-| **Проблемы** | задачи: открыто {f['open']}, закрыто {f['closed']}; нарушен WIP-лимит: {', '.join(f['wip_violations']) or 'нет'}; EMV {k['emv_total']} ч при резерве {k['capacity_reserve']} ч; тариф не окупается при плановом объёме ({fin['planned_orders_month']} заявок в месяц против {fin['unit_breakeven_orders_month']}) |
+| **Проблемы** | задачи: открыто {f['open']}, закрыто {f['closed']}; нарушен WIP-лимит: {', '.join(f['wip_violations']) or 'нет'}; EMV {k['emv_total']} ч при резерве {k['capacity_reserve']} ч; тариф за заявку не окупается при плановом объёме ({fin['planned_orders_month']} заявок в месяц против {fin['unit_breakeven_orders_month']}) |
 | **Что делаем** | все изменения идут через PR с проверками; не берём новое в работу, пока очередь проверки переполнена; пересматриваем тариф и объём |
 
 ## Нужно решение спонсора до 5 декабря
-Выбрать вариант: **A** — перенос на 12 января (≈ 74 444 ₸); **B** — пилот 15 декабря на тестовых данных (0 ₸, рекомендуем); **C** — консультант по ИБ (140 000 ₸, срок не гарантирован).
+Выбрать вариант: **A** — полный запуск 12 января (задержка ≈ {late} ₸); **B** — 15 декабря ограниченный пилот одного сквозного сценария на тестовых данных (0 ₸, рекомендуем); **C** — дополнительный тестировщик на 40–60 ч (96 000–144 000 ₸, срок не гарантирован).
 
 **Если решения не будет:** выполняем B; реальные персональные данные не вносим.
 

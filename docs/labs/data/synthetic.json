@@ -25,10 +25,5 @@
  ],
  "uat_run": {"date": "2026-11-27", "team": "Команда B (синтетическая, роль заказчика)", "results": {
    "UAT-01": "remark", "UAT-02": "pass", "UAT-03": "fail", "UAT-04": "pass", "UAT-05": "remark", "UAT-06": "pass", "UAT-07": "pass", "UAT-08": "pass", "UAT-09": "pass", "UAT-10": "fail"}},
- "manual_timing_min": [
-   {"date": "2026-11-06", "manual": 35, "check": 9, "edit": 4},
-   {"date": "2026-11-13", "manual": 41, "check": 11, "edit": 5},
-   {"date": "2026-11-20", "manual": 32, "check": 8, "edit": 3}
- ],
  "poker_points": {"15": 5, "16": 3, "17": 5, "18": 5, "19": 3, "20": 2, "21": 3, "22": 8, "23": 8, "24": 3}
 }

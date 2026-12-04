@@ -26,8 +26,10 @@ struct FreightDraft: Codable {
         delivery_by = reference.addingTimeInterval(8 * 86400)
     }
 
+    var titleValid: Bool { (3...160).contains(title.trimmingCharacters(in: .whitespacesAndNewlines).count) }
+
     var valid: Bool {
-        (3...160).contains(title.trimmingCharacters(in: .whitespacesAndNewlines).count)
+        titleValid
         && from_city != to_city && FreightCities.names.contains(from_city) && FreightCities.names.contains(to_city)
         && (1...20).contains(items.count) && items.allSatisfy(\.valid) && weight <= Double(vehicle_class.rawValue)
         && (5...500).contains(pickup_address.trimmingCharacters(in: .whitespacesAndNewlines).count)

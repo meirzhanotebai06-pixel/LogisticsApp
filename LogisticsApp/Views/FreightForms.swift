@@ -18,6 +18,8 @@ struct FreightRequestForm: View {
     @State private var leaveAfterPublication = false
     @State private var statusNotice: LocalizedStringKey?
     @State private var editingPending: Attempt?
+    @FocusState private var titleFocused: Bool
+    @State private var titleTouched = false
 
     private var totalPlacesCount: Int {
         draft.items.reduce(0) { $0 + $1.count }
@@ -137,6 +139,12 @@ struct FreightRequestForm: View {
 
     // MARK: - Card 1: Cargo Title
 
+    /// Поле выделяется, только когда пользователь уже его прошёл или заполняет остальную заявку.
+    private var showTitleError: Bool {
+        frozenDraft == nil && !draft.titleValid
+            && (titleTouched || ![draft.pickup_address, draft.delivery_address, draft.contact].allSatisfy(\.isEmpty))
+    }
+
     private var cargoTitleCard: some View {
         stitchCard {
             VStack(alignment: .leading, spacing: 8) {
@@ -145,11 +153,29 @@ struct FreightRequestForm: View {
                 TextField("Наименование груза", text: $draft.title, prompt: Text("Например, складское оборудование"))
                     .font(.body.weight(.semibold))
                     .accessibilityIdentifier("freight.draft.title")
+                    .focused($titleFocused)
+                    .onChange(of: titleFocused) { _, focused in
+                        if !focused { titleTouched = true }
+                    }
+
+                if showTitleError {
+                    Label("Укажите название груза: от 3 до 160 символов.", systemImage: "exclamationmark.triangle.fill")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.red)
+                        .accessibilityIdentifier("freight.draft.title.error")
+                }
 
                 if FeatureFlag.cargoCategorySuggestion.isEnabled,
                    let suggestion = CargoClassifier.classify(draft.title) {
                     CargoSuggestionLabel(suggestion: suggestion)
                 }
+            }
+        }
+        .overlay {
+            if showTitleError {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(.red, lineWidth: 1.5)
+                    .allowsHitTesting(false)
             }
         }
     }
@@ -796,6 +822,7 @@ struct FreightRequestForm: View {
         operation = UUID()
         draft = Self.emptyDraft()
         frozenDraft = nil
+        titleTouched = false
     }
 
     private struct Attempt: Codable, Identifiable {

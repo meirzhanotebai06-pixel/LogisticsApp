@@ -27,3 +27,20 @@
 | UAT-08 · Басқа біреудің өтініміндегі нақты мекенжайлар мен байланыстар | кодта іске асырылған | LogisticsApp/Views/FreightDetailView.swift — read() құпия мәліметтерді тек рейс қатысушысы үшін сұратады. LogisticsApp/Services/FreightService.swift — details(). supabase/migrations/202611270001_freight.sql — freight_member() арқылы freight_private_read. Тексеруді екі жағдайға бөлу керек: басқа тапсырыс беруші және таңдалмаған тасымалдаушы. Карточканың өзіне қолжетімділік әртүрлі болуы мүмкін, критерий нақты мекенжайлар мен байланыс үшін ортақ. |
 | UAT-09 · Жүкті қабылдауға дейін бас тарту | кодта іске асырылған | LogisticsApp/Views/FreightDetailView.swift — бас тарту әрекеті және FreightActionForm.submit(). LogisticsApp/Models/FreightCore.swift — canCancel. LogisticsApp/Services/FreightService.swift — transition(). supabase/migrations/202611270001_freight.sql — freight_transition рөлді, бастапқы кезеңді және түсіндірмені тексереді. Сценарийде бір бастапқы мәртебені, мысалы arrived, белгілеу және түсіндірмені енгізуді көрсету дұрысырақ. |
 | UAT-10 · Тілді ауыстыру | түсініксіз | LogisticsApp/Views/SettingsView.swift InterfaceLanguagePicker ашады. LogisticsApp/LogisticsApp.swift interfaceLanguage сақтайды және locale өзгертеді. Жолдар LogisticsApp/kk.lproj/Localizable.strings және LogisticsApp/ru.lproj/Localizable.strings файлдарында орналасқан. Ауыстырғыш іске асырылған. «Негізгі экрандарда» деген критерий үшін қателерді, мәртебелерді және жүйелік диалогтарды қоса алғанда, экрандардың, рөлдердің және күйлердің тізімі қажет. |
+
+<!-- terms:start -->
+
+## Терминдер
+
+| Термин | Түсіндірмесі |
+|---|---|
+| **Auth (Supabase Auth)** | пайдаланушыларды тіркеу және кіргізу |
+| **Bilbo / Harry** | оқу сценарийлері мен өлшемдеріндегі ЖИ-қатысушылардың шартты аттары; нақты адамдар емес (docs/simulations/README қараңыз) |
+| **RPC (Remote Procedure Call)** | сервердегі функцияны шақыру; жобада — ережелерді тексеретін PostgreSQL функциялары |
+| **Supabase** | PostgreSQL негізіндегі бұлттық қызмет: дерекқор, пайдаланушы кіруі, файл қоймасы |
+| **UAT (User Acceptance Testing)** | қабылдау тестілеуі: пайдаланушылар өнім олардың міндетін шешетінін тексереді |
+| **Демеуші (спонсор)** | жобаға ресурс беретін және негізгі шешімдерді қабылдайтын тұлға |
+| **ЖИ** | жасанды интеллект |
+| **ЗС** | зертханалық сабақ (зертханалық жұмыс); LZ — латынша жазылуы |
+
+<!-- terms:end -->

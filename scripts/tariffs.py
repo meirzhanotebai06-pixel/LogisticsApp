@@ -1,4 +1,5 @@
 """ЛЗ 8: проверка допущений бюджета по официальным тарифам (docs/finance/tariffs.json) -> docs/finance/tariffs.md."""
+import glossary
 import pmlib
 
 ROOT = pmlib.ROOT
@@ -34,4 +35,5 @@ lines += ["", f"Курсы — допущения: {kzt} ₸ за $1, EUR/USD {t
           "Объём заявок и экономию всё равно нужно подтвердить замером.", "",
           "Стоимость ИИ-функции и точка окупаемости собственного сервера: [docs/ai/cost.md](../ai/cost.md).", ""]
 (ROOT / "docs/finance/tariffs.md").write_text("\n".join(lines))
+glossary.apply_file("docs/finance/tariffs.md")
 print("\n".join(lines[-9:]))

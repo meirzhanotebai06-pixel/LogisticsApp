@@ -3,6 +3,7 @@
   python3 scripts/pm.py all   -> docs/metrics/results.json, графики и docs/portfolio/dashboard.md
 """
 import json, sys
+import glossary
 import pmlib
 
 OUT = pmlib.ROOT / "docs/metrics"
@@ -67,6 +68,7 @@ def dashboard(r):
              "", "![CFD](../metrics/cfd.png)", "", "![Монте-Карло](../metrics/monte-carlo.png)",
              "", f"Прогноз построен на throughput открытого репозитория supabase/supabase-swift (reference class): своей истории команды пока мало (закрыто задач: {sum(f['throughput_per_week'])})."]
     (pmlib.ROOT / "docs/portfolio/dashboard.md").write_text("\n".join(lines) + "\n")
+    glossary.apply_file("docs/portfolio/dashboard.md")
 
 
 def main():

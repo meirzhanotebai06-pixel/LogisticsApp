@@ -5,6 +5,7 @@
 """
 import json, re
 import tiktoken
+import glossary
 import pmlib
 
 ROOT = pmlib.ROOT
@@ -57,4 +58,5 @@ lines += [f"- {k}: больше {int_(v)}" for k, v in sh["breakeven_requests_mo
 lines += ["", f"Плановый объём — около {round(base)} запросов в месяц, при росте ×10 — около {round(base * 10)}. Точка перелома недостижима, поэтому вывод «свой сервер дешевле» неверен. "
           "Ограничения: качество измерено только локально на qwen2.5:3b ([results-llm.json](../../evals/results-llm.json)), не на сервере; тариф меняется, его надо перепроверять перед решением.", ""]
 (ROOT / "docs/ai/cost.md").write_text("\n".join(lines))
+glossary.apply_file("docs/ai/cost.md")
 print("\n".join(lines))

@@ -39,3 +39,14 @@ dispute     — инцидент из любого статуса, кроме pu
 ## Прежняя модель заказов
 
 Таблица `orders` и статусы `accepted`, `inTransit`, `atCustoms`, `delivered`, `cancelled` относятся к старой модели заказа ([Order.swift](../../LogisticsApp/Models/Order.swift), [OrderService.swift](../../LogisticsApp/Services/OrderService.swift)). Они остались в коде и схеме для совместимости; новый поток рейсов — описанный выше.
+
+<!-- terms:start -->
+
+## Термины
+
+| Термин | Что это |
+|---|---|
+| **RPC (Remote Procedure Call)** | вызов функции на сервере; в проекте — функции PostgreSQL, проверяющие правила |
+| **Инцидент** | незапланированный сбой или нарушение работы сервиса |
+
+<!-- terms:end -->

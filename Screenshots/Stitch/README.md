@@ -94,3 +94,14 @@
 - [05-approved-vehicle-bottom](08-form-continuations/05-approved-vehicle-bottom.png)
 - [06-admin-documents-bottom](08-form-continuations/06-admin-documents-bottom.png)
 - [07-active-trip-bottom](08-form-continuations/07-active-trip-bottom.png)
+
+<!-- terms:start -->
+
+## Термины
+
+| Термин | Что это |
+|---|---|
+| **iOS** | операционная система iPhone |
+| **Инцидент** | незапланированный сбой или нарушение работы сервиса |
+
+<!-- terms:end -->

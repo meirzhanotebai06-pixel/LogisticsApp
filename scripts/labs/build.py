@@ -6,6 +6,7 @@ import docx
 from docx.shared import Inches, Pt
 from docx.oxml.ns import qn
 from common import OUT, Lang
+import glossary  # путь к scripts/ добавляет common
 import part1
 import part2
 import part3
@@ -62,7 +63,7 @@ def to_docx(markdown, folder, target):
             d.add_heading(m[2], len(m[1]) - 1 if len(m[1]) > 1 else 0)
         elif line.startswith("<details><summary>"):
             d.add_heading(re.sub(r"<[^>]+>", "", line), 3)
-        elif line.strip() and not line.startswith("</"):
+        elif line.strip() and not line.startswith(("</", "<!--")):
             runs(d.add_paragraph(), line.lstrip("> "))
         i += 1
     d.save(target)
@@ -73,7 +74,7 @@ def main():
     for n, fn in LABS.items():
         for code, name in (("ru", "RU"), ("kk", "KZ")):
             t = Lang(code, n)
-            body = fn(t) + "\n"
+            body = glossary.apply(fn(t) + "\n", code)
             (t.dir / f"{name}.md").write_text(body, encoding="utf-8")
             to_docx(body, t.dir, word / f"LZ{n:02d}_{name}.docx")
         print("lz", n, flush=True)
@@ -82,7 +83,7 @@ def main():
              "Жинақтау: `python3 scripts/labs/build.py`. «Синтетикалық деректер» белгісі бар бөлімдер нақты өлшем немесе нақты адамдардың қатысуы емес.", "",
              "| ЛЗ / ЗС | Тема / Тақырып | Русский | Қазақша |", "|---|---|---|---|"]
     index += [f"| {n} | {a} / {b} | [RU](lz{n:02d}/RU.md) · [Word](word/LZ{n:02d}_RU.docx) | [KZ](lz{n:02d}/KZ.md) · [Word](word/LZ{n:02d}_KZ.docx) |" for n, (a, b) in NAMES.items()]
-    (OUT / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
+    (OUT / "README.md").write_text(glossary.apply("\n".join(index) + "\n", "ru"), encoding="utf-8")
 
 
 if __name__ == "__main__":

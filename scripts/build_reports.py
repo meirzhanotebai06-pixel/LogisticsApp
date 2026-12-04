@@ -4,6 +4,7 @@
 import json
 from docx import Document
 from docx.shared import Pt, Cm, Inches
+import glossary
 import pmlib
 
 ROOT = pmlib.ROOT
@@ -53,6 +54,7 @@ class Report:
         self.h("ЖИ қолданылуын ашу")
         self.p("Бұл есеп пен артефактілердің жобасы ЖИ-ассистенттің (Claude) көмегімен дайындалды; сандар репозиторийдегі "
                "скрипттермен есептелді. Тапсырар алдында мәтін мен фактілерді автор тексеруі тиіс. Тексерген: ________")
+        glossary.apply_docx(self.doc)
         self.doc.save(OUT / f"lab-{self.number:02d}-{slug}.docx")
 
 
@@ -241,7 +243,7 @@ def lab12():
 def lab13():
     r = Report(13, "PM ЖИ-ассистенті", "Апталық статус-есепті автоматтандыру және пайдасын адал өлшеу.")
     r.p("Скрипт фактілерді GitHub снимогынан өзі есептейді; модель қосылса, тек мәтін құрайды, ал фактіде жоқ сандар белгіленеді. Төменде модельсіз жасалған нақты есеп.")
-    r.p((ROOT / "docs/pm-assistant/latest-status.md").read_text())
+    r.p(glossary.BLOCK.sub("", (ROOT / "docs/pm-assistant/latest-status.md").read_text()))
     r.table(["Тексерілмей қалған", "Себебі"], [["Модель қателерінің журналы", "модель іске қосылмаған"], ["Уақыт үнемі және өтелу", "қолмен орындау 3 рет өлшенбеген"]])
     r.p("Қорытынды: таза үнем әзірге ДӘЛЕЛДЕНБЕГЕН. Бас тартылған процесс: мерзімді бағалауды модельге беру — жауапкершілік адамда.")
     r.save("pm-assistant", ["scripts/weekly_status.py", ".github/workflows/weekly-metrics.yml", "docs/pm-assistant/"],

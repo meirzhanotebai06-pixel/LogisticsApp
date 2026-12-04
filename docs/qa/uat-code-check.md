@@ -25,3 +25,20 @@
 | UAT-08 · Точные адреса и контакты чужой заявки | реализовано в коде | LogisticsApp/Views/FreightDetailView.swift — read() запрашивает приватные детали только для участника рейса. LogisticsApp/Services/FreightService.swift — details(). supabase/migrations/202611270001_freight.sql — freight_private_read через freight_member(). Разделить проверку на два случая: чужой заказчик и перевозчик, которого не выбрали. Доступность самой карточки может различаться, критерий общий для точных адресов и контакта. |
 | UAT-09 · Отмена до приёма груза | реализовано в коде | LogisticsApp/Views/FreightDetailView.swift — действие отмены и FreightActionForm.submit(). LogisticsApp/Models/FreightCore.swift — canCancel. LogisticsApp/Services/FreightService.swift — transition(). supabase/migrations/202611270001_freight.sql — freight_transition проверяет роль, исходный этап и пояснение. В сценарии лучше зафиксировать один исходный статус, например arrived, и указать ввод пояснения. |
 | UAT-10 · Смена языка | неясно | LogisticsApp/Views/SettingsView.swift открывает InterfaceLanguagePicker. LogisticsApp/LogisticsApp.swift сохраняет interfaceLanguage и меняет locale. Строки находятся в LogisticsApp/kk.lproj/Localizable.strings и LogisticsApp/ru.lproj/Localizable.strings. Переключатель реализован. Для критерия «в основных экранах» нужен перечень экранов, ролей и состояний, включая ошибки, статусы и системные диалоги. |
+
+<!-- terms:start -->
+
+## Термины
+
+| Термин | Что это |
+|---|---|
+| **Auth (Supabase Auth)** | регистрация и вход пользователей |
+| **Bilbo / Harry** | условные имена ИИ-участников учебных сценариев и замеров; это не реальные люди (см. docs/simulations/README) |
+| **RPC (Remote Procedure Call)** | вызов функции на сервере; в проекте — функции PostgreSQL, проверяющие правила |
+| **Supabase** | облачный сервис на PostgreSQL: база данных, вход пользователей, хранилище файлов |
+| **UAT (User Acceptance Testing)** | приёмочное тестирование: пользователи проверяют, решает ли продукт их задачи |
+| **ИИ** | искусственный интеллект |
+| **ЛЗ** | лабораторное занятие (лабораторная работа); LZ — то же латиницей |
+| **Спонсор** | тот, кто даёт ресурсы проекту и принимает ключевые решения |
+
+<!-- terms:end -->

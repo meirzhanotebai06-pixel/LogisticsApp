@@ -96,3 +96,16 @@
 - [05-approved-vehicle-bottom](08-form-continuations/05-approved-vehicle-bottom.png)
 - [06-admin-documents-bottom](08-form-continuations/06-admin-documents-bottom.png)
 - [07-active-trip-bottom](08-form-continuations/07-active-trip-bottom.png)
+
+<!-- terms:start -->
+
+## Терминдер
+
+| Термин | Түсіндірмесі |
+|---|---|
+| **iOS** | iPhone-ның операциялық жүйесі |
+| **README** | жоба не бума сипатталған бірінші файл |
+| **ЖИ** | жасанды интеллект |
+| **Инцидент** | қызмет жұмысының жоспардан тыс бұзылуы |
+
+<!-- terms:end -->

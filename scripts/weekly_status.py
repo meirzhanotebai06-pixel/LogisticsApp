@@ -4,6 +4,7 @@
 import argparse, json, re
 from datetime import timedelta
 import requests
+import glossary
 import pmlib
 
 
@@ -60,6 +61,7 @@ def main():
     report = f"{text}\n\n---\n{footer} Факты проверил: ________\n"
     out = pmlib.ROOT / "docs/pm-assistant/latest-status.md"
     out.write_text(report)
+    glossary.apply_file("docs/pm-assistant/latest-status.md")
     print(report)
 
 

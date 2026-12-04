@@ -3,6 +3,7 @@
 """
 import json, zipfile
 from xml.sax.saxutils import escape
+import glossary
 import pmlib
 
 ROOT = pmlib.ROOT
@@ -11,6 +12,7 @@ R = json.loads((ROOT / "docs/metrics/results.json").read_text())
 
 def md(path, lines):
     (ROOT / path).write_text("\n".join(lines) + "\n")
+    glossary.apply_file(path)
 
 
 def table(head, rows):
@@ -223,6 +225,7 @@ def status_report():
 *Учебный проект. Денежные значения — допущения. Черновик подготовлен с помощью ИИ; факты проверил: ________*
 """
     (ROOT / "docs/portfolio/status-report.md").write_text(text, encoding="utf-8")
+    glossary.apply_file("docs/portfolio/status-report.md")
 
 
 if __name__ == "__main__":

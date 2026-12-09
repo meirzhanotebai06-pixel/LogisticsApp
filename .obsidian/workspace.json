@@ -1,0 +1,203 @@
+{
+  "main": {
+    "id": "505ff575b292b783",
+    "type": "split",
+    "children": [
+      {
+        "id": "687800c967cb653f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2dce1190bf55b0ac",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "docs/plan/wbs.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "wbs"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "91aa19cc96fc3ee3",
+    "type": "split",
+    "children": [
+      {
+        "id": "b9199c07aaf419bd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ffbfcc74ec8d69ff",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Файловый менеджер"
+            }
+          },
+          {
+            "id": "1195c8b883e44d3f",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Поиск"
+            }
+          },
+          {
+            "id": "ec818a651c5724e5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Закладки"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f29376905e1a2f57",
+    "type": "split",
+    "children": [
+      {
+        "id": "1092c276e0c15fc5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a2f6a17c0bf7b542",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "docs/plan/wbs.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Обратные ссылки для wbs"
+            }
+          },
+          {
+            "id": "3bd696fd75db0916",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "docs/plan/wbs.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Исходящие ссылки из wbs"
+            }
+          },
+          {
+            "id": "3947ab3bd94ebbe9",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Теги"
+            }
+          },
+          {
+            "id": "fe00979193df1030",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Все свойства"
+            }
+          },
+          {
+            "id": "48b238f81c456aff",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "docs/plan/wbs.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Структура wbs"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Меню быстрого перехода": false,
+      "graph:Граф": false,
+      "canvas:Создать новый холст": false,
+      "daily-notes:Сегодняшняя заметка": false,
+      "templates:Вставить шаблон": false,
+      "command-palette:Открыть палитру команд": false,
+      "bases:Создать новую базу": false
+    }
+  },
+  "active": "2dce1190bf55b0ac",
+  "lastOpenFiles": [
+    "docs/adr/0002-supabase.kk.md",
+    "docs/adr/0002-supabase.md",
+    "docs/process/retrospective.md",
+    "scripts/labs/__pycache__/part4.cpython-314.pyc",
+    "docs/labs/word/LZ15_KZ.docx",
+    "docs/labs/lz15/KZ.md",
+    "docs/labs/word/LZ15_RU.docx",
+    "docs/labs/lz15/RU.md",
+    "docs/portfolio/defense.kk.pptx",
+    "docs/process/lessons-learned.kk.md",
+    "docs/portfolio/defense.pptx",
+    "docs/process/lessons-learned.md",
+    "docs/labs/lz15",
+    "scripts/labs/part4.py"
+  ]
+}

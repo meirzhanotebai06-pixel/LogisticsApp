@@ -12,7 +12,7 @@ jobs:
   release:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Tag must match app version
         run: grep -q "MARKETING_VERSION = ${GITHUB_REF_NAME#v};" LogisticsApp.xcodeproj/project.pbxproj
       - name: Artifact check
